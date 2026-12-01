@@ -1,0 +1,99 @@
+/* ==========================================================================
+   3-LAYER DESIGN TOKENS — Lăng Kính An Toàn
+   Warm storybook indie-game palette inspired by cozy 2D illustration craft:
+   Soft Espresso Ink outlines, Warm Cream paper surfaces, Terracotta Coral,
+   Sage Safe green, and Honey Amber accents with >= 4.5:1 WCAG AA contrast.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVE TOKENS
+     ------------------------------------------------------------------------ */
+  --raw-cream-50: #FFFDF8;
+  --raw-cream-100: #FFF7EB;
+  --raw-cream-200: #F8EBDC;
+  --raw-cream-300: #EBD8C3;
+
+  --raw-ink-900: #2A1B14;
+  --raw-ink-700: #4A3328;
+  --raw-ink-500: #6E5245;
+  --raw-ink-400: #8D6E60;
+
+  --raw-coral-500: #DC5846;
+  --raw-coral-600: #C24130;
+  --raw-coral-100: #FDEAE6;
+
+  --raw-sage-600: #1F7258;
+  --raw-sage-500: #2B8A6C;
+  --raw-sage-100: #E2F4ED;
+
+  --raw-amber-600: #A86407;
+  --raw-amber-500: #D98A1C;
+  --raw-amber-100: #FEF2D9;
+
+  --raw-sky-600: #2C5F84;
+  --raw-sky-100: #E6F1F8;
+
+  --raw-rose-700: #B32636;
+  --raw-rose-100: #FCE8EA;
+
+  --raw-font-display: 'Fraunces', Georgia, serif;
+  --raw-font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+
+  --raw-radius-sm: 10px;
+  --raw-radius-md: 16px;
+  --raw-radius-lg: 22px;
+  --raw-radius-xl: 28px;
+  --raw-radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--raw-cream-100);
+  --bg-surface: var(--raw-cream-50);
+  --bg-surface-muted: var(--raw-cream-200);
+  --bg-overlay-glass: rgba(255, 251, 244, 0.94);
+  --bg-overlay-dark: rgba(42, 27, 20, 0.72);
+
+  --text-primary: var(--raw-ink-900);
+  --text-secondary: var(--raw-ink-700);
+  --text-muted: var(--raw-ink-500);
+  --text-on-accent: #FFFFFF;
+
+  --border-ink: var(--raw-ink-900);
+  --border-soft: var(--raw-cream-300);
+
+  --accent-primary: var(--raw-coral-500);
+  --accent-primary-hover: var(--raw-coral-600);
+  --accent-primary-soft: var(--raw-coral-100);
+
+  --status-safe: var(--raw-sage-600);
+  --status-safe-bg: var(--raw-sage-100);
+  --status-partial: var(--raw-sky-600);
+  --status-partial-bg: var(--raw-sky-100);
+  --status-warn: var(--raw-amber-600);
+  --status-warn-bg: var(--raw-amber-100);
+  --status-danger: var(--raw-rose-700);
+  --status-danger-bg: var(--raw-rose-100);
+
+  /* Tactile storybook card shadows (hard crisp ink offset + soft ambient) */
+  --shadow-card: 0 4px 0 var(--raw-ink-900), 0 12px 28px rgba(42, 27, 20, 0.14);
+  --shadow-card-sm: 0 3px 0 var(--raw-ink-900), 0 6px 14px rgba(42, 27, 20, 0.10);
+  --shadow-button: 0 3px 0 var(--raw-ink-900);
+  --shadow-button-active: 0 1px 0 var(--raw-ink-900);
+
+  /* Motion (Emil Kowalski calibrated timing) */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 130ms;
+  --dur-base: 220ms;
+  --dur-slow: 340ms;
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  --hud-height: 60px;
+  --card-border-width: 2.5px;
+  --choice-bg: var(--bg-surface);
+  --choice-bg-hover: var(--raw-cream-200);
+  --dialogue-bg: var(--bg-overlay-glass);
+}

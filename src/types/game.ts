@@ -1,0 +1,112 @@
+export type AvatarId =
+  | 'player_female'
+  | 'player_male'
+  | 'friend_female'
+  | 'friend_male'
+  | 'teacher'
+  | 'mother'
+  | 'family_uncle'
+  | 'stranger'
+  | 'staff'
+  | 'anonymous'
+  | 'thought';
+
+export type ChoiceLetter = 'A' | 'B' | 'C' | 'D';
+
+export type RiskLevel = 'safe' | 'partial' | 'risky' | 'danger';
+
+export type ScenarioCategory =
+  | 'body_shaming'
+  | 'school_harassment'
+  | 'street_harassment'
+  | 'public_privacy'
+  | 'cyber_bullying'
+  | 'blackmail'
+  | 'family_boundary'
+  | 'confined_space';
+
+export interface SceneHotspot {
+  id: string;
+  label: string;
+  x: number; // percentage 0-100
+  y: number; // percentage 0-100
+  observation: string;
+  innerThought: string;
+  isClue?: boolean;
+}
+
+export interface DialogueLine {
+  speaker: string;
+  role: 'player' | 'npc' | 'thought' | 'narrator' | 'ally';
+  avatarId: AvatarId;
+  text: string;
+}
+
+export interface ChoiceOption {
+  id: ChoiceLetter;
+  text: string;
+  points: number;
+  outcome: string;
+  isOptimal: boolean;
+  riskLevel: RiskLevel;
+}
+
+export interface KnowledgeCard {
+  heading: string;
+  message: string;
+  keyTips: string[];
+  sdgTag: string;
+}
+
+export interface Scenario {
+  id: string;
+  number: number;
+  day: number;
+  title: string;
+  category: ScenarioCategory;
+  locationLabel: string;
+  sceneImage: string;
+  hotspots: SceneHotspot[];
+  introNarration: string;
+  dialogueLines: DialogueLine[];
+  choices: ChoiceOption[];
+  resolutionIntro: string;
+  resolutionDialogue: DialogueLine[];
+  knowledgeCard: KnowledgeCard;
+}
+
+export interface DayChapter {
+  day: number;
+  title: string;
+  personaName: string;
+  personaRole: string;
+  wakeupBrief: string;
+  sceneImage: string;
+  scenarioIds: string[];
+}
+
+export interface RankTier {
+  id: 'expert' | 'safe' | 'learning' | 'needs_knowledge';
+  title: string;
+  minScore: number;
+  maxScore: number;
+  summary: string;
+  badgeColor: string;
+}
+
+export type ScenarioPhase =
+  | 'day_intro'
+  | 'explore'
+  | 'dialogue'
+  | 'choice'
+  | 'feedback'
+  | 'resolution';
+
+export interface SavedProgress {
+  firstAttemptPoints: Record<string, number>;
+  firstAttemptChoices: Record<string, ChoiceLetter>;
+  unlockedKnowledgeIds: string[];
+  completedScenarioIds: string[];
+  currentScenarioIndex: number;
+  soundEnabled: boolean;
+}
