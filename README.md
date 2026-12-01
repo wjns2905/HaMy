@@ -9,7 +9,9 @@ HaMy/
 ├── .github/workflows/deploy.yml   # GitHub Actions tự động test, build và deploy GitHub Pages
 ├── public/
 │   ├── assets/
-│   │   ├── characters/            # Ảnh bìa nhân vật (hero_cover.png)
+│   │   ├── characters/
+│   │   │   ├── hero_cover.png     # Ảnh bìa nhân vật
+│   │   │   └── sprites/           # 21 sprite nhân vật & cảm xúc nền trong suốt (tạo qua ChatGPT)
 │   │   └── scenes/                # 9 bối cảnh minh họa 2D cho 7 ngày (tạo qua ChatGPT)
 │   └── favicon.svg
 ├── src/

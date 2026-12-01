@@ -4,8 +4,8 @@
 - [x] Lập kế hoạch kỹ thuật (`PLAN.md`) & sắp xếp cấu trúc thư mục khoa học
 - [x] Khởi tạo dự án Vite + React + TypeScript + Vitest + cấu hình GitHub Pages
 - [x] Dùng Browser Subagent lên ChatGPT tạo 8 asset bối cảnh phong cách ấm áp (cảm hứng Pawtastic Diner, bối cảnh Việt Nam)
-- [x] Xây dựng bộ dữ liệu đầy đủ 7 Ngày – 12 Tình huống, 4 lựa chọn, thang điểm & thẻ kiến thức bám sát 100% tài liệu
-- [x] Thiết kế & lập trình UI/UX (`/uiuxweb`): Design Tokens 3 tầng, Gameplay góc nhìn thứ nhất + Khám phá Hotspot + Sổ tay An toàn + Âm thanh phản hồi tùy chọn
-- [x] Viết Unit Tests & chạy `npm run build` + `tsc` kiểm tra
-- [x] Dùng Subagent QA kiểm thử toàn bộ luồng chơi, kiểm tra hình ảnh & responsive đa màn hình, sửa toàn bộ lỗi phát hiện và xác minh lại
+- [x] Dùng Browser Subagent lên ChatGPT tạo 7 sheet nhân vật & cảm xúc, tách nền trong suốt thành 21 sprite vào `public/assets/characters/sprites/`
+- [x] Ghép đầy đủ 21 sprite nhân vật-cảm xúc vào sân khấu đối thoại, Day Intro, thẻ cảm xúc & avatar cho tất cả 12 tình huống
+- [x] Viết Unit & Integration Tests (`tests/game.test.tsx`) & chạy `npm run build` + `tsc` kiểm tra
+- [x] Dùng Subagent QA kiểm thử toàn bộ luồng chơi, kiểm tra hình ảnh nhân vật & responsive đa màn hình, đánh bóng kẽ tóc & bố cục Resolution và xác minh lại đạt chuẩn
 - [x] Thiết lập Git & commit hoàn chỉnh sẵn sàng host miễn phí trên GitHub Pages

@@ -73,6 +73,28 @@ describe('Scenario Data & Asset Integrity', () => {
 
       const assetPath = path.join(publicDir, scenario.sceneImage);
       expect(fs.existsSync(assetPath)).toBe(true);
+
+      const spriteIds = [
+        scenario.introSprite,
+        ...scenario.dialogueLines.map((l) => l.sprite),
+        ...scenario.resolutionDialogue.map((l) => l.sprite),
+      ].filter(Boolean);
+      expect(spriteIds.length).toBeGreaterThanOrEqual(2);
+      for (const sp of spriteIds) {
+        const spPath = path.join(publicDir, 'assets/characters/sprites', `${sp}.png`);
+        expect(fs.existsSync(spPath)).toBe(true);
+      }
+    }
+
+    for (const day of DAYS) {
+      if (day.personaSprite) {
+        const spPath = path.join(
+          publicDir,
+          'assets/characters/sprites',
+          `${day.personaSprite}.png`
+        );
+        expect(fs.existsSync(spPath)).toBe(true);
+      }
     }
   });
 

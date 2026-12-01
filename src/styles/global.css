@@ -312,6 +312,73 @@ button:focus-visible,
   }
 }
 
+/* Character Stage Layer (Visual Novel Sprites above Dialogue Dock) */
+.character-stage {
+  position: relative;
+  z-index: 18;
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 clamp(12px, 4vw, 48px);
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.character-stage.align-left {
+  justify-content: flex-start;
+}
+
+.character-stage.align-center {
+  justify-content: center;
+}
+
+.character-stage.align-right {
+  justify-content: flex-end;
+}
+
+.stage-sprite-img {
+  display: block;
+  height: clamp(200px, 43dvh, 420px);
+  width: auto;
+  max-width: min(380px, 68vw);
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 8px 18px rgba(24, 15, 11, 0.36));
+  animation: sprite-enter 260ms var(--ease-spring);
+  transform-origin: bottom center;
+}
+
+.stage-sprite-img.is-subtle {
+  opacity: 0.9;
+  height: clamp(160px, 32dvh, 300px);
+}
+
+@keyframes sprite-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.emotion-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--raw-radius-pill);
+  border: 1.5px solid var(--border-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--raw-cream-200);
+  color: var(--text-secondary);
+}
+
 /* Bottom Stage Dock */
 .stage-dock {
   position: relative;
@@ -443,6 +510,15 @@ button:focus-visible,
   .hotspot-pin {
     font-size: 0.76rem;
     padding: 6px 10px;
+  }
+
+  .stage-sprite-img {
+    height: clamp(165px, 31dvh, 260px);
+    max-width: 64vw;
+  }
+
+  .stage-sprite-img.is-subtle {
+    display: none;
   }
 }
 

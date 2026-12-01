@@ -1,14 +1,16 @@
 import React from 'react';
-import { AvatarId } from '../types/game';
+import { AvatarId, CharacterSpriteId } from '../types/game';
+import { assetUrl } from '../utils/assets';
 
 interface CharacterAvatarProps {
   avatarId: AvatarId;
+  sprite?: CharacterSpriteId;
   size?: number;
 }
 
 const AVATAR_PALETTES: Record<
   AvatarId,
-  { bg: string; hair: string; shirt: string; skin: string; label: string; badge?: string }
+  { bg: string; hair: string; shirt: string; skin: string; label: string }
 > = {
   player_female: {
     bg: '#FDEAE6',
@@ -89,8 +91,44 @@ const AVATAR_PALETTES: Record<
   },
 };
 
-export const CharacterAvatar: React.FC<CharacterAvatarProps> = ({ avatarId, size = 56 }) => {
+export const CharacterAvatar: React.FC<CharacterAvatarProps> = ({
+  avatarId,
+  sprite,
+  size = 56,
+}) => {
   const palette = AVATAR_PALETTES[avatarId] ?? AVATAR_PALETTES.player_female;
+
+  if (sprite) {
+    return (
+      <div
+        style={{
+          width: size,
+          height: size,
+          borderRadius: 16,
+          border: '2.5px solid #2A1B14',
+          backgroundColor: palette.bg,
+          flexShrink: 0,
+          overflow: 'hidden',
+          boxShadow: '0 2px 0 #2A1B14',
+        }}
+        aria-hidden="true"
+      >
+        <img
+          src={assetUrl(`assets/characters/sprites/${sprite}.png`)}
+          alt=""
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center 14%',
+            transform: 'scale(1.18)',
+            display: 'block',
+          }}
+        />
+      </div>
+    );
+  }
+
   const isThought = avatarId === 'thought';
   const isAnonymous = avatarId === 'anonymous';
 
@@ -149,14 +187,12 @@ export const CharacterAvatar: React.FC<CharacterAvatarProps> = ({ avatarId, size
           </>
         ) : (
           <>
-            {/* Shoulders / Uniform */}
             <path
               d="M13 62C13 48.5 21 43 32 43C43 43 51 48.5 51 62"
               fill={palette.shirt}
               stroke="#2A1B14"
               strokeWidth="2.5"
             />
-            {/* Collar */}
             <path
               d="M25 44L32 51L39 44"
               fill="#FFFDF8"
@@ -164,19 +200,6 @@ export const CharacterAvatar: React.FC<CharacterAvatarProps> = ({ avatarId, size
               strokeWidth="2.2"
               strokeLinejoin="round"
             />
-            {/* Back hair for female/teacher/mother */}
-            {(avatarId === 'player_female' ||
-              avatarId === 'friend_female' ||
-              avatarId === 'teacher' ||
-              avatarId === 'mother') && (
-              <path
-                d="M16 29C16 17 23 11 32 11C41 11 48 17 48 29V42H16V29Z"
-                fill={palette.hair}
-                stroke="#2A1B14"
-                strokeWidth="2.5"
-              />
-            )}
-            {/* Head */}
             <circle
               cx="32"
               cy="28"
@@ -185,31 +208,8 @@ export const CharacterAvatar: React.FC<CharacterAvatarProps> = ({ avatarId, size
               stroke="#2A1B14"
               strokeWidth="2.5"
             />
-            {/* Front bangs */}
-            <path
-              d="M19 26C19.5 16.5 25.5 13 32 13C38.5 13 44.5 16.5 45 26C41 21 37 20 32 22C27 20 23 21 19 26Z"
-              fill={palette.hair}
-              stroke="#2A1B14"
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            {/* Warm eyes */}
             <circle cx="27" cy="29" r="2.1" fill="#2A1B14" />
             <circle cx="37" cy="29" r="2.1" fill="#2A1B14" />
-            {/* Soft blush */}
-            <ellipse cx="23.5" cy="32.5" rx="2.3" ry="1.2" fill="#F29B8D" opacity="0.7" />
-            <ellipse cx="40.5" cy="32.5" rx="2.3" ry="1.2" fill="#F29B8D" opacity="0.7" />
-            {/* Gentle expression */}
-            <path
-              d={
-                avatarId === 'stranger'
-                  ? 'M28 35H36'
-                  : 'M28.5 34.5C30 36.5 34 36.5 35.5 34.5'
-              }
-              stroke="#2A1B14"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
           </>
         )}
       </svg>

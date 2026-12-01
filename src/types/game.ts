@@ -11,6 +11,29 @@ export type AvatarId =
   | 'anonymous'
   | 'thought';
 
+export type CharacterSpriteId =
+  | 'minhanh_sad'
+  | 'minhanh_firm'
+  | 'minhanh_relieved'
+  | 'havy_worried'
+  | 'havy_determined'
+  | 'havy_relieved'
+  | 'lan_uncomfortable'
+  | 'lan_scared'
+  | 'lan_relieved'
+  | 'dat_calm'
+  | 'dat_protective'
+  | 'dat_relieved'
+  | 'teacher_kind'
+  | 'mother_warm'
+  | 'staff_helpful'
+  | 'peer_boy_smug'
+  | 'peer_girl_teasing'
+  | 'uncle_joking'
+  | 'stranger_creepy'
+  | 'anon_shadow'
+  | 'stranger_phone';
+
 export type ChoiceLetter = 'A' | 'B' | 'C' | 'D';
 
 export type RiskLevel = 'safe' | 'partial' | 'risky' | 'danger';
@@ -39,6 +62,9 @@ export interface DialogueLine {
   speaker: string;
   role: 'player' | 'npc' | 'thought' | 'narrator' | 'ally';
   avatarId: AvatarId;
+  sprite?: CharacterSpriteId;
+  emotionLabel?: string;
+  stageSide?: 'left' | 'center' | 'right';
   text: string;
 }
 
@@ -66,6 +92,7 @@ export interface Scenario {
   category: ScenarioCategory;
   locationLabel: string;
   sceneImage: string;
+  introSprite?: CharacterSpriteId;
   hotspots: SceneHotspot[];
   introNarration: string;
   dialogueLines: DialogueLine[];
@@ -80,6 +107,7 @@ export interface DayChapter {
   title: string;
   personaName: string;
   personaRole: string;
+  personaSprite?: CharacterSpriteId;
   wakeupBrief: string;
   sceneImage: string;
   scenarioIds: string[];

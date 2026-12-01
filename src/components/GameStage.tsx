@@ -74,14 +74,27 @@ export const GameStage: React.FC<GameStageProps> = ({
     setSelectedChoice(null);
   }, [scenario.id, dayChapter.scenarioIds]);
 
-  // Preload next scenario scene image for instant transitions
+  // Preload next scenario scene image & current scenario sprites for instant transitions
   useEffect(() => {
     const nextScenario = SCENARIOS[scenarioIndex + 1];
     if (nextScenario) {
       const img = new Image();
       img.src = assetUrl(nextScenario.sceneImage);
     }
-  }, [scenarioIndex]);
+    const spriteIds = new Set<string>();
+    if (dayChapter.personaSprite) spriteIds.add(dayChapter.personaSprite);
+    if (scenario.introSprite) spriteIds.add(scenario.introSprite);
+    for (const line of scenario.dialogueLines) {
+      if (line.sprite) spriteIds.add(line.sprite);
+    }
+    for (const line of scenario.resolutionDialogue) {
+      if (line.sprite) spriteIds.add(line.sprite);
+    }
+    for (const id of spriteIds) {
+      const img = new Image();
+      img.src = assetUrl(`assets/characters/sprites/${id}.png`);
+    }
+  }, [scenarioIndex, scenario, dayChapter.personaSprite]);
 
   const currentScore = calculateConvertedScore(
     calculateRawScore(progress.firstAttemptPoints)
@@ -141,6 +154,48 @@ export const GameStage: React.FC<GameStageProps> = ({
   const firstPointsRecorded = progress.firstAttemptPoints[scenario.id];
   const isBackdropDimmed = phase !== 'explore';
   const focusRight = scenario.id === 's12' || scenario.id === 's11' || scenario.id === 's3';
+
+  // Determine active character sprite and stage alignment
+  const currentDialogueLine =
+    phase === 'dialogue' && dialogueStep > 0
+      ? scenario.dialogueLines[dialogueStep - 1]
+      : null;
+
+  const activeStageSprite = (() => {
+    if (phase === 'dialogue') {
+      if (currentDialogueLine?.sprite) {
+        return {
+          sprite: currentDialogueLine.sprite,
+          side: currentDialogueLine.stageSide ?? 'center',
+          subtle: false,
+          alt: currentDialogueLine.speaker,
+        };
+      }
+      if (scenario.introSprite) {
+        return {
+          sprite: scenario.introSprite,
+          side: 'center' as const,
+          subtle: false,
+          alt: scenario.title,
+        };
+      }
+    }
+    if (phase === 'choice') {
+      const lastWithSprite = [...scenario.dialogueLines]
+        .reverse()
+        .find((l) => l.sprite);
+      const sp = lastWithSprite?.sprite ?? scenario.introSprite;
+      if (sp) {
+        return {
+          sprite: sp,
+          side: lastWithSprite?.stageSide ?? ('center' as const),
+          subtle: true,
+          alt: scenario.title,
+        };
+      }
+    }
+    return null;
+  })();
 
   return (
     <div className="game-viewport">
@@ -231,66 +286,91 @@ export const GameStage: React.FC<GameStageProps> = ({
         </div>
       )}
 
-      {/* Spacer when not exploring */}
-      {phase !== 'explore' && <div style={{ flex: 1 }} />}
+      {/* Visual-Novel Character Stage Layer */}
+      {phase !== 'explore' && (
+        <div
+          className={`character-stage align-${activeStageSprite?.side ?? 'center'}`}
+          aria-hidden="true"
+        >
+          {activeStageSprite && (
+            <img
+              key={`${scenario.id}-${phase}-${dialogueStep}-${activeStageSprite.sprite}`}
+              src={assetUrl(`assets/characters/sprites/${activeStageSprite.sprite}.png`)}
+              alt=""
+              className={`stage-sprite-img ${activeStageSprite.subtle ? 'is-subtle' : ''}`}
+            />
+          )}
+        </div>
+      )}
 
       {/* Bottom Interactive Dock */}
       <div className="stage-dock">
         {phase === 'day_intro' && (
           <section className="dialogue-panel" aria-label="Giới thiệu ngày mới">
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
-              <span
-                className="pill-badge"
-                style={{ backgroundColor: 'var(--raw-amber-100)', color: 'var(--text-primary)' }}
-              >
-                Ngày {dayChapter.day} — Thức dậy trong thân phận mới
-              </span>
-              <span className="pill-badge" style={{ backgroundColor: 'var(--bg-surface)' }}>
-                Nhân vật: {dayChapter.personaName}
-              </span>
-            </div>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
+              {dayChapter.personaSprite && (
+                <CharacterAvatar
+                  avatarId="player_female"
+                  sprite={dayChapter.personaSprite}
+                  size={84}
+                />
+              )}
+              <div style={{ flex: 1, minWidth: 220 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+                  <span
+                    className="pill-badge"
+                    style={{ backgroundColor: 'var(--raw-amber-100)', color: 'var(--text-primary)' }}
+                  >
+                    Ngày {dayChapter.day} — Thức dậy trong thân phận mới
+                  </span>
+                  <span className="pill-badge" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                    Nhân vật: {dayChapter.personaName}
+                  </span>
+                </div>
 
-            <h2
-              style={{
-                fontFamily: 'var(--raw-font-display)',
-                margin: '0 0 6px',
-                fontSize: 'clamp(1.25rem, 2.2vw, 1.65rem)',
-              }}
-            >
-              {dayChapter.title}
-            </h2>
-            <div
-              style={{
-                fontSize: '0.86rem',
-                fontWeight: 700,
-                color: 'var(--accent-primary)',
-                marginBottom: 8,
-              }}
-            >
-              {dayChapter.personaRole}
-            </div>
-            <p
-              style={{
-                margin: '0 0 16px',
-                lineHeight: 1.6,
-                color: 'var(--text-secondary)',
-                fontSize: '0.98rem',
-              }}
-            >
-              {dayChapter.wakeupBrief}
-            </p>
+                <h2
+                  style={{
+                    fontFamily: 'var(--raw-font-display)',
+                    margin: '0 0 6px',
+                    fontSize: 'clamp(1.25rem, 2.2vw, 1.65rem)',
+                  }}
+                >
+                  {dayChapter.title}
+                </h2>
+                <div
+                  style={{
+                    fontSize: '0.86rem',
+                    fontWeight: 700,
+                    color: 'var(--accent-primary)',
+                    marginBottom: 8,
+                  }}
+                >
+                  {dayChapter.personaRole}
+                </div>
+                <p
+                  style={{
+                    margin: '0 0 16px',
+                    lineHeight: 1.6,
+                    color: 'var(--text-secondary)',
+                    fontSize: '0.98rem',
+                  }}
+                >
+                  {dayChapter.wakeupBrief}
+                </p>
 
-            <button
-              type="button"
-              className="btn-ink btn-primary"
-              onClick={() => {
-                soundEngine.playTap();
-                setPhase('explore');
-              }}
-            >
-              <Eye size={17} />
-              <span>Quan sát bối cảnh xung quanh</span>
-            </button>
+                <button
+                  type="button"
+                  className="btn-ink btn-primary"
+                  onClick={() => {
+                    soundEngine.playTap();
+                    setPhase('explore');
+                  }}
+                >
+                  <Eye size={17} />
+                  <span>Quan sát bối cảnh xung quanh</span>
+                </button>
+              </div>
+            </div>
           </section>
         )}
 
@@ -418,22 +498,34 @@ export const GameStage: React.FC<GameStageProps> = ({
                       marginBottom: 14,
                     }}
                   >
-                    <CharacterAvatar avatarId={line.avatarId} size={58} />
+                    <CharacterAvatar avatarId={line.avatarId} sprite={line.sprite} size={58} />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div
                         style={{
-                          fontWeight: 800,
-                          fontSize: '0.9rem',
+                          display: 'flex',
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                          gap: 8,
                           marginBottom: 4,
-                          color:
-                            line.role === 'player'
-                              ? 'var(--status-safe)'
-                              : line.role === 'thought'
-                                ? 'var(--status-warn)'
-                                : 'var(--accent-primary)',
                         }}
                       >
-                        {line.speaker}
+                        <span
+                          style={{
+                            fontWeight: 800,
+                            fontSize: '0.9rem',
+                            color:
+                              line.role === 'player'
+                                ? 'var(--status-safe)'
+                                : line.role === 'thought'
+                                  ? 'var(--status-warn)'
+                                  : 'var(--accent-primary)',
+                          }}
+                        >
+                          {line.speaker}
+                        </span>
+                        {line.emotionLabel && (
+                          <span className="emotion-tag">{line.emotionLabel}</span>
+                        )}
                       </div>
                       <p
                         style={{
@@ -680,9 +772,12 @@ export const GameStage: React.FC<GameStageProps> = ({
                     backgroundColor: '#FFFDF8',
                   }}
                 >
-                  <CharacterAvatar avatarId={line.avatarId} size={42} />
+                  <CharacterAvatar avatarId={line.avatarId} sprite={line.sprite} size={42} />
                   <div style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>
-                    <strong style={{ color: 'var(--text-primary)' }}>{line.speaker}: </strong>
+                    <strong style={{ color: 'var(--text-primary)' }}>
+                      {line.speaker}
+                      {line.emotionLabel ? ` (${line.emotionLabel})` : ''}:{' '}
+                    </strong>
                     <span style={{ color: 'var(--text-secondary)' }}>{line.text}</span>
                   </div>
                 </div>
