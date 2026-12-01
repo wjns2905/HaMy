@@ -285,6 +285,10 @@ button:focus-visible,
   object-position: center 24%;
 }
 
+.scene-backdrop.is-event-cg.is-dimmed {
+  filter: brightness(0.78) saturate(0.96);
+}
+
 .scene-backdrop.is-focus-right {
   object-position: 64% center;
 }

@@ -182,11 +182,11 @@ export const GameStage: React.FC<GameStageProps> = ({
   })();
 
   const isEventCg = activeSceneImage.includes('assets/events/');
-  const isBackdropDimmed = phase === 'day_intro' || (!isEventCg && phase !== 'explore');
+  const isBackdropDimmed =
+    phase === 'day_intro' || phase === 'dialogue' || phase === 'choice' || (!isEventCg && phase !== 'explore');
 
-  // Show cutout character stage sprite only when NOT already rendered inside a full Story Event CG
+  // Always show the speaking character's emotion sprite on stage during dialogue & choice
   const activeStageSprite = (() => {
-    if (isEventCg) return null;
     if (phase === 'dialogue') {
       if (currentDialogueLine?.sprite) {
         return {
