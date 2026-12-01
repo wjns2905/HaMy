@@ -132,11 +132,12 @@ describe('App Gameplay Flow (UI Integration)', () => {
     const enterBtn = screen.getByRole('button', { name: /Bước vào tình huống/i });
     expect(enterBtn).toBeDisabled();
 
-    fireEvent.click(screen.getByRole('button', { name: /Bàn học & Balo/i }));
+    fireEvent.click(screen.getAllByRole('button', { name: /Bàn học & Balo/i })[0]);
     expect(screen.getByText(/Đã quan sát: 1\/2 điểm/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Thu nhỏ toàn cảnh/i })).toBeInTheDocument();
     expect(enterBtn).toBeDisabled();
 
-    fireEvent.click(screen.getByRole('button', { name: /Bảng lớp & Bục giảng/i }));
+    fireEvent.click(screen.getAllByRole('button', { name: /Bảng lớp & Bục giảng/i })[0]);
     expect(screen.getByText(/Đã quan sát: 2\/2 điểm/i)).toBeInTheDocument();
     expect(enterBtn).not.toBeDisabled();
     fireEvent.click(enterBtn);

@@ -113,7 +113,7 @@ export const GameStage: React.FC<GameStageProps> = ({
 
   const handleInspectHotspot = (hotspotId: string) => {
     soundEngine.playClue();
-    setActiveHotspotId(hotspotId);
+    setActiveHotspotId((prev) => (prev === hotspotId ? null : hotspotId));
     setInspectedHotspots((prev) =>
       prev.includes(hotspotId) ? prev : [...prev, hotspotId]
     );
@@ -222,15 +222,43 @@ export const GameStage: React.FC<GameStageProps> = ({
     return null;
   })();
 
+  const isCameraZoomed = phase === 'explore' && activeHotspot !== null;
+  const cameraStyle: React.CSSProperties = isCameraZoomed
+    ? {
+        transformOrigin: `${activeHotspot.x}% ${activeHotspot.y}%`,
+        transform: 'scale(1.36)',
+      }
+    : {
+        transformOrigin: '50% 50%',
+        transform: 'scale(1)',
+      };
+
   return (
     <div className="game-viewport">
-      <img
-        src={assetUrl(activeSceneImage)}
-        alt={scenario.locationLabel}
-        className={`scene-backdrop ${isBackdropDimmed ? 'is-dimmed' : ''} ${
-          isEventCg ? 'is-event-cg' : ''
-        } ${focusRight ? 'is-focus-right' : ''}`}
-      />
+      <div className="scene-camera-rig" style={cameraStyle}>
+        <img
+          src={assetUrl(activeSceneImage)}
+          alt={scenario.locationLabel}
+          className={`scene-backdrop ${isBackdropDimmed ? 'is-dimmed' : ''} ${
+            isEventCg ? 'is-event-cg' : ''
+          } ${focusRight ? 'is-focus-right' : ''}`}
+        />
+
+        {isCameraZoomed && (
+          <>
+            <div
+              className="scene-spotlight"
+              style={{
+                background: `radial-gradient(circle 160px at ${activeHotspot.x}% ${activeHotspot.y}%, transparent 30%, rgba(24, 15, 11, 0.56) 100%)`,
+              }}
+            />
+            <div
+              className="inspect-reticle"
+              style={{ left: `${activeHotspot.x}%`, top: `${activeHotspot.y}%` }}
+            />
+          </>
+        )}
+      </div>
       <div className="scene-scrim" />
 
       {/* Top HUD */}
@@ -292,6 +320,7 @@ export const GameStage: React.FC<GameStageProps> = ({
         <div className="hotspot-layer" aria-label="Điểm quan sát trong bối cảnh">
           {scenario.hotspots.map((spot) => {
             const inspected = inspectedHotspots.includes(spot.id);
+            const isActive = activeHotspotId === spot.id;
             return (
               <button
                 key={spot.id}
@@ -301,6 +330,8 @@ export const GameStage: React.FC<GameStageProps> = ({
                   {
                     '--hx': `${spot.x}%`,
                     '--hy': `${spot.y}%`,
+                    opacity: activeHotspot && !isActive ? 0.65 : 1,
+                    backgroundColor: isActive ? 'var(--raw-amber-100)' : undefined,
                   } as React.CSSProperties
                 }
                 onClick={() => handleInspectHotspot(spot.id)}
@@ -417,37 +448,86 @@ export const GameStage: React.FC<GameStageProps> = ({
                 <MapPin size={17} color="#DC5846" />
                 <strong style={{ fontSize: '0.96rem' }}>{scenario.locationLabel}</strong>
               </div>
-              <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)' }}>
-                Đã quan sát: {inspectedHotspots.length}/{scenario.hotspots.length} điểm
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                {activeHotspot && (
+                  <button
+                    type="button"
+                    className="explore-view-pill"
+                    style={{ padding: '4px 10px', fontSize: '0.76rem' }}
+                    onClick={() => {
+                      soundEngine.playTap();
+                      setActiveHotspotId(null);
+                    }}
+                  >
+                    Thu nhỏ toàn cảnh
+                  </button>
+                )}
+                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                  Đã quan sát: {inspectedHotspots.length}/{scenario.hotspots.length} điểm
+                </span>
+              </div>
+            </div>
+
+            <div className="explore-pill-strip" role="group" aria-label="Chọn góc nhìn">
+              {scenario.hotspots.map((spot, idx) => {
+                const inspected = inspectedHotspots.includes(spot.id);
+                const isActive = activeHotspotId === spot.id;
+                return (
+                  <button
+                    key={spot.id}
+                    type="button"
+                    className={`explore-view-pill ${isActive ? 'is-active' : ''} ${
+                      inspected ? 'is-done' : ''
+                    }`}
+                    onClick={() => handleInspectHotspot(spot.id)}
+                  >
+                    {inspected ? <CheckCircle2 size={14} /> : <Eye size={14} />}
+                    <span>
+                      Góc nhìn {idx + 1}: {spot.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             {activeHotspot ? (
               <div
+                key={activeHotspot.id}
                 style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: 12,
                   padding: '10px 14px',
                   borderRadius: 12,
                   border: '2px solid var(--border-ink)',
                   backgroundColor: '#FFFDF8',
                   marginBottom: 12,
+                  animation: 'slide-up 200ms var(--ease-spring)',
                 }}
               >
-                <div style={{ fontWeight: 800, fontSize: '0.92rem', marginBottom: 4 }}>
-                  {activeHotspot.label}
+                <CharacterAvatar
+                  avatarId="player_female"
+                  sprite={scenario.introSprite ?? dayChapter.personaSprite}
+                  size={52}
+                />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontWeight: 800, fontSize: '0.92rem', marginBottom: 4 }}>
+                    🔍 Đang quan sát: {activeHotspot.label}
+                  </div>
+                  <p style={{ margin: '0 0 6px', fontSize: '0.92rem', lineHeight: 1.5 }}>
+                    {activeHotspot.observation}
+                  </p>
+                  <p
+                    style={{
+                      margin: 0,
+                      fontSize: '0.88rem',
+                      fontStyle: 'italic',
+                      color: 'var(--text-muted)',
+                    }}
+                  >
+                    💭 “{activeHotspot.innerThought}”
+                  </p>
                 </div>
-                <p style={{ margin: '0 0 6px', fontSize: '0.92rem', lineHeight: 1.5 }}>
-                  {activeHotspot.observation}
-                </p>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: '0.88rem',
-                    fontStyle: 'italic',
-                    color: 'var(--text-muted)',
-                  }}
-                >
-                  💭 “{activeHotspot.innerThought}”
-                </p>
               </div>
             ) : (
               <p
@@ -457,8 +537,8 @@ export const GameStage: React.FC<GameStageProps> = ({
                   color: 'var(--text-secondary)',
                 }}
               >
-                Hãy nhấn vào các điểm quan sát trên màn hình để cảm nhận bối cảnh góc nhìn thứ nhất,
-                hoặc nhấn nút bên dưới khi bạn sẵn sàng bước vào tình huống.
+                Nhấn vào từng điểm trên khung cảnh (hoặc chọn nhanh các góc nhìn phía trên) để
+                phóng to quan sát chi tiết và đọc suy nghĩ của nhân vật.
               </p>
             )}
 
