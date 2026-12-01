@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   CheckCircle2,
   Eye,
   Home,
+  Lock,
   MapPin,
   RotateCcw,
   Shield,
@@ -74,25 +76,32 @@ export const GameStage: React.FC<GameStageProps> = ({
     setSelectedChoice(null);
   }, [scenario.id, dayChapter.scenarioIds]);
 
-  // Preload next scenario scene image & current scenario sprites for instant transitions
+  // Preload next scenario scene image, current event CGs, and sprites
   useEffect(() => {
     const nextScenario = SCENARIOS[scenarioIndex + 1];
     if (nextScenario) {
       const img = new Image();
       img.src = assetUrl(nextScenario.sceneImage);
     }
-    const spriteIds = new Set<string>();
-    if (dayChapter.personaSprite) spriteIds.add(dayChapter.personaSprite);
-    if (scenario.introSprite) spriteIds.add(scenario.introSprite);
+    const imagePaths = new Set<string>();
+    if (scenario.dialogueScene) imagePaths.add(scenario.dialogueScene);
+    if (scenario.resolutionScene) imagePaths.add(scenario.resolutionScene);
+    if (dayChapter.personaSprite) {
+      imagePaths.add(`assets/characters/sprites/${dayChapter.personaSprite}.png`);
+    }
+    if (scenario.introSprite) {
+      imagePaths.add(`assets/characters/sprites/${scenario.introSprite}.png`);
+    }
     for (const line of scenario.dialogueLines) {
-      if (line.sprite) spriteIds.add(line.sprite);
+      if (line.sceneImage) imagePaths.add(line.sceneImage);
+      if (line.sprite) imagePaths.add(`assets/characters/sprites/${line.sprite}.png`);
     }
     for (const line of scenario.resolutionDialogue) {
-      if (line.sprite) spriteIds.add(line.sprite);
+      if (line.sprite) imagePaths.add(`assets/characters/sprites/${line.sprite}.png`);
     }
-    for (const id of spriteIds) {
+    for (const p of imagePaths) {
       const img = new Image();
-      img.src = assetUrl(`assets/characters/sprites/${id}.png`);
+      img.src = assetUrl(p);
     }
   }, [scenarioIndex, scenario, dayChapter.personaSprite]);
 
@@ -152,16 +161,32 @@ export const GameStage: React.FC<GameStageProps> = ({
   };
 
   const firstPointsRecorded = progress.firstAttemptPoints[scenario.id];
-  const isBackdropDimmed = phase !== 'explore';
-  const focusRight = scenario.id === 's12' || scenario.id === 's11' || scenario.id === 's3';
+  const allHotspotsInspected = inspectedHotspots.length >= scenario.hotspots.length;
+  const focusRight =
+    phase === 'explore' &&
+    (scenario.id === 's12' || scenario.id === 's11' || scenario.id === 's3');
 
-  // Determine active character sprite and stage alignment
   const currentDialogueLine =
     phase === 'dialogue' && dialogueStep > 0
       ? scenario.dialogueLines[dialogueStep - 1]
       : null;
 
+  const activeSceneImage = (() => {
+    if (phase === 'dialogue' || phase === 'choice' || phase === 'feedback') {
+      return currentDialogueLine?.sceneImage ?? scenario.dialogueScene ?? scenario.sceneImage;
+    }
+    if (phase === 'resolution') {
+      return scenario.resolutionScene ?? scenario.sceneImage;
+    }
+    return scenario.sceneImage;
+  })();
+
+  const isEventCg = activeSceneImage.includes('assets/events/');
+  const isBackdropDimmed = phase === 'day_intro' || (!isEventCg && phase !== 'explore');
+
+  // Show cutout character stage sprite only when NOT already rendered inside a full Story Event CG
   const activeStageSprite = (() => {
+    if (isEventCg) return null;
     if (phase === 'dialogue') {
       if (currentDialogueLine?.sprite) {
         return {
@@ -200,9 +225,11 @@ export const GameStage: React.FC<GameStageProps> = ({
   return (
     <div className="game-viewport">
       <img
-        src={assetUrl(scenario.sceneImage)}
+        src={assetUrl(activeSceneImage)}
         alt={scenario.locationLabel}
-        className={`scene-backdrop ${isBackdropDimmed ? 'is-dimmed' : ''} ${focusRight ? 'is-focus-right' : ''}`}
+        className={`scene-backdrop ${isBackdropDimmed ? 'is-dimmed' : ''} ${
+          isEventCg ? 'is-event-cg' : ''
+        } ${focusRight ? 'is-focus-right' : ''}`}
       />
       <div className="scene-scrim" />
 
@@ -436,16 +463,18 @@ export const GameStage: React.FC<GameStageProps> = ({
             )}
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-muted)' }}>
-                {scenario.title}
+              <span style={{ fontSize: '0.84rem', fontWeight: 700, color: allHotspotsInspected ? 'var(--status-safe)' : 'var(--status-warn)' }}>
+                {allHotspotsInspected
+                  ? `✓ Đã xem đủ ${scenario.hotspots.length}/${scenario.hotspots.length} góc nhìn — Sẵn sàng vào tình huống!`
+                  : `Hãy quan sát hết ${scenario.hotspots.length} góc nhìn (${inspectedHotspots.length}/${scenario.hotspots.length}) để mở khóa tình huống`}
               </span>
               <button
                 type="button"
-                className={`btn-ink ${
-                  inspectedHotspots.length > 0 ? 'btn-primary' : 'btn-secondary'
-                }`}
+                className={`btn-ink ${allHotspotsInspected ? 'btn-primary' : 'btn-secondary'}`}
+                disabled={!allHotspotsInspected}
                 onClick={handleStartDialogue}
               >
+                {!allHotspotsInspected && <Lock size={15} />}
                 <span>Bước vào tình huống</span>
                 <ArrowRight size={17} />
               </button>
@@ -549,12 +578,14 @@ export const GameStage: React.FC<GameStageProps> = ({
                 type="button"
                 className="btn-ink btn-secondary"
                 style={{ padding: '9px 14px', fontSize: '0.85rem' }}
+                disabled={dialogueStep === 0}
                 onClick={() => {
                   soundEngine.playTap();
-                  setPhase('choice');
+                  setDialogueStep((prev) => Math.max(0, prev - 1));
                 }}
               >
-                Tới phần lựa chọn
+                <ArrowLeft size={16} />
+                <span>Thoại trước</span>
               </button>
 
               <button
@@ -737,8 +768,7 @@ export const GameStage: React.FC<GameStageProps> = ({
 
         {phase === 'resolution' && (
           <section
-            className="dialogue-panel"
-            style={{ maxHeight: '72dvh', overflowY: 'auto' }}
+            className="dialogue-panel resolution-panel"
             aria-label="Cách xử lý an toàn và thẻ kiến thức"
           >
             <div style={{ marginBottom: 10 }}>

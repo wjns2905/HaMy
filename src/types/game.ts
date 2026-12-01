@@ -65,6 +65,7 @@ export interface DialogueLine {
   sprite?: CharacterSpriteId;
   emotionLabel?: string;
   stageSide?: 'left' | 'center' | 'right';
+  sceneImage?: string;
   text: string;
 }
 
@@ -92,6 +93,8 @@ export interface Scenario {
   category: ScenarioCategory;
   locationLabel: string;
   sceneImage: string;
+  dialogueScene?: string;
+  resolutionScene?: string;
   introSprite?: CharacterSpriteId;
   hotspots: SceneHotspot[];
   introNarration: string;

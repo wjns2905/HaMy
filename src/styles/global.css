@@ -197,8 +197,13 @@ button:focus-visible,
 }
 
 .scene-backdrop.is-dimmed {
-  filter: brightness(0.76) saturate(0.95);
+  filter: brightness(0.78) saturate(0.96);
   transform: scale(1.015);
+}
+
+.scene-backdrop.is-event-cg {
+  filter: brightness(0.95) saturate(1.02);
+  object-position: center 24%;
 }
 
 .scene-backdrop.is-focus-right {
@@ -399,6 +404,11 @@ button:focus-visible,
   animation: slide-up var(--dur-base) var(--ease-spring);
 }
 
+.resolution-panel {
+  max-height: 58dvh;
+  overflow-y: auto;
+}
+
 .choices-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -503,8 +513,12 @@ button:focus-visible,
 
   .dialogue-panel {
     padding: 14px;
-    max-height: 62dvh;
+    max-height: 60dvh;
     overflow-y: auto;
+  }
+
+  .resolution-panel {
+    max-height: 54dvh;
   }
 
   .hotspot-pin {
@@ -519,6 +533,12 @@ button:focus-visible,
 
   .stage-sprite-img.is-subtle {
     display: none;
+  }
+
+  .scene-backdrop.is-event-cg {
+    object-fit: contain;
+    object-position: center 92px;
+    background-color: #241712;
   }
 }
 

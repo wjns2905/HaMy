@@ -89,6 +89,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'body_shaming',
     locationLabel: 'Trong lớp học — Giờ ra chơi',
     sceneImage: 'assets/scenes/bg_classroom.png',
+    dialogueScene: 'assets/events/cg_s1_teasing_window.png',
+    resolutionScene: 'assets/events/cg_s1_teacher_support.png',
     introSprite: 'minhanh_sad',
     hotspots: [
       {
@@ -270,6 +272,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'school_harassment',
     locationLabel: 'Trong lớp học / Câu lạc bộ',
     sceneImage: 'assets/scenes/bg_classroom.png',
+    dialogueScene: 'assets/events/cg_s2_club_harass.png',
+    resolutionScene: 'assets/events/cg_s1_teacher_support.png',
     introSprite: 'lan_uncomfortable',
     hotspots: [
       {
@@ -433,6 +437,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'street_harassment',
     locationLabel: 'Buổi chiều muộn — Đoạn đường vắng từ trường về nhà',
     sceneImage: 'assets/scenes/bg_afternoon_street.png',
+    dialogueScene: 'assets/events/cg_s3_street_stalker.png',
+    resolutionScene: 'assets/events/cg_s12_lobby_safe.png',
     introSprite: 'lan_scared',
     hotspots: [
       {
@@ -579,6 +585,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'public_privacy',
     locationLabel: 'Ngoài trạm xe buýt / Khu mua sắm ban ngày',
     sceneImage: 'assets/scenes/bg_bus_stop.png',
+    dialogueScene: 'assets/events/cg_s4_bus_candid.png',
+    resolutionScene: 'assets/scenes/bg_bus_stop.png',
     introSprite: 'stranger_phone',
     hotspots: [
       {
@@ -689,6 +697,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'public_privacy',
     locationLabel: 'Trong phòng thử đồ / Nhà vệ sinh công cộng',
     sceneImage: 'assets/scenes/bg_fitting_room.png',
+    dialogueScene: 'assets/events/cg_s5_hidden_cam.png',
+    resolutionScene: 'assets/events/cg_s12_lobby_safe.png',
     introSprite: 'havy_determined',
     hotspots: [
       {
@@ -799,6 +809,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'cyber_bullying',
     locationLabel: 'Phòng ngủ buổi tối — Facebook, TikTok, Instagram',
     sceneImage: 'assets/scenes/bg_bedroom_night.png',
+    dialogueScene: 'assets/events/cg_s6_bedroom_cry.png',
+    resolutionScene: 'assets/events/cg_s8_mother_hug.png',
     introSprite: 'havy_worried',
     hotspots: [
       {
@@ -918,6 +930,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'cyber_bullying',
     locationLabel: 'Phòng ngủ buổi tối — Trang cá nhân mạng xã hội',
     sceneImage: 'assets/scenes/bg_bedroom_night.png',
+    dialogueScene: 'assets/events/cg_s6_bedroom_cry.png',
+    resolutionScene: 'assets/events/cg_s8_mother_hug.png',
     introSprite: 'havy_worried',
     hotspots: [
       {
@@ -1028,6 +1042,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'blackmail',
     locationLabel: 'Buổi tối — Phòng ngủ của bạn',
     sceneImage: 'assets/scenes/bg_bedroom_night.png',
+    dialogueScene: 'assets/events/cg_s8_midnight_threat.png',
+    resolutionScene: 'assets/events/cg_s8_mother_hug.png',
     introSprite: 'anon_shadow',
     hotspots: [
       {
@@ -1174,6 +1190,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'family_boundary',
     locationLabel: 'Phòng ăn — Bữa cơm gia đình',
     sceneImage: 'assets/scenes/bg_family_dining.png',
+    dialogueScene: 'assets/events/cg_s9_family_dinner.png',
+    resolutionScene: 'assets/scenes/bg_family_dining.png',
     introSprite: 'uncle_joking',
     hotspots: [
       {
@@ -1302,6 +1320,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'cyber_bullying',
     locationLabel: 'Buổi chiều — Trong quán cà phê',
     sceneImage: 'assets/scenes/bg_cafe.png',
+    dialogueScene: 'assets/events/cg_s10_cafe_phone.png',
+    resolutionScene: 'assets/events/cg_s10_cafe_phone.png',
     introSprite: 'lan_scared',
     hotspots: [
       {
@@ -1439,6 +1459,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'street_harassment',
     locationLabel: 'Buổi tối muộn — Con ngõ vắng về nhà',
     sceneImage: 'assets/scenes/bg_night_alley.png',
+    dialogueScene: 'assets/events/cg_s11_alley_follow.png',
+    resolutionScene: 'assets/events/cg_s12_lobby_safe.png',
     introSprite: 'stranger_creepy',
     hotspots: [
       {
@@ -1585,6 +1607,8 @@ export const SCENARIOS: Scenario[] = [
     category: 'confined_space',
     locationLabel: 'Bên trong thang máy chung cư / Tòa nhà học thêm',
     sceneImage: 'assets/scenes/bg_elevator.png',
+    dialogueScene: 'assets/events/cg_s12_elevator_tense.png',
+    resolutionScene: 'assets/events/cg_s12_lobby_safe.png',
     introSprite: 'stranger_creepy',
     hotspots: [
       {

@@ -74,6 +74,13 @@ describe('Scenario Data & Asset Integrity', () => {
       const assetPath = path.join(publicDir, scenario.sceneImage);
       expect(fs.existsSync(assetPath)).toBe(true);
 
+      if (scenario.dialogueScene) {
+        expect(fs.existsSync(path.join(publicDir, scenario.dialogueScene))).toBe(true);
+      }
+      if (scenario.resolutionScene) {
+        expect(fs.existsSync(path.join(publicDir, scenario.resolutionScene))).toBe(true);
+      }
+
       const spriteIds = [
         scenario.introSprite,
         ...scenario.dialogueLines.map((l) => l.sprite),
@@ -110,7 +117,7 @@ describe('App Gameplay Flow (UI Integration)', () => {
     window.localStorage.clear();
   });
 
-  it('plays through Day 1 Intro -> Explore -> Dialogue -> Choice -> Feedback -> Knowledge Card', () => {
+  it('enforces viewing all hotspots and all dialogue lines before allowing choices', () => {
     render(<App />);
 
     // Title screen
@@ -121,13 +128,26 @@ describe('App Gameplay Flow (UI Integration)', () => {
     expect(screen.getByText(/Ngày 1: Lớp học/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Quan sát bối cảnh xung quanh/i }));
 
-    // Explore hotspots
+    // Explore hotspots: button must remain disabled until ALL hotspots are inspected
+    const enterBtn = screen.getByRole('button', { name: /Bước vào tình huống/i });
+    expect(enterBtn).toBeDisabled();
+
     fireEvent.click(screen.getByRole('button', { name: /Bàn học & Balo/i }));
     expect(screen.getByText(/Đã quan sát: 1\/2 điểm/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Bước vào tình huống/i }));
+    expect(enterBtn).toBeDisabled();
 
-    // Skip directly to choice
-    fireEvent.click(screen.getByRole('button', { name: /Tới phần lựa chọn/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Bảng lớp & Bục giảng/i }));
+    expect(screen.getByText(/Đã quan sát: 2\/2 điểm/i)).toBeInTheDocument();
+    expect(enterBtn).not.toBeDisabled();
+    fireEvent.click(enterBtn);
+
+    // Dialogue: skip button must NOT exist; step through all lines cleanly
+    expect(screen.queryByRole('button', { name: /Tới phần lựa chọn/i })).not.toBeInTheDocument();
+    const s1Lines = SCENARIOS[0].dialogueLines.length;
+    for (let i = 0; i < s1Lines; i++) {
+      fireEvent.click(screen.getByRole('button', { name: /Tiếp tục/i }));
+    }
+    fireEvent.click(screen.getByRole('button', { name: /Đưa ra lựa chọn/i }));
 
     // Pick suboptimal choice D (0 pts) first, then verify first-attempt lock on retry
     fireEvent.click(screen.getByRole('button', { name: /Cười hùa theo/i }));

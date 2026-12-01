@@ -12,7 +12,8 @@ HaMy/
 │   │   ├── characters/
 │   │   │   ├── hero_cover.png     # Ảnh bìa nhân vật
 │   │   │   └── sprites/           # 21 sprite nhân vật & cảm xúc nền trong suốt (tạo qua ChatGPT)
-│   │   └── scenes/                # 9 bối cảnh minh họa 2D cho 7 ngày (tạo qua ChatGPT)
+│   │   ├── events/                # 14 tranh cảnh sự kiện chi tiết có nhân vật diễn trực tiếp (tạo qua ChatGPT)
+│   │   └── scenes/                # 9 bối cảnh minh họa 2D cho giai đoạn khám phá góc nhìn thứ nhất (tạo qua ChatGPT)
 │   └── favicon.svg
 ├── src/
 │   ├── components/                # UI & màn hình chơi (TitleScreen, GameStage, NotebookModal, EndScreen, CharacterAvatar)
