@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Eye,
   Home,
-  Lock,
   MapPin,
   RotateCcw,
   Shield,
@@ -165,7 +164,26 @@ export const GameStage: React.FC<GameStageProps> = ({
   };
 
   const firstPointsRecorded = progress.firstAttemptPoints[scenario.id];
-  const allHotspotsInspected = inspectedHotspots.length >= scenario.hotspots.length;
+  const nextUninspectedIndex = scenario.hotspots.findIndex(
+    (h) => !inspectedHotspots.includes(h.id)
+  );
+  const nextUninspectedHotspot =
+    nextUninspectedIndex >= 0 ? scenario.hotspots[nextUninspectedIndex] : null;
+  const allHotspotsInspected = nextUninspectedHotspot === null;
+
+  const handleInspectNextHotspot = () => {
+    if (!nextUninspectedHotspot) {
+      handleStartDialogue();
+      return;
+    }
+    soundEngine.playClue();
+    setActiveHotspotId(nextUninspectedHotspot.id);
+    setInspectedHotspots((prev) =>
+      prev.includes(nextUninspectedHotspot.id)
+        ? prev
+        : [...prev, nextUninspectedHotspot.id]
+    );
+  };
   const focusRight =
     phase === 'explore' &&
     (scenario.id === 's12' || scenario.id === 's11' || scenario.id === 's3');
@@ -541,27 +559,36 @@ export const GameStage: React.FC<GameStageProps> = ({
                   color: 'var(--text-secondary)',
                 }}
               >
-                Nhấn vào từng điểm trên khung cảnh (hoặc chọn nhanh các góc nhìn phía trên) để
-                phóng to quan sát chi tiết và đọc suy nghĩ của nhân vật.
+                Bấm “Tiếp theo” để lần lượt xem từng góc nhìn (hoặc chạm trực tiếp vào các điểm
+                trên khung ảnh) trước khi bước vào tình huống.
               </p>
             )}
 
             <div className="explore-footer">
-              <span style={{ fontSize: '0.84rem', fontWeight: 700, color: allHotspotsInspected ? 'var(--status-safe)' : 'var(--status-warn)' }}>
+              <span style={{ fontSize: '0.84rem', fontWeight: 700, color: allHotspotsInspected ? 'var(--status-safe)' : 'var(--text-secondary)' }}>
                 {allHotspotsInspected
                   ? `✓ Đã xem đủ ${scenario.hotspots.length}/${scenario.hotspots.length} góc nhìn — Sẵn sàng vào tình huống!`
-                  : `Hãy quan sát hết ${scenario.hotspots.length} góc nhìn (${inspectedHotspots.length}/${scenario.hotspots.length}) để mở khóa tình huống`}
+                  : `Góc nhìn ${inspectedHotspots.length}/${scenario.hotspots.length} — Bấm Tiếp theo để xem lần lượt`}
               </span>
-              <button
-                type="button"
-                className={`btn-ink ${allHotspotsInspected ? 'btn-primary' : 'btn-secondary'}`}
-                disabled={!allHotspotsInspected}
-                onClick={handleStartDialogue}
-              >
-                {!allHotspotsInspected && <Lock size={15} />}
-                <span>Bước vào tình huống</span>
-                <ArrowRight size={17} />
-              </button>
+              {nextUninspectedHotspot ? (
+                <button
+                  type="button"
+                  className="btn-ink btn-primary"
+                  onClick={handleInspectNextHotspot}
+                >
+                  <span>Tiếp theo: Xem góc nhìn {nextUninspectedIndex + 1}</span>
+                  <ArrowRight size={17} />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn-ink btn-primary"
+                  onClick={handleStartDialogue}
+                >
+                  <span>Bước vào tình huống</span>
+                  <ArrowRight size={17} />
+                </button>
+              )}
             </div>
           </section>
         )}

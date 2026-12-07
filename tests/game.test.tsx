@@ -169,16 +169,19 @@ describe('App Gameplay Flow & Handbook UI (Integration)', () => {
     expect(screen.getByText(/Ngày 1: Lớp học/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Quan sát bối cảnh xung quanh/i }));
 
-    // Explore hotspots: button must remain disabled until ALL hotspots are inspected
-    const enterBtn = screen.getByRole('button', { name: /Bước vào tình huống/i });
-    expect(enterBtn).toBeDisabled();
+    // Explore hotspots via sequential Next button: cannot enter situation until ALL viewpoints are viewed
+    expect(screen.queryByRole('button', { name: /Bước vào tình huống/i })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getAllByRole('button', { name: /Bàn học & Balo/i })[0]);
+    fireEvent.click(screen.getByRole('button', { name: /Tiếp theo: Xem góc nhìn 1/i }));
     expect(screen.getByText(/Đã quan sát: 1\/2 điểm/i)).toBeInTheDocument();
-    expect(enterBtn).toBeDisabled();
+    expect(screen.getByText(/Đang quan sát: Bàn học & Balo/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Bước vào tình huống/i })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getAllByRole('button', { name: /Bảng lớp & Bục giảng/i })[0]);
+    fireEvent.click(screen.getByRole('button', { name: /Tiếp theo: Xem góc nhìn 2/i }));
     expect(screen.getByText(/Đã quan sát: 2\/2 điểm/i)).toBeInTheDocument();
+    expect(screen.getByText(/Đang quan sát: Bảng lớp & Bục giảng/i)).toBeInTheDocument();
+
+    const enterBtn = screen.getByRole('button', { name: /Bước vào tình huống/i });
     expect(enterBtn).not.toBeDisabled();
     fireEvent.click(enterBtn);
 
