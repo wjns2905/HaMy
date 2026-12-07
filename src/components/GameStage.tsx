@@ -377,7 +377,7 @@ export const GameStage: React.FC<GameStageProps> = ({
                   size={84}
                 />
               )}
-              <div style={{ flex: 1, minWidth: 220 }}>
+              <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
                   <span
                     className="pill-badge"
@@ -437,7 +437,7 @@ export const GameStage: React.FC<GameStageProps> = ({
         )}
 
         {phase === 'explore' && (
-          <section className="dialogue-panel" aria-label="Khám phá bối cảnh">
+          <section className="dialogue-panel explore-panel" aria-label="Khám phá bối cảnh">
             <div
               style={{
                 display: 'flex',
@@ -546,7 +546,7 @@ export const GameStage: React.FC<GameStageProps> = ({
               </p>
             )}
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <div className="explore-footer">
               <span style={{ fontSize: '0.84rem', fontWeight: 700, color: allHotspotsInspected ? 'var(--status-safe)' : 'var(--status-warn)' }}>
                 {allHotspotsInspected
                   ? `✓ Đã xem đủ ${scenario.hotspots.length}/${scenario.hotspots.length} góc nhìn — Sẵn sàng vào tình huống!`

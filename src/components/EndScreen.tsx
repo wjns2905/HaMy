@@ -44,7 +44,7 @@ export const EndScreen: React.FC<EndScreenProps> = ({
               gap: 20,
             }}
           >
-            <div style={{ flex: 1, minWidth: 260 }}>
+            <div style={{ flex: 1, minWidth: 'min(100%, 260px)' }}>
               <div
                 className="pill-badge"
                 style={{
@@ -81,7 +81,7 @@ export const EndScreen: React.FC<EndScreenProps> = ({
             <div
               className="card-ink"
               style={{
-                minWidth: 210,
+                minWidth: 'min(100%, 210px)',
                 padding: '18px 22px',
                 textAlign: 'center',
                 backgroundColor: 'var(--raw-cream-100)',
@@ -137,7 +137,7 @@ export const EndScreen: React.FC<EndScreenProps> = ({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))',
               gap: 10,
             }}
           >

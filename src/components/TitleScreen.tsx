@@ -163,17 +163,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             </button>
           </div>
 
-          <div
-            className="card-ink"
-            style={{
-              padding: '12px 16px',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-              gap: 12,
-              backgroundColor: '#FFFDF8',
-              boxShadow: 'var(--shadow-card-sm)',
-            }}
-          >
+          <div className="card-ink title-meta-grid">
             <div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>
                 THỂ LOẠI
@@ -224,7 +214,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
       <footer
         style={{
-          maxWidth: 1200,
+          maxWidth: 1240,
           width: '100%',
           margin: '0 auto',
           display: 'flex',
@@ -307,7 +297,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                         flexWrap: 'wrap',
                       }}
                     >
-                      <div style={{ flex: 1, minWidth: 220 }}>
+                      <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
                           <span
                             className="pill-badge"

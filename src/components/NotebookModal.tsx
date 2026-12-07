@@ -326,7 +326,7 @@ export const NotebookModal: React.FC<NotebookModalProps> = ({
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
                   gap: 8,
                 }}
               >
@@ -378,7 +378,7 @@ export const NotebookModal: React.FC<NotebookModalProps> = ({
                   margin: 0,
                   paddingLeft: 20,
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                   gap: '6px 18px',
                   fontSize: '0.88rem',
                   lineHeight: 1.5,
