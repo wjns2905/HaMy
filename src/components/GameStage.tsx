@@ -23,7 +23,11 @@ import {
   ScenarioPhase,
 } from '../types/game';
 import { assetUrl } from '../utils/assets';
-import { calculateConvertedScore, calculateRawScore } from '../utils/scoring';
+import {
+  TOTAL_SCENARIOS,
+  calculateConvertedScore,
+  calculateRawScore,
+} from '../utils/scoring';
 import { soundEngine } from '../utils/sound';
 import { CharacterAvatar } from './CharacterAvatar';
 
@@ -276,7 +280,7 @@ export const GameStage: React.FC<GameStageProps> = ({
 
           <div className="pill-badge" style={{ backgroundColor: 'var(--bg-overlay-glass)' }}>
             <span>
-              Ngày {scenario.day}/7 • Tình huống {scenario.number}/12
+              Ngày {scenario.day}/7 • Tình huống {scenario.number}/{TOTAL_SCENARIOS}
             </span>
           </div>
         </div>
@@ -301,7 +305,7 @@ export const GameStage: React.FC<GameStageProps> = ({
             aria-label="Mở Sổ tay Kiến thức"
           >
             <BookOpen size={15} />
-            <span>Sổ tay ({progress.unlockedKnowledgeIds.length}/12)</span>
+            <span>Sổ tay ({progress.unlockedKnowledgeIds.length}/{TOTAL_SCENARIOS})</span>
           </button>
 
           <button
@@ -569,17 +573,30 @@ export const GameStage: React.FC<GameStageProps> = ({
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                gap: 8,
+                gap: 10,
                 marginBottom: 10,
               }}
             >
               <span
                 className="pill-badge"
-                style={{ backgroundColor: 'var(--raw-amber-100)', fontSize: '0.78rem' }}
+                style={{
+                  backgroundColor: 'var(--raw-amber-100)',
+                  fontSize: '0.78rem',
+                  borderRadius: 14,
+                  lineHeight: 1.35,
+                }}
               >
                 {scenario.title}
               </span>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+              <span
+                style={{
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  color: 'var(--text-muted)',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                }}
+              >
                 {dialogueStep + 1} / {scenario.dialogueLines.length + 1}
               </span>
             </div>

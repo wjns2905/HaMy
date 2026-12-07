@@ -32,7 +32,9 @@ export type CharacterSpriteId =
   | 'uncle_joking'
   | 'stranger_creepy'
   | 'anon_shadow'
-  | 'stranger_phone';
+  | 'stranger_phone'
+  | 'driver_suspicious'
+  | 'repairman_stranger';
 
 export type ChoiceLetter = 'A' | 'B' | 'C' | 'D';
 
@@ -46,7 +48,9 @@ export type ScenarioCategory =
   | 'cyber_bullying'
   | 'blackmail'
   | 'family_boundary'
-  | 'confined_space';
+  | 'confined_space'
+  | 'rideshare_safety'
+  | 'home_security';
 
 export interface SceneHotspot {
   id: string;

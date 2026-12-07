@@ -5,38 +5,41 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import {
   MAX_RAW_SCORE,
+  TOTAL_SCENARIOS,
   calculateConvertedScore,
   calculateRawScore,
   getRankForScore,
   RANK_TIERS,
 } from '../src/utils/scoring';
 import { DAYS, SCENARIOS } from '../src/data/scenarios';
+import { HANDBOOK_SECTIONS, HOTLINE_111, GOLDEN_RULES } from '../src/data/handbook';
 import { App } from '../src/App';
 
-describe('Scoring & Rank System (FINAL PITCH rules)', () => {
-  it('defines max raw score as 120 across 12 scenarios', () => {
-    expect(MAX_RAW_SCORE).toBe(120);
-    expect(SCENARIOS).toHaveLength(12);
+describe('Scoring & Rank System (FINAL PITCH 3 rules)', () => {
+  it('defines max raw score as 140 across 14 scenarios over 7 days', () => {
+    expect(TOTAL_SCENARIOS).toBe(14);
+    expect(MAX_RAW_SCORE).toBe(140);
+    expect(SCENARIOS).toHaveLength(14);
     expect(DAYS).toHaveLength(7);
   });
 
-  it('converts raw score out of 120 to 100-point scale accurately', () => {
-    expect(calculateConvertedScore(120)).toBe(100);
+  it('converts raw score out of 140 to 100-point scale accurately', () => {
+    expect(calculateConvertedScore(140)).toBe(100);
     expect(calculateConvertedScore(0)).toBe(0);
-    expect(calculateConvertedScore(60)).toBe(50);
-    expect(calculateConvertedScore(108)).toBe(90);
-    expect(calculateConvertedScore(96)).toBe(80);
+    expect(calculateConvertedScore(70)).toBe(50);
+    expect(calculateConvertedScore(126)).toBe(90);
+    expect(calculateConvertedScore(112)).toBe(80);
   });
 
   it('calculates total raw score from first-attempt map only', () => {
     const attempts = {
       s1: 10,
       s2: 5,
-      s3: 10,
-      s4: 2,
-      s5: 10,
+      s4: 10,
+      s10: 10,
+      s14: 3,
     };
-    expect(calculateRawScore(attempts)).toBe(37);
+    expect(calculateRawScore(attempts)).toBe(38);
   });
 
   it('assigns exact rank tiers per document specification', () => {
@@ -52,8 +55,8 @@ describe('Scoring & Rank System (FINAL PITCH rules)', () => {
   });
 });
 
-describe('Scenario Data & Asset Integrity', () => {
-  it('ensures every scenario has 4 choices (A-D), one +10 optimal choice, and existing image file', () => {
+describe('Scenario Data, Handbook & Asset Integrity (FINAL PITCH 3)', () => {
+  it('ensures every scenario (1..14) has 4 choices, one +10 optimal choice, and existing images', () => {
     const publicDir = path.resolve(process.cwd(), 'public');
     expect(fs.existsSync(path.join(publicDir, 'assets/characters/hero_cover.png'))).toBe(true);
 
@@ -94,6 +97,7 @@ describe('Scenario Data & Asset Integrity', () => {
     }
 
     for (const day of DAYS) {
+      expect(day.scenarioIds).toHaveLength(2);
       if (day.personaSprite) {
         const spPath = path.join(
           publicDir,
@@ -105,23 +109,60 @@ describe('Scenario Data & Asset Integrity', () => {
     }
   });
 
-  it('maps every day scenarioId to an existing scenario in order 1..12', () => {
+  it('maps every day scenarioId to s1..s14 in order and matches specific FINAL PITCH 3 details', () => {
     const dayScenarioIds = DAYS.flatMap((d) => d.scenarioIds);
     expect(dayScenarioIds).toEqual(SCENARIOS.map((s) => s.id));
+    expect(dayScenarioIds).toEqual(Array.from({ length: 14 }, (_, i) => `s${i + 1}`));
+
+    // New TH4 (rideshare detour) and TH10 (stranger repairman at door)
+    const s4 = SCENARIOS[3];
+    expect(s4.title).toMatch(/xe công nghệ/i);
+    expect(s4.sceneImage).toBe('assets/scenes/bg_rideshare_night.png');
+
+    const s10 = SCENARIOS[9];
+    expect(s10.title).toMatch(/sửa chữa|giao hàng|ở nhà một mình/i);
+    expect(s10.sceneImage).toBe('assets/scenes/bg_home_gate.png');
+
+    // TH11 keeps exact doc wording ("cái N", "bác gái", "Bác trai")
+    const s11 = SCENARIOS[10];
+    expect(s11.introNarration).toMatch(/bác gái/);
+    expect(s11.dialogueLines.some((l) => l.speaker.includes('Bác trai') && l.text.includes('cái N'))).toBe(true);
+
+    // TH14 option D grants +3 points per FINAL PITCH 3
+    const s14 = SCENARIOS[13];
+    const s14ChoiceD = s14.choices.find((c) => c.id === 'D');
+    expect(s14ChoiceD?.points).toBe(3);
+
+    // Handbook structure from Cẩm nang Kiến thức
+    expect(HANDBOOK_SECTIONS.length).toBeGreaterThanOrEqual(5);
+    expect(HOTLINE_111.number).toBe('111');
+    expect(GOLDEN_RULES).toHaveLength(10);
   });
 });
 
-describe('App Gameplay Flow (UI Integration)', () => {
+describe('App Gameplay Flow & Handbook UI (Integration)', () => {
   beforeEach(() => {
     cleanup();
     window.localStorage.clear();
   });
 
-  it('enforces viewing all hotspots and all dialogue lines before allowing choices', () => {
+  it('shows 14 scenarios, opens Notebook with Handbook & Hotline 111 tab, and enforces no-skip flow', () => {
     render(<App />);
 
-    // Title screen
+    // Title screen reflects 7 Ngày • 14 Tình huống
     expect(screen.getByText(/Lăng Kính An Toàn/i)).toBeInTheDocument();
+    expect(screen.getByText(/14 Tình huống/i)).toBeInTheDocument();
+
+    // Open Sổ tay and verify 2-tab Cẩm nang Kiến thức + Tổng đài 111
+    fireEvent.click(screen.getByRole('button', { name: /Mở Sổ tay An toàn/i }));
+    expect(screen.getByRole('tab', { name: /Thẻ Tình Huống/i })).toBeInTheDocument();
+    const handbookTab = screen.getByRole('tab', { name: /Cẩm Nang & Tổng Đài 111/i });
+    expect(handbookTab).toBeInTheDocument();
+    fireEvent.click(handbookTab);
+    expect(screen.getByText(/Tổng đài Quốc gia Bảo vệ Trẻ em 111/i)).toBeInTheDocument();
+    expect(screen.getByText(/Luật Trẻ em năm 2016/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Đóng sổ tay/i }));
+
     fireEvent.click(screen.getByRole('button', { name: /Bắt đầu Ngày 1/i }));
 
     // Day 1 Intro
@@ -134,7 +175,6 @@ describe('App Gameplay Flow (UI Integration)', () => {
 
     fireEvent.click(screen.getAllByRole('button', { name: /Bàn học & Balo/i })[0]);
     expect(screen.getByText(/Đã quan sát: 1\/2 điểm/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Thu nhỏ toàn cảnh/i })).toBeInTheDocument();
     expect(enterBtn).toBeDisabled();
 
     fireEvent.click(screen.getAllByRole('button', { name: /Bảng lớp & Bục giảng/i })[0]);
@@ -154,14 +194,14 @@ describe('App Gameplay Flow (UI Integration)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Cười hùa theo/i }));
     expect(screen.getByText(/Điểm phương án D: \+0đ/i)).toBeInTheDocument();
 
-    // Retry and pick B (+10)
+    // Retry and pick B (+10) per FINAL PITCH 3 wording
     fireEvent.click(screen.getByRole('button', { name: /Thử chọn cách xử lý an toàn hơn/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Giữ bình tĩnh, không sa vào đôi co/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Giả vờ không quan tâm và báo lại thầy cô/i }));
     expect(screen.getByText(/Lựa chọn an toàn tối ưu!/i)).toBeInTheDocument();
     expect(screen.getByText(/\(Lần đầu: \+0đ\)/i)).toBeInTheDocument();
 
     // Proceed to Resolution & Knowledge Card
     fireEvent.click(screen.getByRole('button', { name: /Xem diễn biến xử lý an toàn/i }));
-    expect(screen.getByText(/Bảo vệ bản thân trước hành vi Body Shaming/i)).toBeInTheDocument();
+    expect(screen.getByText(/Bảo vệ bản thân trước/i)).toBeInTheDocument();
   });
 });

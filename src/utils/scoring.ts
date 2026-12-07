@@ -1,8 +1,8 @@
 import { RankTier, SavedProgress } from '../types/game';
 
-export const TOTAL_SCENARIOS = 12;
+export const TOTAL_SCENARIOS = 14;
 export const MAX_POINTS_PER_SCENARIO = 10;
-export const MAX_RAW_SCORE = TOTAL_SCENARIOS * MAX_POINTS_PER_SCENARIO; // 120
+export const MAX_RAW_SCORE = TOTAL_SCENARIOS * MAX_POINTS_PER_SCENARIO; // 140
 
 export const RANK_TIERS: RankTier[] = [
   {
@@ -59,7 +59,7 @@ export function getRankForScore(convertedScore: number): RankTier {
   return found ?? RANK_TIERS[RANK_TIERS.length - 1];
 }
 
-const STORAGE_KEY = 'lang_kinh_an_toan_progress_v1';
+const STORAGE_KEY = 'lang_kinh_an_toan_progress_v2';
 
 export const DEFAULT_PROGRESS: SavedProgress = {
   firstAttemptPoints: {},

@@ -2,12 +2,7 @@ import React from 'react';
 import { Award, BookOpen, Home, RotateCcw, ShieldCheck } from 'lucide-react';
 import { SCENARIOS } from '../data/scenarios';
 import { SavedProgress } from '../types/game';
-import {
-  MAX_RAW_SCORE,
-  calculateConvertedScore,
-  calculateRawScore,
-  getRankForScore,
-} from '../utils/scoring';
+import { MAX_RAW_SCORE, TOTAL_SCENARIOS, calculateConvertedScore, calculateRawScore, getRankForScore } from '../utils/scoring';
 
 interface EndScreenProps {
   progress: SavedProgress;
@@ -58,7 +53,7 @@ export const EndScreen: React.FC<EndScreenProps> = ({
                 }}
               >
                 <Award size={15} />
-                <span>Hoàn thành hành trình 7 Ngày — 12 Tình huống</span>
+                <span>Hoàn thành hành trình 7 Ngày — {TOTAL_SCENARIOS} Tình huống</span>
               </div>
 
               <h1
@@ -122,7 +117,7 @@ export const EndScreen: React.FC<EndScreenProps> = ({
             </button>
             <button type="button" className="btn-ink btn-safe" onClick={onOpenNotebook}>
               <BookOpen size={17} />
-              <span>Xem Sổ Tay An Toàn ({progress.unlockedKnowledgeIds.length}/12)</span>
+              <span>Xem Sổ Tay An Toàn ({progress.unlockedKnowledgeIds.length}/{TOTAL_SCENARIOS})</span>
             </button>
             <button type="button" className="btn-ink btn-secondary" onClick={onBackHome}>
               <Home size={17} />

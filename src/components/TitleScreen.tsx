@@ -12,7 +12,12 @@ import {
 import { DAYS, SCENARIOS } from '../data/scenarios';
 import { SavedProgress } from '../types/game';
 import { assetUrl } from '../utils/assets';
-import { calculateConvertedScore, calculateRawScore } from '../utils/scoring';
+import {
+  MAX_RAW_SCORE,
+  TOTAL_SCENARIOS,
+  calculateConvertedScore,
+  calculateRawScore,
+} from '../utils/scoring';
 
 interface TitleScreenProps {
   progress: SavedProgress;
@@ -56,7 +61,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             aria-label="Mở Sổ tay An toàn"
           >
             <BookOpen size={16} />
-            <span>Sổ tay ({progress.unlockedKnowledgeIds.length}/12)</span>
+            <span>Sổ tay ({progress.unlockedKnowledgeIds.length}/{TOTAL_SCENARIOS})</span>
           </button>
 
           <button
@@ -86,7 +91,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             className="pill-badge"
             style={{ backgroundColor: '#FEF2D9', color: '#4A3328' }}
           >
-            <span>Nhập vai góc nhìn thứ nhất • 7 Ngày • 12 Tình huống</span>
+            <span>Nhập vai góc nhìn thứ nhất • 7 Ngày • {TOTAL_SCENARIOS} Tình huống</span>
           </div>
 
           <h1 className="title-display">
@@ -125,7 +130,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 >
                   <Play size={18} />
                   <span>
-                    Tiếp tục ({completedCount}/12 tình huống • {currentScore}đ)
+                    Tiếp tục ({completedCount}/{TOTAL_SCENARIOS} tình huống • {currentScore}đ)
                   </span>
                 </button>
                 <button
@@ -230,7 +235,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           color: 'var(--text-muted)',
         }}
       >
-        <span>Thang điểm tính theo lựa chọn đầu tiên (tối đa 120đ quy đổi về 100đ).</span>
+        <span>Thang điểm tính theo lựa chọn đầu tiên (tối đa {MAX_RAW_SCORE}đ quy đổi về 100đ).</span>
         <span>Hỗ trợ lưu tiến trình tự động trên trình duyệt.</span>
       </footer>
 
@@ -269,9 +274,15 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
             <div style={{ display: 'grid', gap: 10 }}>
               {DAYS.map((day) => {
-                const firstScenarioIdx = SCENARIOS.findIndex(
-                  (s) => s.id === day.scenarioIds[0]
-                );
+                const dayScenarios = day.scenarioIds
+                  .map((id) => ({
+                    idx: SCENARIOS.findIndex((s) => s.id === id),
+                    sc: SCENARIOS.find((s) => s.id === id),
+                  }))
+                  .filter((item): item is { idx: number; sc: (typeof SCENARIOS)[number] } =>
+                    Boolean(item.sc && item.idx >= 0)
+                  );
+                const firstScenarioIdx = dayScenarios[0]?.idx ?? 0;
                 const doneInDay = day.scenarioIds.filter((id) =>
                   progress.completedScenarioIds.includes(id)
                 ).length;
@@ -283,46 +294,83 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                     style={{
                       padding: 14,
                       boxShadow: 'var(--shadow-card-sm)',
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: 14,
-                      flexWrap: 'wrap',
+                      display: 'grid',
+                      gap: 10,
                     }}
                   >
-                    <div style={{ flex: 1, minWidth: 220 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                        <span
-                          className="pill-badge"
-                          style={{
-                            padding: '2px 9px',
-                            fontSize: '0.75rem',
-                            backgroundColor:
-                              doneInDay === day.scenarioIds.length
-                                ? 'var(--status-safe-bg)'
-                                : 'var(--raw-amber-100)',
-                          }}
-                        >
-                          Ngày {day.day} ({doneInDay}/{day.scenarioIds.length})
-                        </span>
-                        <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                          Thân phận: {day.personaName}
-                        </span>
-                      </div>
-                      <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>{day.title}</div>
-                    </div>
-
-                    <button
-                      type="button"
-                      className="btn-ink btn-primary"
-                      style={{ padding: '8px 16px', fontSize: '0.88rem' }}
-                      onClick={() => {
-                        setShowChapters(false);
-                        onJumpToScenario(firstScenarioIdx >= 0 ? firstScenarioIdx : 0);
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: 14,
+                        flexWrap: 'wrap',
                       }}
                     >
-                      Vào Ngày {day.day}
-                    </button>
+                      <div style={{ flex: 1, minWidth: 220 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                          <span
+                            className="pill-badge"
+                            style={{
+                              padding: '2px 9px',
+                              fontSize: '0.75rem',
+                              backgroundColor:
+                                doneInDay === day.scenarioIds.length
+                                  ? 'var(--status-safe-bg)'
+                                  : 'var(--raw-amber-100)',
+                            }}
+                          >
+                            Ngày {day.day} ({doneInDay}/{day.scenarioIds.length})
+                          </span>
+                          <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                            Thân phận: {day.personaName}
+                          </span>
+                        </div>
+                        <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>{day.title}</div>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="btn-ink btn-primary"
+                        style={{ padding: '8px 16px', fontSize: '0.88rem' }}
+                        onClick={() => {
+                          setShowChapters(false);
+                          onJumpToScenario(firstScenarioIdx);
+                        }}
+                      >
+                        Vào Ngày {day.day}
+                      </button>
+                    </div>
+
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: 8,
+                        paddingTop: 8,
+                        borderTop: '1.5px dashed rgba(42, 27, 20, 0.14)',
+                      }}
+                    >
+                      {dayScenarios.map(({ idx, sc }) => (
+                        <button
+                          key={sc.id}
+                          type="button"
+                          className="btn-ink btn-secondary"
+                          style={{
+                            padding: '5px 10px',
+                            fontSize: '0.8rem',
+                            fontWeight: 600,
+                            borderRadius: 10,
+                          }}
+                          onClick={() => {
+                            setShowChapters(false);
+                            onJumpToScenario(idx);
+                          }}
+                        >
+                          {sc.title}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 );
               })}
@@ -369,7 +417,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 <strong>1. Ý tưởng cốt lõi (Nhóm 2 — TDSTKN)</strong>
                 <p style={{ margin: '6px 0 0', color: 'var(--text-secondary)' }}>
                   Người chơi liên tục thức dậy trong thân phận của những người khác nhau qua 7 ngày
-                  (12 tình huống thực tế), nhận ra rằng bất kỳ ai cũng có thể đối diện với hành vi
+                  ({TOTAL_SCENARIOS} tình huống thực tế), nhận ra rằng bất kỳ ai cũng có thể đối diện với hành vi
                   quấy rối, body shaming hoặc xâm phạm quyền riêng tư.
                 </p>
               </div>
@@ -386,10 +434,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               <div className="card-ink" style={{ padding: 14, boxShadow: 'var(--shadow-card-sm)' }}>
                 <strong>3. Gắn kết Mục tiêu Phát triển Bền vững (UNESCO SDGs)</strong>
                 <p style={{ margin: '6px 0 0', color: 'var(--text-secondary)' }}>
-                  Trò chơi đóng góp trực tiếp vào <strong>SDG 4</strong> (Giáo dục chất lượng & môi
-                  trường học đường an toàn), <strong>SDG 5</strong> (Bình đẳng giới & chống quấy rối),{' '}
-                  <strong>SDG 10</strong> (Giảm bất bình đẳng) và <strong>SDG 16</strong> (Bảo vệ
-                  quyền riêng tư & công lý).
+                  Trò chơi đóng góp trực tiếp vào <strong>SDG 3</strong> (Sức khỏe tinh thần &amp; an
+                  toàn số), <strong>SDG 4</strong> (Giáo dục chất lượng &amp; môi trường học đường
+                  an toàn), <strong>SDG 5</strong> (Bình đẳng giới &amp; chống quấy rối),{' '}
+                  <strong>SDG 10</strong> (Giảm bất bình đẳng), <strong>SDG 11</strong> (Không gian
+                  đô thị an toàn) và <strong>SDG 16</strong> (Bảo vệ quyền riêng tư &amp; công lý).
                 </p>
               </div>
             </div>
