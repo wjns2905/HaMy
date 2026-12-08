@@ -215,24 +215,22 @@ describe('App Gameplay Flow & Handbook UI (Integration)', () => {
     expect(handbookBtn).toBeInTheDocument();
     fireEvent.click(handbookBtn);
 
-    // Cover / Page 1 of 8
+    // Cover / Page 1 of 12
     expect(screen.getByText(/Cuốn Sách Cẩm Nang Lăng Kính An Toàn/i)).toBeInTheDocument();
-    expect(screen.getByText(/Trang 1 \/ 8/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trang 1 \/ 12/i)).toBeInTheDocument();
 
     // Flip forward to Page 2 & onward cleanly
     const nextBtn = screen.getByRole('button', { name: /Trang sau/i });
     fireEvent.click(nextBtn);
-    expect(screen.getByText(/Trang 2 \/ 8/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trang 2 \/ 12/i)).toBeInTheDocument();
 
-    // Jump via bookmark tab to page 7 (Hotline 111) & page 8 (10 Golden Rules)
-    fireEvent.click(screen.getByRole('button', { name: /Trang 7/i }));
-    expect(screen.getByText(/Trang 7 \/ 8/i)).toBeInTheDocument();
-    expect(
-      screen.getAllByText(/Tổng đài Quốc gia Bảo vệ Trẻ em 111/i).length
-    ).toBeGreaterThanOrEqual(1);
+    // Jump via bookmark tab to Page 11 (Hotline 111) & Page 12 (10 Golden Rules)
+    fireEvent.click(screen.getByRole('button', { name: /11\./i }));
+    expect(screen.getByText(/Trang 11 \/ 12/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tổng đài Quốc gia Bảo vệ Trẻ em 111/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Trang sau/i }));
-    expect(screen.getByText(/Trang 8 \/ 8/i)).toBeInTheDocument();
+    fireEvent.click(nextBtn);
+    expect(screen.getByText(/Trang 12 \/ 12/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /10 Nguyên Tắc Vàng Tự Bảo Vệ Bản Thân/i })
     ).toBeInTheDocument();
@@ -241,7 +239,7 @@ describe('App Gameplay Flow & Handbook UI (Integration)', () => {
     expect(screen.queryByText(/Cuốn Sách Cẩm Nang Lăng Kính An Toàn/i)).not.toBeInTheDocument();
   });
 
-  it('renders publishable 10-page reading view without any print or download controls', () => {
+  it('renders unified 12-page book view without any print or download controls', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /Cẩm Nang An Toàn/i }));
 
@@ -249,9 +247,9 @@ describe('App Gameplay Flow & Handbook UI (Integration)', () => {
     expect(screen.queryByRole('button', { name: /In \/ Xuất PDF/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Tải E-Book/i })).not.toBeInTheDocument();
 
-    // Toggle full 10-page book reading overview
-    fireEvent.click(screen.getByRole('button', { name: /Xem toàn bộ 10 trang/i }));
-    expect(screen.getByText(/Bìa Trước • Ấn Bản Sách Giáo Dục/i)).toBeInTheDocument();
-    expect(screen.getByText(/Bìa Sau • Kênh Hỗ Trợ & Tham Khảo/i)).toBeInTheDocument();
+    // Toggle full 12-page book reading overview
+    fireEvent.click(screen.getByRole('button', { name: /Xem toàn bộ 12 trang/i }));
+    expect(screen.getByText(/Trang 1 \/ 12/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trang 12 \/ 12/i)).toBeInTheDocument();
   });
 });

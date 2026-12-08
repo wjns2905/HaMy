@@ -686,7 +686,7 @@ button:focus-visible,
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
   overflow-x: auto;
   padding: 2px 2px 4px;
   scrollbar-width: none;
@@ -699,14 +699,14 @@ button:focus-visible,
 
 .storybook-bookmark {
   flex-shrink: 0;
-  padding: 4px 8px;
+  padding: 3.5px 6px;
   border-radius: 9999px;
   border: 2px solid var(--border-ink);
   background-color: rgba(255, 253, 251, 0.9);
   color: var(--text-primary);
-  font-size: 0.72rem;
+  font-size: 0.67rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   white-space: nowrap;
   box-shadow: 0 2px 0 var(--border-ink);
   transition: transform var(--dur-fast) var(--ease-spring);
@@ -846,14 +846,63 @@ button:focus-visible,
   margin-bottom: 10px;
 }
 
-.storybook-decal img,
-.print-cover-art img {
+.storybook-decal img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   -webkit-user-drag: none;
   user-select: none;
+}
+
+.storybook-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.storybook-lead {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.storybook-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 6px;
+}
+
+.storybook-channel-chip {
+  padding: 6px 9px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-ink);
+  background-color: #FFFDFB;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.storybook-channel-chip div {
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.storybook-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.storybook-rule-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 11px;
+  border: 2px solid var(--border-ink);
+  font-size: 0.77rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .storybook-mascot-sticker {
@@ -946,7 +995,7 @@ button:focus-visible,
   font-size: 0.78rem;
 }
 
-/* Read-Only 10-page Storybook Overview */
+/* Read-Only 12-page Uniform Storybook Overview */
 .storybook-print-pages {
   display: none;
   flex: 1;
@@ -963,81 +1012,125 @@ button:focus-visible,
 
 .storybook-print-pages.is-preview-visible {
   display: grid;
-  grid-template-columns: minmax(0, 920px);
+  grid-template-columns: minmax(0, 960px);
   justify-content: center;
 }
 
 .print-sheet {
   width: 100%;
-  height: clamp(500px, 66dvh, 590px);
-  background-color: #FFFDF8;
+  height: clamp(540px, 68dvh, 610px);
+  background-color: #FFFDF6;
   border: 2.5px solid var(--border-ink);
   border-radius: 18px;
-  padding: clamp(14px, 2vw, 20px);
   box-shadow: 0 6px 18px rgba(59, 43, 40, 0.14);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
   overflow: hidden;
 }
 
-.print-cover-sheet {
-  background: linear-gradient(155deg, #FFF4F0 0%, #FDF1D6 100%);
-  text-align: center;
+.print-sheet .storybook-card,
+.print-sheet .storybook-callout {
+  padding: 8px 10px;
+  font-size: 0.8rem;
 }
 
-.print-cover-body {
+.print-sheet .storybook-list {
+  margin-top: 4px;
+  gap: 2.5px;
+  line-height: 1.4;
+}
+
+.print-sheet .storybook-table {
+  font-size: 0.76rem;
+}
+
+.print-sheet .storybook-table th,
+.print-sheet .storybook-table td {
+  padding: 4px 6px;
+}
+
+.print-sheet .storybook-stack {
+  gap: 6px;
+}
+
+.print-sheet .storybook-decal {
+  margin-bottom: 7px;
+}
+
+.print-sheet .storybook-quote-bubble {
+  padding: 7px 10px;
+  font-size: 0.79rem;
+  line-height: 1.38;
+}
+
+.print-sheet-spread {
+  position: relative;
   flex: 1;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-}
-
-.print-cover-title {
-  font-family: var(--raw-font-display);
-  margin: 0;
-  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
-  line-height: 1.15;
-}
-
-.print-cover-sub {
-  margin: 0;
-  font-size: clamp(0.86rem, 1.4vw, 0.96rem);
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.print-cover-art {
-  width: min(440px, 88%);
-  aspect-ratio: 16 / 9.5;
-  border: 3px solid var(--border-ink);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 4px 0 var(--border-ink);
-}
-
-.print-sheet-header {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.print-sheet-grid {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
-  padding-right: 4px;
+}
+
+.print-sheet-spread::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(59, 43, 40, 0) 0%,
+    rgba(59, 43, 40, 0.07) 45%,
+    rgba(59, 43, 40, 0.13) 50%,
+    rgba(59, 43, 40, 0.07) 55%,
+    rgba(59, 43, 40, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.print-half-page {
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(10px, 1.5vw, 15px);
+}
+
+.print-half-left {
+  background: linear-gradient(180deg, #FFF9F2 0%, #FFFDF7 100%);
+  border-right: 2px dashed rgba(59, 43, 40, 0.18);
+}
+
+.print-half-right {
+  background-color: #FFFDFB;
+}
+
+.print-half-inner {
+  height: 100%;
+  border: 2px dashed rgba(59, 43, 40, 0.16);
+  border-radius: 13px;
+  padding: clamp(9px, 1.4vw, 13px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.print-page-heading {
+  font-family: var(--raw-font-display);
+  margin: 0 0 3px;
+  font-size: clamp(1.02rem, 1.8vw, 1.28rem);
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.print-page-sub {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.38;
 }
 
 .print-folio {
@@ -1047,11 +1140,12 @@ button:focus-visible,
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-muted);
-  border-top: 1.5px dashed rgba(59, 43, 40, 0.24);
-  padding-top: 8px;
+  background-color: #FFF9F2;
+  border-top: 2px dashed rgba(59, 43, 40, 0.22);
+  padding: 7px 14px;
 }
 
 @media (max-width: 760px) {
@@ -1060,15 +1154,66 @@ button:focus-visible,
   }
 
   .print-sheet {
-    height: auto;
-    min-height: clamp(460px, 66dvh, 560px);
-    overflow: visible;
+    height: 1330px;
+    overflow: hidden;
   }
 
-  .print-sheet-grid {
+  .print-sheet-spread {
     grid-template-columns: 1fr;
-    overflow-y: visible;
-    padding-right: 0;
+    overflow: hidden;
+  }
+
+  .print-sheet-spread::after {
+    display: none;
+  }
+
+  .print-half-page {
+    overflow: hidden;
+    padding: 6px 8px;
+  }
+
+  .print-half-inner {
+    height: auto;
+    overflow: visible;
+    padding: 8px 9px;
+  }
+
+  .print-sheet .print-page-heading {
+    font-size: 1rem;
+  }
+
+  .print-sheet .print-page-sub {
+    margin-bottom: 5px;
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+
+  .print-sheet .storybook-card,
+  .print-sheet .storybook-callout {
+    padding: 6px 8px;
+    font-size: 0.73rem;
+    line-height: 1.35;
+  }
+
+  .print-sheet .storybook-quote-bubble {
+    padding: 6px 8px;
+    font-size: 0.73rem;
+    line-height: 1.32;
+  }
+
+  .print-sheet .storybook-rule-chip {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    line-height: 1.32;
+  }
+
+  .print-half-left {
+    border-right: none;
+    border-bottom: 2px dashed rgba(59, 43, 40, 0.18);
+  }
+
+  .storybook-rules-grid {
+    grid-template-columns: 1fr;
   }
 }
 

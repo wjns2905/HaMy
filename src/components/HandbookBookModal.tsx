@@ -60,14 +60,20 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
   const [viewMode, setViewMode] = useState<'book' | 'overview'>('book');
   const touchStartX = useRef<number | null>(null);
 
+  const secIntro = HANDBOOK_SECTIONS[0];
+  const secIdentify = HANDBOOK_SECTIONS[1];
+  const secBounds = HANDBOOK_SECTIONS[2];
+  const secSkills = HANDBOOK_SECTIONS[3];
+  const secSupport = HANDBOOK_SECTIONS[4];
+
   const pages: StorybookPageSpec[] = [
     {
       id: 'cover',
       pageNumber: 1,
-      tabLabel: 'Mở đầu',
+      tabLabel: '1. Mở đầu',
       chapterBadge: 'Trang Bìa • Lời Ngỏ',
       title: 'Cuốn Sách Cẩm Nang Lăng Kính An Toàn',
-      subtitle: 'Người bạn nhỏ đồng hành bảo vệ quyền riêng tư & ranh giới cá nhân',
+      subtitle: 'Ấn bản sách tranh giáo dục kỹ năng dành cho học sinh THCS & THPT',
       illustration: 'assets/characters/hero_cover.png',
       mascotAvatar: 'player_female',
       mascotSprite: 'minhanh_relieved',
@@ -75,36 +81,33 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Bạn có quyền được tôn trọng, được an toàn và được lên tiếng!”',
       accentBg: '#FDE8E6',
       accentColor: '#C85047',
-      renderRightPage: () => {
-        const sec = HANDBOOK_SECTIONS[0];
-        return (
-          <div style={{ display: 'grid', gap: 12 }}>
-            <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
-              <strong>Lời ngỏ dành cho bạn nhỏ</strong>
-              <p style={{ margin: '6px 0 0', lineHeight: 1.55 }}>{sec.intro}</p>
-            </div>
-            {sec.highlightNote && (
-              <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
-                <strong style={{ color: '#2C7354' }}>Thông điệp cốt lõi</strong>
-                <p style={{ margin: '5px 0 0', lineHeight: 1.5 }}>{sec.highlightNote}</p>
-              </div>
-            )}
-            <div className="storybook-card">
-              <strong style={{ fontSize: '0.94rem' }}>{sec.subsections[0].title}</strong>
-              <ul className="storybook-list">
-                {sec.subsections[0].bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
+            <strong>Lời ngỏ dành cho bạn nhỏ</strong>
+            <p style={{ margin: '5px 0 0', lineHeight: 1.5 }}>{secIntro.intro}</p>
           </div>
-        );
-      },
+          {secIntro.highlightNote && (
+            <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
+              <strong style={{ color: '#2C7354' }}>Thông điệp cốt lõi</strong>
+              <p style={{ margin: '4px 0 0', lineHeight: 1.48 }}>{secIntro.highlightNote}</p>
+            </div>
+          )}
+          <div className="storybook-card">
+            <strong style={{ fontSize: '0.9rem' }}>{secIntro.subsections[0].title}</strong>
+            <ul className="storybook-list">
+              {secIntro.subsections[0].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ),
     },
     {
       id: 'harassment',
       pageNumber: 2,
-      tabLabel: 'Quấy rối',
+      tabLabel: '2. Quấy rối',
       chapterBadge: 'Chương 1 • Nhận Diện',
       title: 'Quấy Rối Là Gì? 4 Dạng Thường Gặp',
       subtitle: 'Nhận ra sớm những lời nói, cử chỉ hay tin nhắn khiến bạn bất an',
@@ -115,356 +118,395 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Đùa thôi mà không phải lý do để làm bạn khó chịu hay sợ hãi!”',
       accentBg: '#FDF1D6',
       accentColor: '#9E600A',
-      renderRightPage: () => {
-        const sec = HANDBOOK_SECTIONS[1];
-        return (
-          <div style={{ display: 'grid', gap: 10 }}>
-            <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.55, color: 'var(--text-secondary)' }}>
-              {sec.intro}
-            </p>
-            <div className="storybook-card">
-              <strong style={{ fontSize: '0.93rem' }}>{sec.subsections[0].title}</strong>
-              <ul className="storybook-list">
-                {sec.subsections[0].bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
-            {sec.highlightNote && (
-              <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
-                <strong>Ghi nhớ nhỏ</strong>
-                <p style={{ margin: '4px 0 0', lineHeight: 1.5 }}>{sec.highlightNote}</p>
-              </div>
-            )}
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <p className="storybook-lead">
+            Quấy rối là những hành vi, lời nói, cử chỉ hoặc cách tiếp cận không được mong muốn,
+            gây khó chịu, bị xúc phạm, bị đe dọa hoặc xâm phạm quyền riêng tư.
+          </p>
+          <div className="storybook-card">
+            <strong style={{ fontSize: '0.9rem' }}>{secIdentify.subsections[0].title}</strong>
+            <ul className="storybook-list">
+              {secIdentify.subsections[0].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
           </div>
-        );
-      },
+        </div>
+      ),
     },
     {
       id: 'bullying',
       pageNumber: 3,
-      tabLabel: 'Bắt nạt',
+      tabLabel: '3. Bắt nạt',
       chapterBadge: 'Chương 2 • UNICEF',
-      title: 'Phân Biệt Quấy Rối & Bắt Nạt',
-      subtitle: '3 dấu hiệu UNICEF và 5 tín hiệu cảnh báo cần chú ý ngay',
+      title: 'Nhận Diện Bắt Nạt & Bảng Phân Biệt',
+      subtitle: '3 đặc điểm theo UNICEF và điểm khác nhau giữa Quấy rối với Bắt nạt',
       illustration: 'assets/events/cg_s1_teasing_window.png',
-      mascotAvatar: 'friend_male',
+      mascotAvatar: 'friend_female',
       mascotSprite: 'lan_uncomfortable',
       mascotQuote:
-        '“Dù xảy ra một lần hay nhiều lần, cảm giác không an toàn đều cần được bảo vệ!”',
+        '“Không nên chỉ dựa vào tần suất để phủ nhận tính nghiêm trọng của hành vi xâm phạm!”',
       accentBg: '#E8F1F7',
       accentColor: '#356384',
-      renderRightPage: () => {
-        const sec = HANDBOOK_SECTIONS[1];
-        return (
-          <div style={{ display: 'grid', gap: 10 }}>
-            <div className="storybook-card">
-              <strong style={{ fontSize: '0.92rem' }}>{sec.subsections[1].title}</strong>
-              <ul className="storybook-list">
-                {sec.subsections[1].bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
-            {sec.comparisonRows && (
-              <div style={{ overflowX: 'auto' }}>
-                <table className="storybook-table">
-                  <thead>
-                    <tr>
-                      <th>Tiêu chí</th>
-                      <th>Quấy rối</th>
-                      <th>Bắt nạt</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sec.comparisonRows.map((row) => (
-                      <tr key={row.criteria}>
-                        <td>
-                          <strong>{row.criteria}</strong>
-                        </td>
-                        <td>{row.harassment}</td>
-                        <td>{row.bullying}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            <div className="storybook-card" style={{ backgroundColor: '#FCE8EB' }}>
-              <strong style={{ fontSize: '0.92rem', color: '#B3283A' }}>
-                {sec.subsections[2].title}
-              </strong>
-              <ul className="storybook-list">
-                {sec.subsections[2].bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <div className="storybook-card">
+            <strong style={{ fontSize: '0.88rem' }}>{secIdentify.subsections[1].title}</strong>
+            <ul className="storybook-list">
+              {secIdentify.subsections[1].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
           </div>
-        );
-      },
+          {secIdentify.comparisonRows && (
+            <table className="storybook-table">
+              <thead>
+                <tr>
+                  <th>Tiêu chí</th>
+                  <th>Quấy rối</th>
+                  <th>Bắt nạt</th>
+                </tr>
+              </thead>
+              <tbody>
+                {secIdentify.comparisonRows.map((row) => (
+                  <tr key={row.criteria}>
+                    <td>
+                      <strong>{row.criteria}</strong>
+                    </td>
+                    <td>{row.harassment}</td>
+                    <td>{row.bullying}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      ),
+    },
+    {
+      id: 'warnings',
+      pageNumber: 4,
+      tabLabel: '4. Cảnh báo',
+      chapterBadge: 'Chương 3 • Tín Hiệu Đỏ',
+      title: '5 Dấu Hiệu Cảnh Báo Cần Chú Ý',
+      subtitle: 'Tin vào cảm giác bất an của bản thân và lên tiếng sớm trước khi quá muộn',
+      illustration: 'assets/events/cg_s4_rideshare_detour.png',
+      mascotAvatar: 'player_male',
+      mascotSprite: 'dat_calm',
+      mascotQuote:
+        '“Cảm giác không thoải mái là tín hiệu đáng được chú ý — đừng chờ chuyện lớn mới nhờ giúp!”',
+      accentBg: '#FCE8EB',
+      accentColor: '#B3283A',
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <div className="storybook-card" style={{ backgroundColor: '#FCE8EB' }}>
+            <strong style={{ fontSize: '0.92rem', color: '#B3283A' }}>
+              {secIdentify.subsections[2].title}
+            </strong>
+            <ul className="storybook-list">
+              {secIdentify.subsections[2].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+          {secIdentify.highlightNote && (
+            <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
+              <strong>Lời nhắc an toàn</strong>
+              <p style={{ margin: '4px 0 0', lineHeight: 1.5 }}>{secIdentify.highlightNote}</p>
+            </div>
+          )}
+        </div>
+      ),
     },
     {
       id: 'boundaries',
-      pageNumber: 4,
-      tabLabel: 'Nói KHÔNG',
-      chapterBadge: 'Chương 3 • Ranh Giới',
-      title: 'Ranh Giới Cá Nhân & Quyền Nói KHÔNG',
-      subtitle: 'Cơ thể, cảm xúc và thông tin của bạn do chính bạn làm chủ',
+      pageNumber: 5,
+      tabLabel: '5. Ranh giới',
+      chapterBadge: 'Chương 4 • Vùng An Toàn',
+      title: '4 Loại Ranh Giới Cá Nhân Của Bạn',
+      subtitle: 'Xác định điều gì làm bạn thoải mái để bảo vệ cơ thể, cảm xúc và thông tin',
       illustration: 'assets/events/cg_s9_family_dinner.png',
       mascotAvatar: 'player_female',
       mascotSprite: 'minhanh_firm',
       mascotQuote:
-        '“Một lời từ chối rõ ràng không cần lời giải thích dài dòng!”',
+        '“Tôn trọng ranh giới của người khác cũng quan trọng như bảo vệ ranh giới chính mình!”',
       accentBg: '#E5F1E5',
       accentColor: '#2C7354',
-      renderRightPage: () => {
-        const sec = HANDBOOK_SECTIONS[2];
-        return (
-          <div style={{ display: 'grid', gap: 10 }}>
-            <div className="storybook-card">
-              <strong style={{ fontSize: '0.93rem' }}>{sec.subsections[0].title}</strong>
-              <ul className="storybook-list">
-                {sec.subsections[0].bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
-              <strong style={{ color: '#2C7354' }}>{sec.subsections[1].title}</strong>
-              <ul className="storybook-list">
-                {sec.subsections[1].bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <p className="storybook-lead">{secBounds.intro}</p>
+          <div className="storybook-card">
+            <strong style={{ fontSize: '0.9rem' }}>{secBounds.subsections[0].title}</strong>
+            <ul className="storybook-list">
+              {secBounds.subsections[0].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
           </div>
-        );
-      },
+        </div>
+      ),
     },
     {
-      id: 'consent',
-      pageNumber: 5,
-      tabLabel: 'Luật 2016',
-      chapterBadge: 'Chương 4 • Quyền Riêng Tư',
-      title: 'Sự Đồng Thuận & Luật Trẻ Em 2016',
-      subtitle: 'Im lặng không phải là đồng ý — Pháp luật luôn bảo vệ bạn',
+      id: 'say-no',
+      pageNumber: 6,
+      tabLabel: '6. Nói KHÔNG',
+      chapterBadge: 'Chương 5 • Làm Chủ Bản Thân',
+      title: 'Quyền Được Nói KHÔNG Đúng Lúc',
+      subtitle: 'Từ chối rõ ràng mà không cần giải thích dài dòng với bất kỳ ai',
+      illustration: 'assets/events/cg_s10_stranger_gate.png',
+      mascotAvatar: 'player_female',
+      mascotSprite: 'havy_determined',
+      mascotQuote:
+        '“Bạn có quyền từ chối mọi yêu cầu gây khó chịu, kể cả từ người quen hoặc người lớn tuổi hơn!”',
+      accentBg: '#F9E6DF',
+      accentColor: '#C85047',
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
+            <strong style={{ color: '#2C7354' }}>{secBounds.subsections[1].title}</strong>
+            <ul className="storybook-list">
+              {secBounds.subsections[1].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="storybook-card" style={{ backgroundColor: '#FFF4F0' }}>
+            <strong>Nguyên tắc ứng xử thông minh</strong>
+            <p style={{ margin: '4px 0 0', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+              Nếu cảm thấy việc từ chối trực tiếp có thể khiến tình huống nguy hiểm hơn, đừng cố
+              đối đầu — hãy ưu tiên rời khỏi khu vực đó và tìm kiếm sự hỗ trợ ngay.
+            </p>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'law-2016',
+      pageNumber: 7,
+      tabLabel: '7. Luật 2016',
+      chapterBadge: 'Chương 6 • Đồng Thuận & Pháp Luật',
+      title: 'Sự Đồng Thuận & Điều 21 Luật Trẻ Em 2016',
+      subtitle: 'Im lặng không phải đồng ý — Đời sống riêng tư được pháp luật bảo vệ',
       illustration: 'assets/events/cg_s10_locked_safe.png',
       mascotAvatar: 'player_female',
       mascotSprite: 'havy_relieved',
       mascotQuote:
-        '“Điều 21 Luật Trẻ em 2016 bảo vệ đời sống riêng tư và bí mật cá nhân của bạn!”',
-      accentBg: '#F9E6DF',
-      accentColor: '#C85047',
-      renderRightPage: () => {
-        const sec = HANDBOOK_SECTIONS[2];
-        return (
-          <div style={{ display: 'grid', gap: 10 }}>
-            {sec.highlightNote && (
-              <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
-                <strong>Căn cứ pháp luật bảo vệ trẻ em</strong>
-                <p style={{ margin: '5px 0 0', lineHeight: 1.5 }}>{sec.highlightNote}</p>
-              </div>
-            )}
-            <div className="storybook-card">
-              <strong style={{ fontSize: '0.93rem' }}>{sec.subsections[2].title}</strong>
-              <ul className="storybook-list">
-                {sec.subsections[2].bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="storybook-card" style={{ backgroundColor: '#E8F1F7' }}>
-              <strong style={{ fontSize: '0.93rem', color: '#356384' }}>
-                {sec.subsections[3].title}
-              </strong>
-              <ul className="storybook-list">
-                {sec.subsections[3].bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            </div>
+        '“Điều 21 Luật Trẻ em 2016 bảo vệ bất khả xâm phạm đời sống riêng tư và bí mật cá nhân!”',
+      accentBg: '#E8F1F7',
+      accentColor: '#356384',
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <div className="storybook-card">
+            <strong style={{ fontSize: '0.88rem' }}>{secBounds.subsections[2].title}</strong>
+            <ul className="storybook-list">
+              {secBounds.subsections[2].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
           </div>
-        );
-      },
+          <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
+            <strong>{secBounds.subsections[3].title}</strong>
+            <ul className="storybook-list">
+              {secBounds.subsections[3].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ),
     },
     {
-      id: 'skills',
-      pageNumber: 6,
-      tabLabel: '5 Bước',
-      chapterBadge: 'Chương 5 • Tự Bảo Vệ',
-      title: '5 Bước Ứng Phó & An Toàn Mạng',
-      subtitle: 'Cách bình tĩnh thoát nguy hiểm và lưu giữ chứng cứ số an toàn',
+      id: 'five-steps',
+      pageNumber: 8,
+      tabLabel: '8. 5 Bước',
+      chapterBadge: 'Chương 7 • Tự Bảo Vệ',
+      title: '5 Bước Ứng Phó Khi Bị Quấy Rối & Bắt Nạt',
+      subtitle: 'Linh hoạt thoát nguy hiểm trước, tuyệt đối không tự đổ lỗi cho bản thân',
+      illustration: 'assets/events/cg_s12_lobby_safe.png',
+      mascotAvatar: 'player_female',
+      mascotSprite: 'lan_relieved',
+      mascotQuote:
+        '“Tìm kiếm sự giúp đỡ không phải yếu đuối — đó là cách chủ động bảo vệ an toàn của mình!”',
+      accentBg: '#E5F1E5',
+      accentColor: '#2C7354',
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
+            <strong style={{ color: '#2C7354' }}>{secSkills.subsections[0].title}</strong>
+            <ul className="storybook-list">
+              {secSkills.subsections[0].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="storybook-card">
+            <strong style={{ fontSize: '0.88rem' }}>{secSkills.subsections[1].title}</strong>
+            <ul className="storybook-list">
+              {secSkills.subsections[1].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'cyber-safety',
+      pageNumber: 9,
+      tabLabel: '9. An toàn mạng',
+      chapterBadge: 'Chương 8 • Không Gian Số',
+      title: 'Kỹ Năng An Toàn Trên Không Gian Mạng',
+      subtitle: 'Giữ bí mật tài khoản, lưu bằng chứng và dùng nút Chặn & Báo cáo',
       illustration: 'assets/events/cg_s8_evidence_mom.png',
       mascotAvatar: 'mother',
       mascotSprite: 'mother_warm',
       mascotQuote:
-        '“Lưu bằng chứng, chặn & báo cáo, rồi kể ngay cho bố mẹ hoặc thầy cô!”',
-      accentBg: '#E5F1E5',
-      accentColor: '#2C7354',
-      renderRightPage: () => {
-        const sec = HANDBOOK_SECTIONS[3];
-        return (
-          <div style={{ display: 'grid', gap: 10 }}>
-            {sec.subsections.map((sub) => (
-              <div key={sub.title} className="storybook-card">
-                <strong style={{ fontSize: '0.92rem' }}>{sub.title}</strong>
-                <ul className="storybook-list">
-                  {sub.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+        '“Khi bị công kích trên mạng: Không đôi co, lưu lại chứng cứ, Chặn & Báo cáo rồi báo người lớn!”',
+      accentBg: '#E8F1F7',
+      accentColor: '#356384',
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <div className="storybook-card">
+            <strong style={{ fontSize: '0.9rem' }}>{secSkills.subsections[2].title}</strong>
+            <ul className="storybook-list">
+              {secSkills.subsections[2].bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
           </div>
-        );
-      },
+          <div className="storybook-callout" style={{ backgroundColor: '#FCE8EB' }}>
+            <strong style={{ color: '#B3283A' }}>Nếu liên quan đến ảnh riêng tư</strong>
+            <p style={{ margin: '4px 0 0', lineHeight: 1.5 }}>
+              Tuyệt đối không gửi hoặc chuyển tiếp ảnh nhạy cảm của người khác. Chụp lại đường dẫn,
+              tên tài khoản vi phạm và nhờ cha mẹ hoặc cơ quan chức năng xử lý.
+            </p>
+          </div>
+        </div>
+      ),
     },
     {
-      id: 'hotline',
-      pageNumber: 7,
-      tabLabel: 'Số 111',
-      chapterBadge: 'Chương 6 • Trợ Giúp 24/24',
-      title: 'Hỗ Trợ Bạn Bè & Tổng Đài Quốc Gia 111',
-      subtitle: 'Không bao giờ đơn độc — Luôn có người đáng tin cậy ở bên bạn',
+      id: 'peer-support',
+      pageNumber: 10,
+      tabLabel: '10. Hỗ trợ bạn',
+      chapterBadge: 'Chương 9 • Bạn Đồng Hành',
+      title: 'Cách Lắng Nghe & Hỗ Trợ Bạn Bè Đúng Cách',
+      subtitle: 'Không đứng ngoài thờ ơ, cũng không tự ý đối đầu gây căng thẳng thêm',
       illustration: 'assets/events/cg_s10_cafe_phone.png',
+      mascotAvatar: 'player_female',
+      mascotSprite: 'minhanh_relieved',
+      mascotQuote:
+        '“Lắng nghe bình tĩnh và khẳng định rằng người bị hại không hề có lỗi!”',
+      accentBg: '#FDF1D6',
+      accentColor: '#9E600A',
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          {secSupport.subsections.map((sub) => (
+            <div key={sub.title} className="storybook-card">
+              <strong style={{ fontSize: '0.9rem' }}>{sub.title}</strong>
+              <ul className="storybook-list">
+                {sub.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+    {
+      id: 'hotline-111',
+      pageNumber: 11,
+      tabLabel: '11. Số 111',
+      chapterBadge: 'Chương 10 • Trợ Giúp 24/24',
+      title: 'Tổng Đài Quốc Gia 111 & Kênh Trợ Giúp',
+      subtitle: 'Luôn có gia đình, thầy cô và tổng đài bảo vệ trẻ em miễn phí 24/24 bên bạn',
+      illustration: 'assets/events/cg_s4_convenience_safe.png',
       mascotAvatar: 'staff',
       mascotSprite: 'staff_helpful',
       mascotQuote:
-        '“Khi cần tư vấn hay giúp đỡ khẩn cấp, hãy gọi ngay số 111 miễn phí 24/24!”',
+        '“Khi có nguy hiểm khẩn cấp, hãy tìm ngay người lớn tin cậy hoặc gọi Tổng đài 111!”',
       accentBg: '#E5F1E5',
       accentColor: '#2C7354',
-      renderRightPage: () => {
-        const sec = HANDBOOK_SECTIONS[4];
-        return (
-          <div style={{ display: 'grid', gap: 10 }}>
-            <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 8,
-                  flexWrap: 'wrap',
-                  marginBottom: 4,
-                }}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 800, color: '#1F7258' }}>
-                  <PhoneCall size={17} />
-                  {HOTLINE_111.title}
-                </span>
-                <span
-                  className="pill-badge"
-                  style={{ backgroundColor: '#1F7258', color: '#FFFFFF' }}
-                >
-                  {HOTLINE_111.number} • Miễn phí 24/24
-                </span>
-              </div>
-              <p style={{ margin: '4px 0 8px', lineHeight: 1.5 }}>{HOTLINE_111.description}</p>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))',
-                  gap: 6,
-                }}
-              >
-                {SUPPORT_CHANNELS.map((ch) => (
-                  <div
-                    key={ch.source}
-                    style={{
-                      padding: '6px 9px',
-                      borderRadius: 10,
-                      border: '1.5px solid var(--border-ink)',
-                      backgroundColor: '#FFFDFB',
-                      fontSize: '0.8rem',
-                    }}
-                  >
-                    <strong>{ch.source}</strong>
-                    <div style={{ color: 'var(--text-secondary)', marginTop: 2 }}>
-                      {ch.whenToContact}
-                    </div>
-                  </div>
-                ))}
-              </div>
+      renderRightPage: () => (
+        <div className="storybook-stack">
+          <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 6,
+                flexWrap: 'wrap',
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 800, color: '#1F7258' }}>
+                <PhoneCall size={16} />
+                {HOTLINE_111.title}
+              </span>
+              <span className="pill-badge" style={{ backgroundColor: '#1F7258', color: '#FFFFFF' }}>
+                111 • Miễn phí 24/24
+              </span>
             </div>
-
-            {sec.subsections.map((sub) => (
-              <div key={sub.title} className="storybook-card">
-                <strong style={{ fontSize: '0.92rem' }}>{sub.title}</strong>
-                <ul className="storybook-list">
-                  {sub.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
+            <p style={{ margin: '5px 0 0', lineHeight: 1.48 }}>{HOTLINE_111.description}</p>
+          </div>
+          <div className="storybook-channels-grid">
+            {SUPPORT_CHANNELS.map((ch) => (
+              <div key={ch.source} className="storybook-channel-chip">
+                <strong>{ch.source}</strong>
+                <div>{ch.whenToContact}</div>
               </div>
             ))}
           </div>
-        );
-      },
+        </div>
+      ),
     },
     {
-      id: 'golden',
-      pageNumber: 8,
-      tabLabel: '10 Nguyên tắc',
-      chapterBadge: 'Trang Cuối • Tổng Kết',
+      id: 'golden-rules',
+      pageNumber: 12,
+      tabLabel: '12. Nguyên tắc',
+      chapterBadge: 'Trang Cuối • Bìa Sau',
       title: '10 Nguyên Tắc Vàng Tự Bảo Vệ Bản Thân',
-      subtitle: 'Ghi nhớ để sống an toàn, tự tin và tử tế mỗi ngày',
+      subtitle: 'Ghi nhớ mỗi ngày — Kèm nguồn tài liệu đối chiếu UNICEF & Pháp luật',
       illustration: 'assets/events/cg_s1_teacher_support.png',
       mascotAvatar: 'teacher',
       mascotSprite: 'teacher_kind',
       mascotQuote:
-        '“Đừng im lặng trước xâm phạm. Đừng thờ ơ trước người cần giúp đỡ!”',
+        '“Đừng im lặng trước những hành vi xâm phạm. Đừng thờ ơ trước những người cần giúp đỡ!”',
       accentBg: '#FDF1D6',
       accentColor: '#9E600A',
       renderRightPage: () => (
-        <div style={{ display: 'grid', gap: 10 }}>
+        <div className="storybook-stack">
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Sparkles size={17} color="#9E600A" />
-            <strong style={{ fontSize: '0.96rem' }}>
+            <Sparkles size={16} color="#9E600A" />
+            <strong style={{ fontSize: '0.92rem' }}>
               10 Nguyên Tắc Vàng Tự Bảo Vệ Bản Thân
             </strong>
           </div>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))',
-              gap: 7,
-            }}
-          >
+          <div className="storybook-rules-grid">
             {GOLDEN_RULES.map((rule, idx) => (
               <div
                 key={rule}
+                className="storybook-rule-chip"
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  padding: '7px 10px',
-                  borderRadius: 12,
-                  border: '2px solid var(--border-ink)',
                   backgroundColor: RULE_PASTEL_COLORS[idx % RULE_PASTEL_COLORS.length],
-                  fontSize: '0.83rem',
-                  fontWeight: 700,
-                  lineHeight: 1.35,
                 }}
               >
-                <span className="choice-letter" style={{ width: 24, height: 24, fontSize: '0.76rem' }}>
+                <span className="choice-letter" style={{ width: 22, height: 22, fontSize: '0.72rem' }}>
                   {idx + 1}
                 </span>
                 <span>{rule}</span>
               </div>
             ))}
           </div>
-
-          <div className="storybook-card" style={{ backgroundColor: '#FFF4F0' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-              <ShieldCheck size={15} color="#2C7354" />
-              <strong style={{ fontSize: '0.84rem' }}>Nguồn tham khảo đối chiếu</strong>
+          <div className="storybook-card" style={{ backgroundColor: '#FFF4F0', padding: '7px 10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 2 }}>
+              <ShieldCheck size={14} color="#2C7354" />
+              <strong style={{ fontSize: '0.8rem' }}>Tài liệu tham khảo (03/12/2026)</strong>
             </div>
-            <ul className="storybook-list" style={{ fontSize: '0.78rem' }}>
-              {HANDBOOK_REFERENCES.map((ref) => (
-                <li key={ref}>{ref}</li>
-              ))}
-            </ul>
+            <div style={{ fontSize: '0.74rem', lineHeight: 1.4, color: 'var(--text-secondary)' }}>
+              {HANDBOOK_REFERENCES.join(' • ')}
+            </div>
           </div>
         </div>
       ),
@@ -531,7 +573,6 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
           if (deltaX > 48) goPage(pageIndex - 1);
         }}
       >
-        {/* Top Book Ribbon Header & Publish Actions */}
         <div className="storybook-topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div className="storybook-badge-icon">
@@ -539,12 +580,12 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
             </div>
             <div>
               <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#FFFDFB', opacity: 0.92 }}>
-                ẤN BẢN SÁCH TRANH GIÁO DỤC • NHÓM 2
+                SÁCH TRANH KỸ NĂNG GIÁO DỤC • NHÓM 2 (TDSTKN)
               </div>
               <div
                 style={{
                   fontFamily: 'var(--raw-font-display)',
-                  fontSize: 'clamp(0.98rem, 2vw, 1.22rem)',
+                  fontSize: 'clamp(0.98rem, 2vw, 1.2rem)',
                   fontWeight: 800,
                   color: '#FFFFFF',
                 }}
@@ -562,10 +603,10 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
                 soundEngine.playTap();
                 setViewMode((m) => (m === 'book' ? 'overview' : 'book'));
               }}
-              aria-label={viewMode === 'book' ? 'Xem toàn bộ 10 trang' : 'Đọc lật trang'}
+              aria-label={viewMode === 'book' ? 'Xem toàn bộ 12 trang' : 'Đọc lật trang'}
             >
               <FileText size={15} />
-              <span>{viewMode === 'book' ? 'Xem toàn bộ 10 trang' : 'Đọc lật trang'}</span>
+              <span>{viewMode === 'book' ? 'Xem toàn bộ 12 trang' : 'Đọc lật trang'}</span>
             </button>
 
             <button
@@ -580,269 +621,172 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
           </div>
         </div>
 
-        {/* Playful Ribbon Bookmark Tabs (Book Reading Mode) */}
         {viewMode === 'book' && (
-          <nav className="storybook-bookmarks" aria-label="Mục lục trang sách">
-            {pages.map((p, idx) => (
-              <button
-                key={p.id}
-                type="button"
-                className={`storybook-bookmark ${idx === pageIndex ? 'is-active' : ''}`}
-                onClick={() => goPage(idx)}
-                aria-current={idx === pageIndex ? 'page' : undefined}
+          <>
+            <nav className="storybook-bookmarks" aria-label="Mục lục trang sách">
+              {pages.map((p, idx) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={`storybook-bookmark ${idx === pageIndex ? 'is-active' : ''}`}
+                  onClick={() => goPage(idx)}
+                  aria-current={idx === pageIndex ? 'page' : undefined}
+                >
+                  <span>{p.tabLabel}</span>
+                </button>
+              ))}
+            </nav>
+
+            <div className="storybook-stage">
+              <div
+                key={`${currentPage.id}-${flipDir}`}
+                className={`storybook-spread flip-${flipDir}`}
               >
-                <span>
-                  Trang {p.pageNumber}: {p.tabLabel}
-                </span>
-              </button>
-            ))}
-          </nav>
-        )}
+                <article className="storybook-page storybook-page-left">
+                  <div className="storybook-page-inner">
+                    <span
+                      className="pill-badge"
+                      style={{
+                        backgroundColor: currentPage.accentBg,
+                        color: currentPage.accentColor,
+                        marginBottom: 8,
+                      }}
+                    >
+                      <HeartHandshake size={14} />
+                      <span>{currentPage.chapterBadge}</span>
+                    </span>
 
-        {/* Mode 1: Animated Open Storybook Two-Page Spread */}
-        {viewMode === 'book' && (
-          <div className="storybook-stage">
-            <div
-              key={`${currentPage.id}-${flipDir}`}
-              className={`storybook-spread flip-${flipDir}`}
-            >
-              <article className="storybook-page storybook-page-left">
-                <div className="storybook-page-inner">
-                  <span
-                    className="pill-badge"
-                    style={{
-                      backgroundColor: currentPage.accentBg,
-                      color: currentPage.accentColor,
-                      marginBottom: 8,
-                    }}
-                  >
-                    <HeartHandshake size={14} />
-                    <span>{currentPage.chapterBadge}</span>
-                  </span>
+                    <h2 id="storybook-title" className="storybook-page-heading">
+                      {currentPage.title}
+                    </h2>
+                    <p className="storybook-page-sub">{currentPage.subtitle}</p>
 
-                  <h2 id="storybook-title" className="storybook-page-heading">
-                    {currentPage.title}
-                  </h2>
-                  <p className="storybook-page-sub">{currentPage.subtitle}</p>
-
-                  <div className="storybook-decal">
-                    <img
-                      src={assetUrl(currentPage.illustration)}
-                      alt={currentPage.title}
-                      draggable={false}
-                    />
-                    <div className="storybook-mascot-sticker">
-                      <CharacterAvatar
-                        avatarId={currentPage.mascotAvatar}
-                        sprite={currentPage.mascotSprite}
-                        size={48}
+                    <div className="storybook-decal">
+                      <img
+                        src={assetUrl(currentPage.illustration)}
+                        alt={currentPage.title}
+                        draggable={false}
                       />
+                      <div className="storybook-mascot-sticker">
+                        <CharacterAvatar
+                          avatarId={currentPage.mascotAvatar}
+                          sprite={currentPage.mascotSprite}
+                          size={44}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="storybook-quote-bubble">
+                      {currentPage.mascotQuote}
                     </div>
                   </div>
+                </article>
 
-                  <div className="storybook-quote-bubble">
-                    {currentPage.mascotQuote}
+                <article className="storybook-page storybook-page-right">
+                  <div className="storybook-page-inner">
+                    {currentPage.renderRightPage()}
                   </div>
-                </div>
-              </article>
-
-              <article className="storybook-page storybook-page-right">
-                <div className="storybook-page-inner">
-                  {currentPage.renderRightPage()}
-                </div>
-              </article>
+                </article>
+              </div>
             </div>
-          </div>
+
+            <div className="storybook-footer">
+              <button
+                type="button"
+                className="btn-ink btn-secondary"
+                disabled={pageIndex === 0}
+                onClick={() => goPage(pageIndex - 1)}
+                aria-label="Trang trước"
+              >
+                <ArrowLeft size={16} />
+                <span>Trang trước</span>
+              </button>
+
+              <span className="pill-badge" style={{ backgroundColor: '#FFFDFB' }}>
+                Trang {pageIndex + 1} / {pages.length}
+              </span>
+
+              {pageIndex < pages.length - 1 ? (
+                <button
+                  type="button"
+                  className="btn-ink btn-primary"
+                  onClick={() => goPage(pageIndex + 1)}
+                  aria-label="Trang sau"
+                >
+                  <span>Trang sau</span>
+                  <ArrowRight size={16} />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn-ink btn-safe"
+                  onClick={onClose}
+                  aria-label="Hoàn thành đọc sách"
+                >
+                  <span>Xong! Quay lại chơi game</span>
+                  <ArrowRight size={16} />
+                </button>
+              )}
+            </div>
+          </>
         )}
 
-        {/* Mode 2: Full 10-page Book Overview (Read-Only Edition) */}
         {viewMode === 'overview' && (
           <div
             className="storybook-print-pages is-preview-visible"
-            aria-label="Toàn bộ sách 10 trang"
+            aria-label="Toàn bộ sách 12 trang"
           >
-            {/* Page 1: Front Cover */}
-            <article className="print-sheet print-cover-sheet">
-              <div className="print-sheet-header" style={{ justifyContent: 'center' }}>
-                <span className="pill-badge" style={{ backgroundColor: '#FFFDFB' }}>
-                  Bìa Trước • Ấn Bản Sách Giáo Dục • Nhóm 2 (TDSTKN)
-                </span>
-              </div>
-              <div className="print-cover-body">
-                <h2 className="print-cover-title">CẨM NANG LĂNG KÍNH AN TOÀN</h2>
-                <p className="print-cover-sub">
-                  Nhận diện Quấy rối, Bắt nạt &amp; Bảo vệ Ranh giới Cá nhân dành cho Học sinh THCS &amp; THPT
-                </p>
-                <div className="print-cover-art">
-                  <img
-                    src={assetUrl('assets/characters/hero_cover.png')}
-                    alt="Bìa sách Cẩm Nang Lăng Kính An Toàn"
-                    draggable={false}
-                  />
-                </div>
-                <p style={{ margin: 0, maxWidth: 640, fontSize: '0.9rem', fontWeight: 600, lineHeight: 1.5 }}>
-                  “Mỗi người đều có quyền được sống, học tập và phát triển trong một môi trường an toàn,
-                  được tôn trọng và không có bạo lực.”
-                </p>
-              </div>
-              <div className="print-folio">
-                <span>Ấn bản Giáo dục Kỹ năng • UNESCO SDGs 3, 4, 5, 10, 11, 16</span>
-                <span>Trang 1 / 10</span>
-              </div>
-            </article>
-
-            {/* Page 2: Colophon, Preface & Table of Contents */}
-            <article className="print-sheet">
-              <div className="print-sheet-header">
-                <span className="pill-badge" style={{ backgroundColor: '#FDF1D6' }}>
-                  Lời Ngỏ, Thông Tin Ấn Bản &amp; Mục Lục
-                </span>
-              </div>
-              <div className="print-sheet-grid">
-                <div>{pages[0].renderRightPage()}</div>
-                <div style={{ display: 'grid', gap: 10 }}>
-                  <div className="storybook-card">
-                    <strong>Mục lục Sách Cẩm Nang (10 trang)</strong>
-                    <ul className="storybook-list">
-                      <li>Trang 1: Bìa Trước — Cẩm Nang Lăng Kính An Toàn</li>
-                      <li>Trang 2: Lời Ngỏ, Thông Tin Ấn Bản &amp; Mục Lục</li>
-                      {pages.slice(1).map((pg, idx) => (
-                        <li key={pg.id}>
-                          Trang {idx + 3}: {pg.title}
-                        </li>
-                      ))}
-                      <li>Trang 10: Bìa Sau — Kênh Hỗ Trợ &amp; Tài Liệu Tham Khảo</li>
-                    </ul>
-                  </div>
-                  <div className="storybook-callout" style={{ backgroundColor: '#FFF4F0' }}>
-                    <strong>Thông tin ấn bản</strong>
-                    <p style={{ margin: '5px 0 0', lineHeight: 1.5 }}>
-                      Biên soạn: Nhóm 2 (TDSTKN) • Đối chiếu tài liệu: 03/12/2026 • Sách đọc trực
-                      tuyến phục vụ giáo dục và nâng cao nhận thức tự bảo vệ bản thân.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="print-folio">
-                <span>Cẩm Nang Lăng Kính An Toàn</span>
-                <span>Trang 2 / 10</span>
-              </div>
-            </article>
-
-            {/* Pages 3-9: Illustrated Chapter Spreads */}
-            {pages.slice(1).map((pg, idx) => (
-              <article key={`overview-${pg.id}`} className="print-sheet">
-                <div className="print-sheet-header">
-                  <span
-                    className="pill-badge"
-                    style={{ backgroundColor: pg.accentBg, color: pg.accentColor }}
-                  >
-                    {pg.chapterBadge}
-                  </span>
-                  <strong style={{ fontFamily: 'var(--raw-font-display)', fontSize: '1.15rem' }}>
-                    {pg.title}
-                  </strong>
-                </div>
-                <div className="print-sheet-grid">
-                  <div>
-                    <div className="storybook-decal">
-                      <img src={assetUrl(pg.illustration)} alt={pg.title} draggable={false} />
+            {pages.map((pg, idx) => (
+              <article key={`sheet-${pg.id}`} className="print-sheet">
+                <div className="print-sheet-spread">
+                  <div className="print-half-page print-half-left">
+                    <div className="print-half-inner">
+                      <span
+                        className="pill-badge"
+                        style={{
+                          backgroundColor: pg.accentBg,
+                          color: pg.accentColor,
+                          marginBottom: 6,
+                        }}
+                      >
+                        <HeartHandshake size={13} />
+                        <span>{pg.chapterBadge}</span>
+                      </span>
+                      <h3 className="print-page-heading">{pg.title}</h3>
+                      <p className="print-page-sub">{pg.subtitle}</p>
+                      <div className="storybook-decal">
+                        <img
+                          src={assetUrl(pg.illustration)}
+                          alt={pg.title}
+                          draggable={false}
+                        />
+                        <div className="storybook-mascot-sticker">
+                          <CharacterAvatar
+                            avatarId={pg.mascotAvatar}
+                            sprite={pg.mascotSprite}
+                            size={40}
+                          />
+                        </div>
+                      </div>
+                      <div className="storybook-quote-bubble">{pg.mascotQuote}</div>
                     </div>
-                    <div className="storybook-quote-bubble">{pg.mascotQuote}</div>
                   </div>
-                  <div>{pg.renderRightPage()}</div>
+
+                  <div className="print-half-page print-half-right">
+                    <div className="print-half-inner">
+                      {pg.renderRightPage()}
+                    </div>
+                  </div>
                 </div>
+
                 <div className="print-folio">
-                  <span>{pg.title}</span>
-                  <span>Trang {idx + 3} / 10</span>
+                  <span>Cẩm Nang Lăng Kính An Toàn • {pg.chapterBadge}</span>
+                  <span>
+                    Trang {idx + 1} / {pages.length}
+                  </span>
                 </div>
               </article>
             ))}
-
-            {/* Page 10: Back Cover & Support Channels */}
-            <article className="print-sheet print-back-sheet">
-              <div className="print-sheet-header">
-                <span className="pill-badge" style={{ backgroundColor: '#E5F1E5', color: '#2C7354' }}>
-                  Bìa Sau • Kênh Hỗ Trợ &amp; Tham Khảo
-                </span>
-              </div>
-              <div className="print-sheet-grid">
-                <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
-                  <strong style={{ color: '#2C7354', fontSize: '0.96rem' }}>
-                    Đường Dây Nóng &amp; Kênh Hỗ Trợ Khẩn Cấp
-                  </strong>
-                  <ul className="storybook-list">
-                    {SUPPORT_CHANNELS.map((ch) => (
-                      <li key={ch.source}>
-                        <strong>{ch.source}:</strong> {ch.whenToContact}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div style={{ display: 'grid', gap: 10 }}>
-                  <div className="storybook-card">
-                    <strong>Tài liệu tham khảo tổng hợp</strong>
-                    <ul className="storybook-list">
-                      {HANDBOOK_REFERENCES.map((ref) => (
-                        <li key={ref}>{ref}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
-                    <strong>Thông điệp cuối cùng</strong>
-                    <p style={{ margin: '5px 0 0', lineHeight: 1.5 }}>
-                      Đừng im lặng trước những hành vi xâm phạm. Đừng thờ ơ trước những người cần giúp đỡ!
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="print-folio">
-                <span>Bìa Sau • Lăng Kính An Toàn (Nhóm 2 — TDSTKN)</span>
-                <span>Trang 10 / 10</span>
-              </div>
-            </article>
-          </div>
-        )}
-
-        {/* Bottom Page-Turn Footer (Book Reading Mode) */}
-        {viewMode === 'book' && (
-          <div className="storybook-footer">
-            <button
-              type="button"
-              className="btn-ink btn-secondary"
-              disabled={pageIndex === 0}
-              onClick={() => goPage(pageIndex - 1)}
-              aria-label="Trang trước"
-            >
-              <ArrowLeft size={16} />
-              <span>Trang trước</span>
-            </button>
-
-            <span className="pill-badge" style={{ backgroundColor: '#FFFDFB' }}>
-              Trang {pageIndex + 1} / {pages.length}
-            </span>
-
-            {pageIndex < pages.length - 1 ? (
-              <button
-                type="button"
-                className="btn-ink btn-primary"
-                onClick={() => goPage(pageIndex + 1)}
-                aria-label="Trang sau"
-              >
-                <span>Trang sau</span>
-                <ArrowRight size={16} />
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="btn-ink btn-safe"
-                onClick={onClose}
-                aria-label="Hoàn thành đọc sách"
-              >
-                <span>Xong! Quay lại chơi game</span>
-                <ArrowRight size={16} />
-              </button>
-            )}
           </div>
         )}
       </div>
