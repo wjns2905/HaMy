@@ -3,8 +3,11 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Download,
+  FileText,
   HeartHandshake,
   PhoneCall,
+  Printer,
   ShieldCheck,
   Sparkles,
   X,
@@ -18,6 +21,7 @@ import {
 } from '../data/handbook';
 import { AvatarId, CharacterSpriteId } from '../types/game';
 import { assetUrl } from '../utils/assets';
+import { exportPublishableHtmlBook } from '../utils/bookExport';
 import { soundEngine } from '../utils/sound';
 import { CharacterAvatar } from './CharacterAvatar';
 
@@ -56,7 +60,29 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
 }) => {
   const [pageIndex, setPageIndex] = useState(0);
   const [flipDir, setFlipDir] = useState<'next' | 'prev'>('next');
+  const [viewMode, setViewMode] = useState<'book' | 'print'>('book');
+  const [exportStatus, setExportStatus] = useState<string | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  const handlePrintPdf = () => {
+    soundEngine.playTap();
+    window.print();
+  };
+
+  const handleExportHtml = async () => {
+    soundEngine.playTap();
+    setIsExporting(true);
+    setExportStatus(null);
+    try {
+      const bytes = await exportPublishableHtmlBook();
+      setExportStatus(`Đã xuất E-Book HTML (${Math.round(bytes / 1024)} KB)`);
+    } catch {
+      setExportStatus('Không thể tải file E-Book, hãy thử In / Xuất PDF.');
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   const pages: StorybookPageSpec[] = [
     {
@@ -508,7 +534,7 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
 
   return (
     <div
-      className="modal-backdrop"
+      className="modal-backdrop storybook-modal-backdrop"
       role="dialog"
       aria-modal="true"
       aria-labelledby="storybook-title"
@@ -521,27 +547,27 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
           touchStartX.current = e.touches[0]?.clientX ?? null;
         }}
         onTouchEnd={(e) => {
-          if (touchStartX.current === null) return;
+          if (viewMode !== 'book' || touchStartX.current === null) return;
           const deltaX = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
           touchStartX.current = null;
           if (deltaX < -48) goPage(pageIndex + 1);
           if (deltaX > 48) goPage(pageIndex - 1);
         }}
       >
-        {/* Top Book Ribbon Header & Chapter Bookmarks */}
+        {/* Top Book Ribbon Header & Publish Actions */}
         <div className="storybook-topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div className="storybook-badge-icon">
               <BookOpen size={18} color="#2C7354" />
             </div>
             <div>
-              <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#FFFDFB', opacity: 0.92 }}>
-                SÁCH TRANH KỸ NĂNG CHO HỌC SINH
+              <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#FFFDFB', opacity: 0.92 }}>
+                ẤN BẢN SÁCH TRANH GIÁO DỤC • NHÓM 2
               </div>
               <div
                 style={{
                   fontFamily: 'var(--raw-font-display)',
-                  fontSize: 'clamp(1rem, 2vw, 1.24rem)',
+                  fontSize: 'clamp(0.98rem, 2vw, 1.22rem)',
                   fontWeight: 800,
                   color: '#FFFFFF',
                 }}
@@ -551,129 +577,313 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            className="btn-ink btn-secondary"
-            style={{ padding: '6px 13px', minHeight: 38 }}
-            onClick={onClose}
-            aria-label="Đóng sách cẩm nang"
-          >
-            <X size={16} />
-            <span>Đóng sách</span>
-          </button>
-        </div>
-
-        {/* Playful Ribbon Bookmark Tabs */}
-        <nav className="storybook-bookmarks" aria-label="Mục lục trang sách">
-          {pages.map((p, idx) => (
+          <div className="storybook-publish-actions">
             <button
-              key={p.id}
               type="button"
-              className={`storybook-bookmark ${idx === pageIndex ? 'is-active' : ''}`}
-              onClick={() => goPage(idx)}
-              aria-current={idx === pageIndex ? 'page' : undefined}
+              className={`btn-ink ${viewMode === 'print' ? 'btn-safe' : 'btn-secondary'}`}
+              onClick={() => {
+                soundEngine.playTap();
+                setViewMode((m) => (m === 'book' ? 'print' : 'book'));
+              }}
+              aria-label={viewMode === 'book' ? 'Xem bản xuất bản' : 'Quay lại đọc lật trang'}
             >
-              <span>
-                Trang {p.pageNumber}: {p.tabLabel}
-              </span>
+              <FileText size={15} />
+              <span>{viewMode === 'book' ? 'Xem bản xuất bản (10 trang)' : 'Đọc lật trang'}</span>
             </button>
-          ))}
-        </nav>
 
-        {/* Animated Open Storybook Two-Page Spread */}
-        <div className="storybook-stage">
-          <div
-            key={`${currentPage.id}-${flipDir}`}
-            className={`storybook-spread flip-${flipDir}`}
-          >
-            {/* Left Page: Picture Illustration & Chibi Mascot */}
-            <article className="storybook-page storybook-page-left">
-              <div className="storybook-page-inner">
-                <span
-                  className="pill-badge"
-                  style={{
-                    backgroundColor: currentPage.accentBg,
-                    color: currentPage.accentColor,
-                    marginBottom: 8,
-                  }}
-                >
-                  <HeartHandshake size={14} />
-                  <span>{currentPage.chapterBadge}</span>
-                </span>
+            <button
+              type="button"
+              className="btn-ink btn-secondary"
+              onClick={handlePrintPdf}
+              aria-label="In / Xuất PDF"
+            >
+              <Printer size={15} />
+              <span>In / Xuất PDF</span>
+            </button>
 
-                <h2 id="storybook-title" className="storybook-page-heading">
-                  {currentPage.title}
-                </h2>
-                <p className="storybook-page-sub">{currentPage.subtitle}</p>
+            <button
+              type="button"
+              className="btn-ink btn-secondary"
+              disabled={isExporting}
+              onClick={handleExportHtml}
+              aria-label="Tải E-Book HTML"
+            >
+              <Download size={15} />
+              <span>{isExporting ? 'Đang tạo...' : 'Tải E-Book HTML'}</span>
+            </button>
 
-                <div className="storybook-decal">
-                  <img
-                    src={assetUrl(currentPage.illustration)}
-                    alt={currentPage.title}
-                  />
-                  <div className="storybook-mascot-sticker">
-                    <CharacterAvatar
-                      avatarId={currentPage.mascotAvatar}
-                      sprite={currentPage.mascotSprite}
-                      size={48}
-                    />
-                  </div>
-                </div>
-
-                <div className="storybook-quote-bubble">
-                  {currentPage.mascotQuote}
-                </div>
-              </div>
-            </article>
-
-            {/* Right Page: Structured Kid-Friendly Guide */}
-            <article className="storybook-page storybook-page-right">
-              <div className="storybook-page-inner">
-                {currentPage.renderRightPage()}
-              </div>
-            </article>
+            <button
+              type="button"
+              className="btn-ink btn-secondary"
+              onClick={onClose}
+              aria-label="Đóng sách cẩm nang"
+            >
+              <X size={16} />
+              <span>Đóng sách</span>
+            </button>
           </div>
         </div>
 
-        {/* Bottom Page-Turn Footer */}
-        <div className="storybook-footer">
-          <button
-            type="button"
-            className="btn-ink btn-secondary"
-            disabled={pageIndex === 0}
-            onClick={() => goPage(pageIndex - 1)}
-            aria-label="Trang trước"
-          >
-            <ArrowLeft size={16} />
-            <span>Trang trước</span>
-          </button>
+        {exportStatus && (
+          <div className="storybook-export-status" role="status">
+            {exportStatus}
+          </div>
+        )}
 
-          <span className="pill-badge" style={{ backgroundColor: '#FFFDFB' }}>
-            Trang {pageIndex + 1} / {pages.length}
-          </span>
+        {/* Playful Ribbon Bookmark Tabs (Book Reading Mode) */}
+        {viewMode === 'book' && (
+          <nav className="storybook-bookmarks" aria-label="Mục lục trang sách">
+            {pages.map((p, idx) => (
+              <button
+                key={p.id}
+                type="button"
+                className={`storybook-bookmark ${idx === pageIndex ? 'is-active' : ''}`}
+                onClick={() => goPage(idx)}
+                aria-current={idx === pageIndex ? 'page' : undefined}
+              >
+                <span>
+                  Trang {p.pageNumber}: {p.tabLabel}
+                </span>
+              </button>
+            ))}
+          </nav>
+        )}
 
-          {pageIndex < pages.length - 1 ? (
-            <button
-              type="button"
-              className="btn-ink btn-primary"
-              onClick={() => goPage(pageIndex + 1)}
-              aria-label="Trang sau"
+        {/* Mode 1: Animated Open Storybook Two-Page Spread */}
+        {viewMode === 'book' && (
+          <div className="storybook-stage">
+            <div
+              key={`${currentPage.id}-${flipDir}`}
+              className={`storybook-spread flip-${flipDir}`}
             >
-              <span>Trang sau</span>
-              <ArrowRight size={16} />
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="btn-ink btn-safe"
-              onClick={onClose}
-              aria-label="Hoàn thành đọc sách"
-            >
-              <span>Xong! Quay lại chơi game</span>
-              <ArrowRight size={16} />
-            </button>
-          )}
+              <article className="storybook-page storybook-page-left">
+                <div className="storybook-page-inner">
+                  <span
+                    className="pill-badge"
+                    style={{
+                      backgroundColor: currentPage.accentBg,
+                      color: currentPage.accentColor,
+                      marginBottom: 8,
+                    }}
+                  >
+                    <HeartHandshake size={14} />
+                    <span>{currentPage.chapterBadge}</span>
+                  </span>
+
+                  <h2 id="storybook-title" className="storybook-page-heading">
+                    {currentPage.title}
+                  </h2>
+                  <p className="storybook-page-sub">{currentPage.subtitle}</p>
+
+                  <div className="storybook-decal">
+                    <img
+                      src={assetUrl(currentPage.illustration)}
+                      alt={currentPage.title}
+                    />
+                    <div className="storybook-mascot-sticker">
+                      <CharacterAvatar
+                        avatarId={currentPage.mascotAvatar}
+                        sprite={currentPage.mascotSprite}
+                        size={48}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="storybook-quote-bubble">
+                    {currentPage.mascotQuote}
+                  </div>
+                </div>
+              </article>
+
+              <article className="storybook-page storybook-page-right">
+                <div className="storybook-page-inner">
+                  {currentPage.renderRightPage()}
+                </div>
+              </article>
+            </div>
+          </div>
+        )}
+
+        {/* Mode 2 & Print Sheet: 10 Publishable A4 Landscape Pages */}
+        <div
+          className={`storybook-print-pages ${viewMode === 'print' ? 'is-preview-visible' : ''}`}
+          aria-label="Ấn bản xuất bản 10 trang"
+        >
+          {/* Page 1: Publishable Front Cover */}
+          <article className="print-sheet print-cover-sheet">
+            <span className="pill-badge" style={{ backgroundColor: '#FFFDFB' }}>
+              Bìa Trước • Ấn Bản Xuất Bản • Nhóm 2 (TDSTKN)
+            </span>
+            <h2 className="print-cover-title">CẨM NANG LĂNG KÍNH AN TOÀN</h2>
+            <p className="print-cover-sub">
+              Nhận diện Quấy rối, Bắt nạt &amp; Bảo vệ Ranh giới Cá nhân dành cho Học sinh THCS &amp; THPT
+            </p>
+            <div className="print-cover-art">
+              <img src={assetUrl('assets/characters/hero_cover.png')} alt="Bìa sách Cẩm Nang Lăng Kính An Toàn" />
+            </div>
+            <p style={{ margin: 0, maxWidth: 640, fontSize: '0.9rem', fontWeight: 600, lineHeight: 1.5 }}>
+              “Mỗi người đều có quyền được sống, học tập và phát triển trong một môi trường an toàn,
+              được tôn trọng và không có bạo lực.”
+            </p>
+            <div className="print-folio">
+              <span>Ấn bản Giáo dục Kỹ năng • UNESCO SDGs 3, 4, 5, 10, 11, 16</span>
+              <span>Trang 1 / 10</span>
+            </div>
+          </article>
+
+          {/* Page 2: Colophon, Preface & Table of Contents */}
+          <article className="print-sheet">
+            <div className="print-sheet-header">
+              <span className="pill-badge" style={{ backgroundColor: '#FDF1D6' }}>
+                Lời Ngỏ, Thông Tin Xuất Bản &amp; Mục Lục
+              </span>
+            </div>
+            <div className="print-sheet-grid">
+              <div>{pages[0].renderRightPage()}</div>
+              <div style={{ display: 'grid', gap: 10 }}>
+                <div className="storybook-card">
+                  <strong>Mục lục Ấn bản (10 trang A4 ngang)</strong>
+                  <ul className="storybook-list">
+                    <li>Trang 1: Bìa Trước — Cẩm Nang Lăng Kính An Toàn</li>
+                    <li>Trang 2: Lời Ngỏ, Thông Tin Xuất Bản &amp; Mục Lục</li>
+                    {pages.slice(1).map((pg, idx) => (
+                      <li key={pg.id}>
+                        Trang {idx + 3}: {pg.title}
+                      </li>
+                    ))}
+                    <li>Trang 10: Bìa Sau — Kênh Hỗ Trợ &amp; Tài Liệu Tham Khảo</li>
+                  </ul>
+                </div>
+                <div className="storybook-callout" style={{ backgroundColor: '#FFF4F0' }}>
+                  <strong>Thông tin ấn bản</strong>
+                  <p style={{ margin: '5px 0 0', lineHeight: 1.5 }}>
+                    Biên soạn: Nhóm 2 (TDSTKN) • Đối chiếu tài liệu: 03/12/2026 • Mang tính giáo dục
+                    và nâng cao nhận thức tự bảo vệ bản thân.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="print-folio">
+              <span>Cẩm Nang Lăng Kính An Toàn</span>
+              <span>Trang 2 / 10</span>
+            </div>
+          </article>
+
+          {/* Pages 3-9: Illustrated Chapter Spreads */}
+          {pages.slice(1).map((pg, idx) => (
+            <article key={`print-${pg.id}`} className="print-sheet">
+              <div className="print-sheet-header">
+                <span
+                  className="pill-badge"
+                  style={{ backgroundColor: pg.accentBg, color: pg.accentColor }}
+                >
+                  {pg.chapterBadge}
+                </span>
+                <strong style={{ fontFamily: 'var(--raw-font-display)', fontSize: '1.15rem' }}>
+                  {pg.title}
+                </strong>
+              </div>
+              <div className="print-sheet-grid">
+                <div>
+                  <div className="storybook-decal">
+                    <img src={assetUrl(pg.illustration)} alt={pg.title} />
+                  </div>
+                  <div className="storybook-quote-bubble">{pg.mascotQuote}</div>
+                </div>
+                <div>{pg.renderRightPage()}</div>
+              </div>
+              <div className="print-folio">
+                <span>{pg.title}</span>
+                <span>Trang {idx + 3} / 10</span>
+              </div>
+            </article>
+          ))}
+
+          {/* Page 10: Back Cover & Support Channels */}
+          <article className="print-sheet print-back-sheet">
+            <div className="print-sheet-header">
+              <span className="pill-badge" style={{ backgroundColor: '#E5F1E5', color: '#2C7354' }}>
+                Bìa Sau • Kênh Hỗ Trợ &amp; Tham Khảo
+              </span>
+            </div>
+            <div className="print-sheet-grid">
+              <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
+                <strong style={{ color: '#2C7354', fontSize: '0.96rem' }}>
+                  Đường Dây Nóng &amp; Kênh Hỗ Trợ Khẩn Cấp
+                </strong>
+                <ul className="storybook-list">
+                  {SUPPORT_CHANNELS.map((ch) => (
+                    <li key={ch.source}>
+                      <strong>{ch.source}:</strong> {ch.whenToContact}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div style={{ display: 'grid', gap: 10 }}>
+                <div className="storybook-card">
+                  <strong>Tài liệu tham khảo tổng hợp</strong>
+                  <ul className="storybook-list">
+                    {HANDBOOK_REFERENCES.map((ref) => (
+                      <li key={ref}>{ref}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
+                  <strong>Thông điệp cuối cùng</strong>
+                  <p style={{ margin: '5px 0 0', lineHeight: 1.5 }}>
+                    Đừng im lặng trước những hành vi xâm phạm. Đừng thờ ơ trước những người cần giúp đỡ!
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="print-folio">
+              <span>Bìa Sau • Lăng Kính An Toàn (Nhóm 2 — TDSTKN)</span>
+              <span>Trang 10 / 10</span>
+            </div>
+          </article>
         </div>
+
+        {/* Bottom Page-Turn Footer (Book Reading Mode) */}
+        {viewMode === 'book' && (
+          <div className="storybook-footer">
+            <button
+              type="button"
+              className="btn-ink btn-secondary"
+              disabled={pageIndex === 0}
+              onClick={() => goPage(pageIndex - 1)}
+              aria-label="Trang trước"
+            >
+              <ArrowLeft size={16} />
+              <span>Trang trước</span>
+            </button>
+
+            <span className="pill-badge" style={{ backgroundColor: '#FFFDFB' }}>
+              Trang {pageIndex + 1} / {pages.length}
+            </span>
+
+            {pageIndex < pages.length - 1 ? (
+              <button
+                type="button"
+                className="btn-ink btn-primary"
+                onClick={() => goPage(pageIndex + 1)}
+                aria-label="Trang sau"
+              >
+                <span>Trang sau</span>
+                <ArrowRight size={16} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn-ink btn-safe"
+                onClick={onClose}
+                aria-label="Hoàn thành đọc sách"
+              >
+                <span>Xong! Quay lại chơi game</span>
+                <ArrowRight size={16} />
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

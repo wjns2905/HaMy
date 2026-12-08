@@ -927,6 +927,200 @@ button:focus-visible,
   flex-wrap: wrap;
 }
 
+.storybook-publish-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.storybook-publish-actions .btn-ink {
+  padding: 5px 11px;
+  min-height: 36px;
+  font-size: 0.78rem;
+}
+
+.storybook-export-status {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border-ink);
+  background-color: #E5F1E5;
+  color: #1F7258;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Publishable 10-page A4 Print / Edition Preview */
+.storybook-print-pages {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background-color: #EBD2C9;
+  border: 2.5px solid var(--border-ink);
+  border-radius: 18px;
+  padding: clamp(10px, 2vw, 18px);
+  gap: 18px;
+}
+
+.storybook-print-pages.is-preview-visible {
+  display: grid;
+}
+
+.print-sheet {
+  background-color: #FFFDF8;
+  border: 2.5px solid var(--border-ink);
+  border-radius: 18px;
+  padding: clamp(14px, 2.2vw, 22px);
+  box-shadow: 0 6px 18px rgba(59, 43, 40, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.print-cover-sheet {
+  background: linear-gradient(155deg, #FFF4F0 0%, #FDF1D6 100%);
+  text-align: center;
+  align-items: center;
+}
+
+.print-cover-title {
+  font-family: var(--raw-font-display);
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.print-cover-sub {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.5vw, 1rem);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.print-cover-art {
+  width: min(500px, 100%);
+  aspect-ratio: 16 / 9.5;
+  border: 3px solid var(--border-ink);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 var(--border-ink);
+}
+
+.print-cover-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.print-sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.print-sheet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.print-folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-top: 1.5px dashed rgba(59, 43, 40, 0.24);
+  padding-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .print-sheet-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Native A4 Landscape Publishing Print Stylesheet */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #root > :not(.storybook-modal-backdrop) {
+    display: none !important;
+  }
+
+  .storybook-modal-backdrop {
+    position: static !important;
+    background: none !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .storybook-shell {
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .storybook-topbar,
+  .storybook-bookmarks,
+  .storybook-stage,
+  .storybook-footer,
+  .storybook-export-status {
+    display: none !important;
+  }
+
+  .storybook-print-pages {
+    display: block !important;
+    overflow: visible !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border-radius: 12px !important;
+    min-height: 184mm;
+    padding: 9mm 11mm !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
 /* Tablet & Small Laptop Adjustments */
 @media (max-width: 960px) {
   .title-grid {
