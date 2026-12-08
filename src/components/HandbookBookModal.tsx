@@ -663,24 +663,28 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
           >
             {/* Page 1: Front Cover */}
             <article className="print-sheet print-cover-sheet">
-              <span className="pill-badge" style={{ backgroundColor: '#FFFDFB' }}>
-                Bìa Trước • Ấn Bản Sách Giáo Dục • Nhóm 2 (TDSTKN)
-              </span>
-              <h2 className="print-cover-title">CẨM NANG LĂNG KÍNH AN TOÀN</h2>
-              <p className="print-cover-sub">
-                Nhận diện Quấy rối, Bắt nạt &amp; Bảo vệ Ranh giới Cá nhân dành cho Học sinh THCS &amp; THPT
-              </p>
-              <div className="print-cover-art">
-                <img
-                  src={assetUrl('assets/characters/hero_cover.png')}
-                  alt="Bìa sách Cẩm Nang Lăng Kính An Toàn"
-                  draggable={false}
-                />
+              <div className="print-sheet-header" style={{ justifyContent: 'center' }}>
+                <span className="pill-badge" style={{ backgroundColor: '#FFFDFB' }}>
+                  Bìa Trước • Ấn Bản Sách Giáo Dục • Nhóm 2 (TDSTKN)
+                </span>
               </div>
-              <p style={{ margin: 0, maxWidth: 640, fontSize: '0.9rem', fontWeight: 600, lineHeight: 1.5 }}>
-                “Mỗi người đều có quyền được sống, học tập và phát triển trong một môi trường an toàn,
-                được tôn trọng và không có bạo lực.”
-              </p>
+              <div className="print-cover-body">
+                <h2 className="print-cover-title">CẨM NANG LĂNG KÍNH AN TOÀN</h2>
+                <p className="print-cover-sub">
+                  Nhận diện Quấy rối, Bắt nạt &amp; Bảo vệ Ranh giới Cá nhân dành cho Học sinh THCS &amp; THPT
+                </p>
+                <div className="print-cover-art">
+                  <img
+                    src={assetUrl('assets/characters/hero_cover.png')}
+                    alt="Bìa sách Cẩm Nang Lăng Kính An Toàn"
+                    draggable={false}
+                  />
+                </div>
+                <p style={{ margin: 0, maxWidth: 640, fontSize: '0.9rem', fontWeight: 600, lineHeight: 1.5 }}>
+                  “Mỗi người đều có quyền được sống, học tập và phát triển trong một môi trường an toàn,
+                  được tôn trọng và không có bạo lực.”
+                </p>
+              </div>
               <div className="print-folio">
                 <span>Ấn bản Giáo dục Kỹ năng • UNESCO SDGs 3, 4, 5, 10, 11, 16</span>
                 <span>Trang 1 / 10</span>
