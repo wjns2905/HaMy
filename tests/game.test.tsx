@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it, beforeEach, vi } from 'vitest';
+import { describe, expect, it, beforeEach } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import {
@@ -13,7 +13,6 @@ import {
 } from '../src/utils/scoring';
 import { DAYS, SCENARIOS } from '../src/data/scenarios';
 import { HANDBOOK_SECTIONS, HOTLINE_111, GOLDEN_RULES } from '../src/data/handbook';
-import { buildPublishableBookHtml } from '../src/utils/bookExport';
 import { App } from '../src/App';
 
 describe('Scoring & Rank System (FINAL PITCH 3 rules)', () => {
@@ -242,31 +241,17 @@ describe('App Gameplay Flow & Handbook UI (Integration)', () => {
     expect(screen.queryByText(/Cuốn Sách Cẩm Nang Lăng Kính An Toàn/i)).not.toBeInTheDocument();
   });
 
-  it('supports publishable print-preview layout (10 A4 pages), print PDF trigger, and standalone HTML e-book generation', () => {
-    const html = buildPublishableBookHtml();
-    expect(html).toContain('<!doctype html>');
-    expect(html).toContain('@page');
-    expect(html).toContain('CẨM NANG LĂNG KÍNH AN TOÀN');
-    expect(html).toContain('Tổng đài Quốc gia Bảo vệ Trẻ em 111');
-    expect(html).toContain('Điều 21 Luật Trẻ em năm 2016');
-    expect(html.length).toBeGreaterThan(5000);
-
-    const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
+  it('renders publishable 10-page reading view without any print or download controls', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /Cẩm Nang An Toàn/i }));
 
-    // Toggle publishable 10-page edition preview
-    fireEvent.click(screen.getByRole('button', { name: /Xem bản xuất bản/i }));
-    expect(screen.getByText(/Bìa Trước • Ấn Bản Xuất Bản/i)).toBeInTheDocument();
+    // Ensure print and download actions are strictly absent
+    expect(screen.queryByRole('button', { name: /In \/ Xuất PDF/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Tải E-Book/i })).not.toBeInTheDocument();
+
+    // Toggle full 10-page book reading overview
+    fireEvent.click(screen.getByRole('button', { name: /Xem toàn bộ 10 trang/i }));
+    expect(screen.getByText(/Bìa Trước • Ấn Bản Sách Giáo Dục/i)).toBeInTheDocument();
     expect(screen.getByText(/Bìa Sau • Kênh Hỗ Trợ & Tham Khảo/i)).toBeInTheDocument();
-
-    // Print / Export PDF button triggers window.print()
-    fireEvent.click(screen.getByRole('button', { name: /In \/ Xuất PDF/i }));
-    expect(printSpy).toHaveBeenCalledTimes(1);
-
-    // Export standalone HTML button present
-    expect(screen.getByRole('button', { name: /Tải E-Book HTML/i })).toBeInTheDocument();
-
-    printSpy.mockRestore();
   });
 });

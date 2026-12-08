@@ -650,6 +650,7 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 10px;
+  user-select: none;
   background: linear-gradient(145deg, #DF665D 0%, #C85047 100%);
   border: 3.5px solid var(--border-ink);
   border-radius: 28px;
@@ -843,11 +844,14 @@ button:focus-visible,
   margin-bottom: 10px;
 }
 
-.storybook-decal img {
+.storybook-decal img,
+.print-cover-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .storybook-mascot-sticker {
@@ -940,18 +944,7 @@ button:focus-visible,
   font-size: 0.78rem;
 }
 
-.storybook-export-status {
-  flex-shrink: 0;
-  padding: 5px 12px;
-  border-radius: 12px;
-  border: 2px solid var(--border-ink);
-  background-color: #E5F1E5;
-  color: #1F7258;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-/* Publishable 10-page A4 Print / Edition Preview */
+/* Read-Only 10-page Storybook Overview */
 .storybook-print-pages {
   display: none;
   flex: 1;
@@ -1011,13 +1004,6 @@ button:focus-visible,
   box-shadow: 0 4px 0 var(--border-ink);
 }
 
-.print-cover-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .print-sheet-header {
   display: flex;
   align-items: center;
@@ -1050,74 +1036,10 @@ button:focus-visible,
   }
 }
 
-/* Native A4 Landscape Publishing Print Stylesheet */
-@page {
-  size: A4 landscape;
-  margin: 8mm;
-}
-
+/* Disable browser printing of storybook & game sheets */
 @media print {
-  html,
-  body,
-  #root {
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-    background: #FFFFFF !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  #root > :not(.storybook-modal-backdrop) {
+  body {
     display: none !important;
-  }
-
-  .storybook-modal-backdrop {
-    position: static !important;
-    background: none !important;
-    padding: 0 !important;
-    display: block !important;
-  }
-
-  .storybook-shell {
-    max-width: none !important;
-    max-height: none !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background: none !important;
-    padding: 0 !important;
-    overflow: visible !important;
-  }
-
-  .storybook-topbar,
-  .storybook-bookmarks,
-  .storybook-stage,
-  .storybook-footer,
-  .storybook-export-status {
-    display: none !important;
-  }
-
-  .storybook-print-pages {
-    display: block !important;
-    overflow: visible !important;
-    background: none !important;
-    border: none !important;
-    padding: 0 !important;
-  }
-
-  .print-sheet {
-    box-shadow: none !important;
-    border-radius: 12px !important;
-    min-height: 184mm;
-    padding: 9mm 11mm !important;
-    page-break-after: always;
-    break-after: page;
-  }
-
-  .print-sheet:last-child {
-    page-break-after: auto;
-    break-after: auto;
   }
 }
 
