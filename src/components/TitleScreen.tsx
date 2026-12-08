@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  BookHeart,
   BookOpen,
   Compass,
   Info,
@@ -25,6 +26,7 @@ interface TitleScreenProps {
   onContinue: () => void;
   onJumpToScenario: (scenarioIndex: number) => void;
   onOpenNotebook: () => void;
+  onOpenHandbook: () => void;
   onToggleSound: () => void;
 }
 
@@ -34,6 +36,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onContinue,
   onJumpToScenario,
   onOpenNotebook,
+  onOpenHandbook,
   onToggleSound,
 }) => {
   const [showChapters, setShowChapters] = useState(false);
@@ -152,6 +155,15 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 <span>Bắt đầu Ngày 1</span>
               </button>
             )}
+
+            <button
+              type="button"
+              className="btn-ink btn-safe"
+              onClick={onOpenHandbook}
+            >
+              <BookHeart size={18} />
+              <span>Cẩm Nang An Toàn</span>
+            </button>
 
             <button
               type="button"

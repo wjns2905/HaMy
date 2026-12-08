@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { EndScreen } from './components/EndScreen';
 import { GameStage } from './components/GameStage';
+import { HandbookBookModal } from './components/HandbookBookModal';
 import { NotebookModal } from './components/NotebookModal';
 import { TitleScreen } from './components/TitleScreen';
 import { SCENARIOS } from './data/scenarios';
@@ -19,6 +20,7 @@ export const App: React.FC = () => {
   const [progress, setProgress] = useState<SavedProgress>(() => loadProgress());
   const [screen, setScreen] = useState<ScreenMode>('title');
   const [notebookOpen, setNotebookOpen] = useState(false);
+  const [handbookOpen, setHandbookOpen] = useState(false);
 
   useEffect(() => {
     soundEngine.setEnabled(progress.soundEnabled);
@@ -112,6 +114,7 @@ export const App: React.FC = () => {
           onContinue={handleContinue}
           onJumpToScenario={handleJumpToScenario}
           onOpenNotebook={() => setNotebookOpen(true)}
+          onOpenHandbook={() => setHandbookOpen(true)}
           onToggleSound={handleToggleSound}
         />
       )}
@@ -143,6 +146,11 @@ export const App: React.FC = () => {
         isOpen={notebookOpen}
         unlockedIds={progress.unlockedKnowledgeIds}
         onClose={() => setNotebookOpen(false)}
+      />
+
+      <HandbookBookModal
+        isOpen={handbookOpen}
+        onClose={() => setHandbookOpen(false)}
       />
     </>
   );

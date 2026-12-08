@@ -207,4 +207,34 @@ describe('App Gameplay Flow & Handbook UI (Integration)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Xem diễn biến xử lý an toàn/i }));
     expect(screen.getByText(/Bảo vệ bản thân trước/i)).toBeInTheDocument();
   });
+
+  it('opens the animated children storybook Cẩm Nang An Toàn inline from Title Screen and flips pages', () => {
+    render(<App />);
+
+    const handbookBtn = screen.getByRole('button', { name: /Cẩm Nang An Toàn/i });
+    expect(handbookBtn).toBeInTheDocument();
+    fireEvent.click(handbookBtn);
+
+    // Cover / Page 1 of 8
+    expect(screen.getByText(/Cuốn Sách Cẩm Nang Lăng Kính An Toàn/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trang 1 \/ 8/i)).toBeInTheDocument();
+
+    // Flip forward to Page 2 & onward cleanly
+    const nextBtn = screen.getByRole('button', { name: /Trang sau/i });
+    fireEvent.click(nextBtn);
+    expect(screen.getByText(/Trang 2 \/ 8/i)).toBeInTheDocument();
+
+    // Jump via bookmark tab to page 7 (Hotline 111) & page 8 (10 Golden Rules)
+    fireEvent.click(screen.getByRole('button', { name: /Trang 7/i }));
+    expect(screen.getByText(/Tổng đài Quốc gia Bảo vệ Trẻ em 111/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Trang sau/i }));
+    expect(screen.getByText(/Trang 8 \/ 8/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /10 Nguyên Tắc Vàng Tự Bảo Vệ Bản Thân/i })
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Đóng sách cẩm nang/i }));
+    expect(screen.queryByText(/Cuốn Sách Cẩm Nang Lăng Kính An Toàn/i)).not.toBeInTheDocument();
+  });
 });
