@@ -138,6 +138,26 @@ describe('Scenario Data, Handbook & Asset Integrity (FINAL PITCH 3)', () => {
     expect(HOTLINE_111.number).toBe('111');
     expect(GOLDEN_RULES).toHaveLength(10);
   });
+
+  it('assigns concrete character names instead of generic player or numbered peer placeholders', () => {
+    const forbiddenSpeakers = new Set([
+      'Người chơi',
+      'Người chơi (Suy nghĩ)',
+      'Nhân vật (Suy nghĩ)',
+      'Bạn nam 1',
+      'Bạn nam 2',
+      'Bạn nữ 1',
+      'Người bạn',
+    ]);
+
+    for (const scenario of SCENARIOS) {
+      const allLines = [...scenario.dialogueLines, ...scenario.resolutionDialogue];
+      expect(allLines.length).toBeGreaterThan(0);
+      for (const line of allLines) {
+        expect(forbiddenSpeakers.has(line.speaker)).toBe(false);
+      }
+    }
+  });
 });
 
 describe('App Gameplay Flow & Handbook UI (Integration)', () => {

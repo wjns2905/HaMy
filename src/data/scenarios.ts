@@ -15,11 +15,11 @@ export const DAYS: DayChapter[] = [
   {
     day: 2,
     title: 'Ngày 2: Đường về chiều muộn & chuyến xe buổi tối',
-    personaName: 'Đạt & học sinh tan học thêm',
-    personaRole: 'Đồng hành cùng Lan tan trường & đi xe công nghệ buổi tối',
+    personaName: 'Đạt & Bảo An',
+    personaRole: 'Đồng hành cùng Lan tan trường & Bảo An đi xe công nghệ buổi tối',
     personaSprite: 'dat_calm',
     wakeupBrief:
-      'Ngày thứ hai đưa bạn qua hai tình huống di chuyển thực tế: cùng bạn thân Lan đối diện kẻ lạ bám theo lúc chiều muộn, và ngồi trên chuyến xe công nghệ lúc 20h30 tối khi tài xế bất ngờ rẽ vào đường vắng.',
+      'Ngày thứ hai đưa bạn qua hai tình huống di chuyển thực tế: trong vai Đạt cùng bạn thân Lan đối diện kẻ lạ bám theo lúc chiều muộn, và trong vai Bảo An ngồi trên chuyến xe công nghệ lúc 20h30 tối khi tài xế bất ngờ rẽ vào đường vắng.',
     sceneImage: 'assets/scenes/bg_afternoon_street.png',
     scenarioIds: ['s3', 's4'],
   },
@@ -59,11 +59,11 @@ export const DAYS: DayChapter[] = [
   {
     day: 6,
     title: 'Ngày 6: Từ bữa cơm gia đình đến quán cà phê quen',
-    personaName: 'Cái N. & người bạn thân',
-    personaRole: 'Bảo vệ ranh giới trong gia đình & hỗ trợ bạn bè',
+    personaName: 'Cái N. & Châu Anh',
+    personaRole: 'Bảo vệ ranh giới trong gia đình & lắng nghe bạn thân Khánh Linh',
     personaSprite: 'minhanh_firm',
     wakeupBrief:
-      'Áp lực đôi khi đến từ chính lời nhận xét vô tư trong bữa cơm gia đình có họ hàng, hoặc từ lời tâm sự hoảng sợ của người bạn thân đang bị quấy rối qua tin nhắn.',
+      'Áp lực đôi khi đến từ chính lời nhận xét vô tư trong bữa cơm gia đình có họ hàng, hoặc từ lời tâm sự hoảng sợ của người bạn thân Khánh Linh đang bị quấy rối qua tin nhắn.',
     sceneImage: 'assets/scenes/bg_family_dining.png',
     scenarioIds: ['s11', 's12'],
   },
@@ -121,7 +121,7 @@ export const SCENARIOS: Scenario[] = [
       'Một bạn nữ có vóc dáng to cao. Trong giờ ra chơi, một nhóm bạn thường xuyên gọi bạn là “béo phì”, “nặng cân”, thậm chí đem cân nặng của bạn ra làm trò cười trước lớp. Ban đầu, bạn cố cười cho qua nhưng dần cảm thấy tự ti, ngại giao tiếp và không muốn tham gia các hoạt động tập thể.',
     dialogueLines: [
       {
-        speaker: 'Bạn nam 1',
+        speaker: 'Hoàng',
         role: 'npc',
         avatarId: 'friend_male',
         sprite: 'peer_boy_smug',
@@ -130,7 +130,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Ê, cậu lại tăng cân à? Nhìn dạo này tròn hơn trước nhiều đấy!',
       },
       {
-        speaker: 'Bạn nữ 1',
+        speaker: 'Ngọc',
         role: 'npc',
         avatarId: 'friend_female',
         sprite: 'peer_girl_teasing',
@@ -139,7 +139,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Haha, đúng rồi! Chắc phải gọi là béo phì mới đúng!',
       },
       {
-        speaker: 'Bạn nam 2',
+        speaker: 'Huy',
         role: 'npc',
         avatarId: 'friend_male',
         sprite: 'peer_boy_smug',
@@ -148,7 +148,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Không biết chạy thể dục có nổi không nữa. Cẩn thận làm gãy cân đấy!',
       },
       {
-        speaker: 'Người chơi (Minh Anh)',
+        speaker: 'Minh Anh',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_firm',
@@ -157,7 +157,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Các cậu đừng nói thế nữa được không? Tớ không thấy vui chút nào cả.',
       },
       {
-        speaker: 'Bạn nữ 1',
+        speaker: 'Ngọc',
         role: 'npc',
         avatarId: 'friend_female',
         sprite: 'peer_girl_teasing',
@@ -166,7 +166,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Ôi, có thế thôi mà cũng giận à? Bọn tớ chỉ đùa thôi mà!',
       },
       {
-        speaker: 'Bạn nam 1',
+        speaker: 'Hoàng',
         role: 'npc',
         avatarId: 'friend_male',
         sprite: 'peer_boy_smug',
@@ -211,10 +211,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Người chơi chủ động tìm gặp giáo viên chủ nhiệm để trình bày sự việc.',
+      'Minh Anh chủ động tìm gặp cô giáo chủ nhiệm Thảo để trình bày sự việc.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi (Minh Anh)',
+        speaker: 'Minh Anh',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_sad',
@@ -223,7 +223,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Cô ơi, em có chuyện này muốn nói với cô. Dạo gần đây mấy bạn trong lớp cứ hay gọi em là béo phì, nặng cân rồi lấy cân nặng của em ra trêu trước lớp. Em thấy khó chịu lắm ạ.',
       },
       {
-        speaker: 'Cô giáo',
+        speaker: 'Cô Thảo (GVCN)',
         role: 'ally',
         avatarId: 'teacher',
         sprite: 'teacher_kind',
@@ -232,7 +232,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Sao em không nói với cô sớm hơn? Chuyện này xảy ra lâu chưa?',
       },
       {
-        speaker: 'Người chơi (Minh Anh)',
+        speaker: 'Minh Anh',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_sad',
@@ -241,7 +241,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Cũng được một thời gian rồi ạ. Lúc đầu em nghĩ chắc các bạn chỉ đùa thôi, nhưng ngày nào cũng nghe những lời như vậy nên em chẳng còn muốn nói chuyện hay tham gia hoạt động cùng các bạn nữa.',
       },
       {
-        speaker: 'Cô giáo',
+        speaker: 'Cô Thảo (GVCN)',
         role: 'ally',
         avatarId: 'teacher',
         sprite: 'teacher_kind',
@@ -250,7 +250,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Ừ, cô hiểu rồi. Cô sẽ nói chuyện với các bạn để tìm hiểu rõ hơn và nhắc nhở các bạn không được tiếp tục trêu chọc em như vậy. Nếu còn chuyện gì khiến em khó chịu, cứ nói với cô nhé.',
       },
       {
-        speaker: 'Người chơi (Minh Anh)',
+        speaker: 'Minh Anh',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_relieved',
@@ -310,7 +310,7 @@ export const SCENARIOS: Scenario[] = [
       'Một bạn nam thường xuyên có những lời nói khiếm nhã với bạn nữ cùng lớp, cố tình trêu chọc, tiếp cận dù bạn nữ đã thể hiện sự không thoải mái. Khi bạn nữ phản đối, người đó lại nói rằng “đùa thôi mà” hoặc “có gì đâu mà nghiêm trọng”.',
     dialogueLines: [
       {
-        speaker: 'Bạn nam',
+        speaker: 'Tuấn',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'peer_boy_smug',
@@ -319,7 +319,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Hôm nay trông cậu xinh thế, cho tớ xin số điện thoại đi!',
       },
       {
-        speaker: 'Bạn nữ',
+        speaker: 'Thư',
         role: 'ally',
         avatarId: 'friend_female',
         sprite: 'lan_uncomfortable',
@@ -328,7 +328,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Không, tớ không muốn. Cậu đừng hỏi nữa.',
       },
       {
-        speaker: 'Bạn nam',
+        speaker: 'Tuấn',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'peer_boy_smug',
@@ -337,7 +337,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Làm gì mà khó tính thế? Cho xin số thôi mà. Hay là cậu ngại tớ?',
       },
       {
-        speaker: 'Bạn nữ',
+        speaker: 'Thư',
         role: 'ally',
         avatarId: 'friend_female',
         sprite: 'lan_scared',
@@ -346,7 +346,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Tớ đã bảo không rồi mà. Cậu đừng đứng gần tớ như thế nữa.',
       },
       {
-        speaker: 'Bạn nam',
+        speaker: 'Tuấn',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'peer_boy_smug',
@@ -394,10 +394,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Lúc này, người chơi chứng kiến sự việc và quyết định lên tiếng. Sau đó, người chơi ở lại hỗ trợ bạn nữ và cùng bạn tìm đến giáo viên để trình bày sự việc.',
+      'Lúc này, Minh Anh chứng kiến sự việc và quyết định lên tiếng. Sau đó, Minh Anh ở lại hỗ trợ Thư và cùng bạn tìm đến giáo viên để trình bày sự việc.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi',
+        speaker: 'Minh Anh',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_firm',
@@ -406,7 +406,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Bạn ấy đã nói không muốn rồi mà. Cậu đừng tiếp tục làm phiền bạn ấy nữa.',
       },
       {
-        speaker: 'Bạn nam',
+        speaker: 'Tuấn',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'peer_boy_smug',
@@ -415,7 +415,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Chuyện của bọn tớ, cậu xen vào làm gì?',
       },
       {
-        speaker: 'Bạn nữ',
+        speaker: 'Thư',
         role: 'ally',
         avatarId: 'friend_female',
         sprite: 'lan_uncomfortable',
@@ -424,7 +424,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Không, tớ cũng không thoải mái với cách cậu nói chuyện và hành động như vậy. Tớ muốn cậu dừng lại.',
       },
       {
-        speaker: 'Người chơi',
+        speaker: 'Minh Anh',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_firm',
@@ -486,7 +486,7 @@ export const SCENARIOS: Scenario[] = [
       'Người chơi và một bạn nữ cùng lớp (Lan) đang đi bộ cùng nhau trên vỉa hè. Đoạn đường lúc này khá thưa người qua lại. Bỗng nhiên, một người đàn ông lạ mặt đi xe máy chầm chậm áp sát, liên tục buông lời khiếm nhã, nhận xét về ngoại hình của Lan và cố tình bám theo phía sau hai bạn.',
     dialogueLines: [
       {
-        speaker: 'Người lạ',
+        speaker: 'Kẻ lạ mặt',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'stranger_creepy',
@@ -504,7 +504,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Đạt ơi... ông ấy cứ đi theo bọn mình mãi. Mình sợ quá, giờ phải làm sao bây giờ?',
       },
       {
-        speaker: 'Người chơi (Đạt — Suy nghĩ)',
+        speaker: 'Đạt (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'dat_calm',
@@ -513,7 +513,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Người này trông rất khả nghi và cố tình bám theo bọn mình suốt một đoạn dài rồi. Lan đang rất hoảng loạn. Nếu xử lý không khéo có thể khiến hắn kích động hoặc gây nguy hiểm cho cả hai. Mình nên làm gì lúc này?',
       },
       {
-        speaker: 'Người lạ',
+        speaker: 'Kẻ lạ mặt',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'stranger_creepy',
@@ -561,10 +561,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Người chơi hít một hơi thật sâu để giữ bình tĩnh, khẽ ra hiệu cho Lan không nhìn lại hay đôi co với kẻ lạ mặt, nhanh chóng dẫn Lan rẽ vào cửa hàng tiện lợi sáng đèn và nhờ nhân viên bảo vệ để ý giúp rồi gọi phụ huynh ra đón. Thấy hai bạn đã vào nơi đông người và có trợ giúp, kẻ lạ mặt đành rồ ga bỏ đi.',
+      'Đạt hít một hơi thật sâu để giữ bình tĩnh, khẽ ra hiệu cho Lan không nhìn lại hay đôi co với kẻ lạ mặt, nhanh chóng dẫn Lan rẽ vào cửa hàng tiện lợi sáng đèn và nhờ chú Hùng bảo vệ để ý giúp rồi gọi phụ huynh ra đón. Thấy hai bạn đã vào nơi đông người và có trợ giúp, kẻ lạ mặt đành rồ ga bỏ đi.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi (Đạt)',
+        speaker: 'Đạt',
         role: 'player',
         avatarId: 'player_male',
         sprite: 'dat_protective',
@@ -582,7 +582,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Ừ, may quá có cửa hàng ở đây. Cảm ơn Đạt nhé, nãy mình sợ đến mức đứng hình luôn.',
       },
       {
-        speaker: 'Nhân viên bảo vệ',
+        speaker: 'Chú Hùng (Bảo vệ)',
         role: 'ally',
         avatarId: 'staff',
         sprite: 'staff_helpful',
@@ -639,10 +639,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     introNarration:
-      'Khoảng 20h30 tối, người chơi đặt xe ô tô công nghệ từ trung tâm học thêm về nhà. Ban đầu xe chạy đúng tuyến đường lớn, nhưng đi được nửa đường thì tài xế bất ngờ rẽ vào một con đường nhánh tối tăm, ít nhà dân và không khớp với bản đồ hiển thị trên ứng dụng. Đồng thời, tài xế liếc gương chiếu hậu và bắt đầu hỏi han những câu mang tính dò xét đời tư.',
+      'Khoảng 20h30 tối, Bảo An đặt xe ô tô công nghệ từ trung tâm học thêm về nhà. Ban đầu xe chạy đúng tuyến đường lớn, nhưng đi được nửa đường thì tài xế bất ngờ rẽ vào một con đường nhánh tối tăm, ít nhà dân và không khớp với bản đồ hiển thị trên ứng dụng. Đồng thời, tài xế liếc gương chiếu hậu và bắt đầu hỏi han những câu mang tính dò xét đời tư.',
     dialogueLines: [
       {
-        speaker: 'Tài xế',
+        speaker: 'Tài xế (Ông Lộc)',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'driver_suspicious',
@@ -651,7 +651,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Em ở nhà một mình à? Giờ này bố mẹ chưa về đúng không? Đường chính đang tắc nên anh đi tắt lối này cho vắng.',
       },
       {
-        speaker: 'Người chơi (Suy nghĩ)',
+        speaker: 'Bảo An (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'dat_calm',
@@ -660,7 +660,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Rõ ràng trên app báo đường chính thông thoáng, sao ông ấy lại rẽ vào lối tối om này? Lại còn hỏi mình có ở nhà một mình không nữa... Nếu ngồi im chờ xem sao thì quá nguy hiểm, mà cãi tay đôi trong xe kín thế này cũng bất lợi. Mình phải hành động ngay!',
       },
       {
-        speaker: 'Tài xế',
+        speaker: 'Tài xế (Ông Lộc)',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'driver_suspicious',
@@ -708,10 +708,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Người chơi lập tức bấm tính năng “Chia sẻ chuyến đi” gửi cho mẹ, sau đó gọi điện thoại bật loa ngoài vừa đủ nghe và nói rõ biển số xe cùng điểm hẹn gần nhất. Nhân lúc xe giảm tốc độ ở đoạn sáng đèn, người chơi yêu cầu dừng lại và bước thẳng vào cửa hàng tiện lợi đợi người thân tới đón.',
+      'Bảo An lập tức bấm tính năng “Chia sẻ chuyến đi” gửi cho mẹ, sau đó gọi điện thoại bật loa ngoài vừa đủ nghe và nói rõ biển số xe cùng điểm hẹn gần nhất. Nhân lúc xe giảm tốc độ ở đoạn sáng đèn, Bảo An yêu cầu dừng lại và bước thẳng vào cửa hàng tiện lợi đợi người thân tới đón.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi (Nói vào điện thoại)',
+        speaker: 'Bảo An (Gọi điện)',
         role: 'player',
         avatarId: 'player_male',
         sprite: 'dat_protective',
@@ -720,7 +720,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Alo bố à, con đang trên xe sắp rẽ ra ngã tư gần chỗ cửa hàng tiện lợi ngay gần nhà mình rồi ạ. Bố đứng sẵn ngoài cổng đón con nhé, con chia sẻ định vị trực tiếp cho bố rồi đấy!',
       },
       {
-        speaker: 'Người chơi',
+        speaker: 'Bảo An',
         role: 'player',
         avatarId: 'player_male',
         sprite: 'dat_calm',
@@ -729,7 +729,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Anh cho em dừng ngay chỗ cửa hàng tiện lợi phía trước nhé, người nhà em đang đứng đợi ở đó rồi.',
       },
       {
-        speaker: 'Người chơi',
+        speaker: 'Bảo An',
         role: 'player',
         avatarId: 'player_male',
         sprite: 'dat_relieved',
@@ -789,7 +789,7 @@ export const SCENARIOS: Scenario[] = [
       'Nhân vật đang đứng chờ xe buýt, bỗng cảm thấy có chiếc điện thoại bất thường chĩa vào góc khuất hoặc chân. Quay lại thấy một kẻ đang cầm điện thoại mở sẵn camera hướng về phía mình.',
     dialogueLines: [
       {
-        speaker: 'Người chơi (Suy nghĩ)',
+        speaker: 'Hà Vy (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'havy_determined',
@@ -838,7 +838,7 @@ export const SCENARIOS: Scenario[] = [
       'Mọi người xung quanh đã hỗ trợ nhân vật thoát khỏi tình huống không mong muốn. Đồng thời kẻ xấu đã bị trình báo lên cơ quan có thẩm quyền.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi (Hà Vy)',
+        speaker: 'Hà Vy',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'havy_determined',
@@ -847,7 +847,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Tại sao ông làm như thế? Đưa máy đây tôi kiểm tra, tôi sẽ báo cơ quan công an. Thật kinh tởm!',
       },
       {
-        speaker: 'Mọi người xung quanh',
+        speaker: 'Cô Mai & hành khách xung quanh',
         role: 'ally',
         avatarId: 'staff',
         sprite: 'staff_helpful',
@@ -906,7 +906,7 @@ export const SCENARIOS: Scenario[] = [
       'Nhân vật vào phòng thử đồ hoặc nhà vệ sinh công cộng và phát hiện vật thể lạ (móc treo quần áo có gắn bóng đèn nhỏ nhấp nháy, cục sạc dự phòng đặt ngược hướng, khe hở khả nghi) chĩa thẳng vào không gian riêng tư.',
     dialogueLines: [
       {
-        speaker: 'Người chơi (Hà Vy)',
+        speaker: 'Hà Vy',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'havy_determined',
@@ -952,10 +952,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Người chơi chụp lại các bằng chứng và báo cơ quan chức năng.',
+      'Hà Vy chụp lại các bằng chứng và báo cơ quan chức năng.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi (Hà Vy)',
+        speaker: 'Hà Vy',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'havy_determined',
@@ -964,7 +964,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Tôi đã phát hiện 1 chiếc camera giấu kín trong phòng thay đồ này và đây là bằng chứng của tôi.',
       },
       {
-        speaker: 'Cơ quan chức năng',
+        speaker: 'Trung úy Phong (Công an phường)',
         role: 'ally',
         avatarId: 'staff',
         sprite: 'staff_helpful',
@@ -1025,7 +1025,7 @@ export const SCENARIOS: Scenario[] = [
       'Một học sinh đăng ảnh cá nhân lên mạng xã hội. Dưới bài đăng xuất hiện những bình luận như “mập quá”, “xấu thế”, “nhìn chẳng giống ai”. Một số người còn chụp ảnh và đăng lại để chế giễu.',
     dialogueLines: [
       {
-        speaker: 'Người chơi (Suy nghĩ)',
+        speaker: 'Gia Hân (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'havy_worried',
@@ -1073,10 +1073,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Nhân vật đã bình tĩnh, sử dụng tính năng chặn và báo cáo vi phạm trên nền tảng mạng xã hội, đồng thời tâm sự với người thân, bạn bè để nhận được lời khuyên cũng như sự hỗ trợ kịp thời.',
+      'Gia Hân đã bình tĩnh, sử dụng tính năng chặn và báo cáo vi phạm trên nền tảng mạng xã hội, đồng thời tâm sự với mẹ Hương để nhận được lời khuyên cũng như sự hỗ trợ kịp thời.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi',
+        speaker: 'Gia Hân',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'havy_worried',
@@ -1085,7 +1085,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Mẹ ơi, hôm nay con đăng ảnh lên mạng thì bị một số người vào bình luận chê bai ngoại hình rồi chụp lại để chế giễu. Lúc đầu con buồn lắm, nhưng con đã mặc kệ và chặn hết các tài khoản đó rồi ạ.',
       },
       {
-        speaker: 'Mẹ',
+        speaker: 'Mẹ (Cô Hương)',
         role: 'ally',
         avatarId: 'mother',
         sprite: 'mother_warm',
@@ -1145,7 +1145,7 @@ export const SCENARIOS: Scenario[] = [
       'Nhân vật bị một người lạ sử dụng hình ảnh mặt mà mình đăng lên mạng xã hội để bôi nhọ, xúc phạm nhân phẩm. Nhân vật đang lướt mạng xã hội thì bỗng nhiên nhìn thấy hình ảnh chụp bản thân đã đăng lại xuất hiện trên trang cá nhân của một người lạ. Bài đăng có những nội dung mang tính chất xúc phạm, sử dụng từ ngữ tiêu cực, tục tĩu để nói về nhân vật.',
     dialogueLines: [
       {
-        speaker: 'Nhân vật (Suy nghĩ)',
+        speaker: 'Gia Hân (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'havy_worried',
@@ -1193,10 +1193,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Nhân vật đã giữ bình tĩnh, thu thập đầy đủ bằng chứng (chụp ảnh màn hình, quay màn hình), sử dụng tính năng báo cáo của nền tảng mạng xã hội và nhờ sự can thiệp của gia đình, cơ quan chức năng để xử lý hành vi xúc phạm danh dự.',
+      'Gia Hân đã giữ bình tĩnh, thu thập đầy đủ bằng chứng (chụp ảnh màn hình, quay màn hình), sử dụng tính năng báo cáo của nền tảng mạng xã hội và nhờ sự can thiệp của mẹ Hương, cơ quan chức năng để xử lý hành vi xúc phạm danh dự.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi',
+        speaker: 'Gia Hân',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'havy_determined',
@@ -1205,7 +1205,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Mẹ ơi, có kẻ xấu lấy hình ảnh của con trên mạng để cắt ghép, bêu rếu và xúc phạm nhân phẩm con. Lúc đầu con rất hoảng loạn định vào cãi nhau, nhưng cuối cùng con đã chụp lại toàn bộ màn hình bài viết, quay video lại trang cá nhân của kẻ đó, lưu lại đường link và đồng thời dùng tính năng báo cáo vi phạm trên mạng xã hội rồi ạ.',
       },
       {
-        speaker: 'Mẹ',
+        speaker: 'Mẹ (Cô Hương)',
         role: 'ally',
         avatarId: 'mother',
         sprite: 'mother_warm',
@@ -1234,7 +1234,7 @@ export const SCENARIOS: Scenario[] = [
     day: 5,
     title: 'Tình huống 9: Tin nhắn và hình ảnh đe dọa từ tài khoản ẩn danh',
     category: 'blackmail',
-    locationLabel: 'Buổi tối — Phòng ngủ của người chơi',
+    locationLabel: 'Buổi tối — Phòng ngủ của Thảo My',
     sceneImage: 'assets/scenes/bg_bedroom_night.png',
     dialogueScene: 'assets/events/cg_s8_midnight_threat.png',
     resolutionScene: 'assets/events/cg_s8_mother_hug.png',
@@ -1262,10 +1262,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     introNarration:
-      'Người chơi đang nằm trên giường, lướt điện thoại sau một ngày học tập. Một thông báo tin nhắn từ tài khoản không xác định bất ngờ xuất hiện. Người chơi mở tin nhắn: một số hình ảnh cá nhân đã bị chỉnh sửa bằng AI được gửi đến kèm theo lời đe dọa phát tán.',
+      'Thảo My đang nằm trên giường, lướt điện thoại sau một ngày học tập. Một thông báo tin nhắn từ tài khoản không xác định bất ngờ xuất hiện. Thảo My mở tin nhắn: một số hình ảnh cá nhân đã bị chỉnh sửa bằng AI được gửi đến kèm theo lời đe dọa phát tán.',
     dialogueLines: [
       {
-        speaker: 'Tài khoản ẩn danh',
+        speaker: 'Nick ẩn danh (@bong_dem)',
         role: 'npc',
         avatarId: 'anonymous',
         sprite: 'anon_shadow',
@@ -1274,7 +1274,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Nếu không muốn bạn bè và gia đình nhìn thấy những thứ này, thì mày phải làm theo lời tao nói.',
       },
       {
-        speaker: 'Người chơi (Suy nghĩ)',
+        speaker: 'Thảo My (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'havy_worried',
@@ -1283,7 +1283,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Ai vậy? Mình không biết người này... Những hình ảnh này rõ ràng đã bị chỉnh sửa bằng AI. Nhưng nếu họ phát tán chúng lên mạng thì sao? Bạn bè, gia đình có thể hiểu lầm mình. Mình phải làm gì bây giờ?',
       },
       {
-        speaker: 'Tài khoản ẩn danh',
+        speaker: 'Nick ẩn danh (@bong_dem)',
         role: 'npc',
         avatarId: 'anonymous',
         sprite: 'anon_shadow',
@@ -1329,10 +1329,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Người chơi chụp lại các tin nhắn và hình ảnh làm bằng chứng, sau đó tìm đến mẹ để chia sẻ sự việc.',
+      'Thảo My chụp lại các tin nhắn và hình ảnh làm bằng chứng, sau đó tìm đến mẹ Hạnh để chia sẻ sự việc.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi',
+        speaker: 'Thảo My',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'havy_worried',
@@ -1341,7 +1341,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Mẹ ơi, có tài khoản lạ dùng hình ảnh bị chỉnh sửa bậy bạ của con để đe dọa con. Nói rằng nếu con không nghe theo lời hắn thì hắn sẽ phát tán đống hình đó lên mạng…',
       },
       {
-        speaker: 'Mẹ',
+        speaker: 'Mẹ (Cô Hạnh)',
         role: 'ally',
         avatarId: 'mother',
         sprite: 'mother_warm',
@@ -1350,7 +1350,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Đâu cho mẹ xem tin nhắn đấy nào. Con có lưu lại những tin nhắn đó không?',
       },
       {
-        speaker: 'Người chơi',
+        speaker: 'Thảo My',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'havy_determined',
@@ -1359,7 +1359,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Có ạ. Con đã chụp màn hình lại rồi. Con không biết người đó là ai.',
       },
       {
-        speaker: 'Mẹ',
+        speaker: 'Mẹ (Cô Hạnh)',
         role: 'ally',
         avatarId: 'mother',
         sprite: 'mother_warm',
@@ -1416,10 +1416,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     introNarration:
-      'Chiều cuối tuần, bố mẹ đi vắng, người chơi đang ở nhà một mình học bài. Bỗng có tiếng chuông cửa vang lên liên tục. Nhìn qua khe cửa hoặc camera, người chơi thấy một người đàn ông mặc áo bảo hộ, đội mũ che kín mặt đang đứng ngoài cổng, tay cầm một tập giấy tờ.',
+      'Chiều cuối tuần, bố mẹ đi vắng, Thảo My đang ở nhà một mình học bài. Bỗng có tiếng chuông cửa vang lên liên tục. Nhìn qua khe cửa hoặc camera, Thảo My thấy một người đàn ông mặc áo bảo hộ, đội mũ che kín mặt đang đứng ngoài cổng, tay cầm một tập giấy tờ.',
     dialogueLines: [
       {
-        speaker: 'Người lạ',
+        speaker: 'Người lạ (Xưng thợ sửa điện)',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'repairman_stranger',
@@ -1428,7 +1428,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Cháu ơi mở cổng cho chú vào kiểm tra đường dây điện và đồng hồ nước! Bên điện lực báo khu nhà mình đang có sự cố rò rỉ, phải vào tận trong nhà để đo đạc kiểm tra lại ngay kẻo chập cháy!',
       },
       {
-        speaker: 'Người chơi (Suy nghĩ)',
+        speaker: 'Thảo My (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'havy_worried',
@@ -1437,7 +1437,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Bố mẹ đi vắng cả rồi, giờ chỉ có mỗi mình ở nhà. Ông chú này nói chuyện rất gấp gáp, thúc giục mở cửa ngay nhưng lại không có thẻ nhân viên rõ ràng và bố mẹ cũng chưa từng báo trước rằng sẽ có nhân viên kỹ thuật đến kiểm tra. Nếu mở cửa cho người lạ vào nhà lúc này thì cực kỳ rủi ro. Mình nên xử lý thế nào?',
       },
       {
-        speaker: 'Người lạ',
+        speaker: 'Người lạ (Xưng thợ sửa điện)',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'repairman_stranger',
@@ -1485,10 +1485,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Người chơi kiểm tra chắc chắn chốt cửa đã khóa kỹ, giữ khoảng cách an toàn bên trong và trả lời dứt khoát qua cửa, ngay sau đó gọi điện thông báo cho bố mẹ và nhắn tin sang cho bác hàng xóm bên cạnh để ý giúp. Nghe thấy việc bố mẹ sắp về và bị từ chối mở cửa, người đàn ông lạ mặt lẩm bẩm rồi nhanh chóng bỏ đi.',
+      'Thảo My kiểm tra chắc chắn chốt cửa đã khóa kỹ, giữ khoảng cách an toàn bên trong và trả lời dứt khoát qua cửa, ngay sau đó gọi điện thông báo cho mẹ Hạnh và nhắn tin sang cho bác hàng xóm bên cạnh để ý giúp. Nghe thấy việc bố mẹ sắp về và bị từ chối mở cửa, người đàn ông lạ mặt lẩm bẩm rồi nhanh chóng bỏ đi.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi',
+        speaker: 'Thảo My',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'havy_determined',
@@ -1497,7 +1497,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Bố mẹ cháu đang đi làm gần đây, để cháu gọi bố mẹ về rồi chú làm việc trực tiếp với người lớn nhé. Cháu không tự mở cửa được ạ.',
       },
       {
-        speaker: 'Mẹ (Qua điện thoại)',
+        speaker: 'Mẹ (Cô Hạnh — Qua điện thoại)',
         role: 'ally',
         avatarId: 'mother',
         sprite: 'mother_warm',
@@ -1506,7 +1506,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Nhà mình không có hẹn thợ điện nào cả! Con cứ khóa chặt cửa trong nhà nhé, bố mẹ và bác hàng xóm đang để ý rồi.',
       },
       {
-        speaker: 'Người chơi',
+        speaker: 'Thảo My',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'havy_relieved',
@@ -1568,7 +1568,7 @@ export const SCENARIOS: Scenario[] = [
       'Trong bữa cơm gia đình, khi cả nhà đang cùng nhau dùng bữa, bỗng bác gái của người chơi đưa ra nhận xét về cân nặng của người chơi.',
     dialogueLines: [
       {
-        speaker: 'Bác trai',
+        speaker: 'Bác trai (Bác Thắng)',
         role: 'npc',
         avatarId: 'family_uncle',
         sprite: 'uncle_joking',
@@ -1577,16 +1577,16 @@ export const SCENARIOS: Scenario[] = [
         text: 'Dạo này trông cái N có vẻ béo lên nhỉ, ngực phải nở, mông phải cong thì mới lấy được chồng chứ.',
       },
       {
-        speaker: 'Người chơi (Suy nghĩ)',
+        speaker: 'Cái N. (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'minhanh_sad',
         emotionLabel: 'Không thoải mái',
         stageSide: 'left',
-        text: 'Người chơi tỏ ra vẻ mặt không thoải mái, thấy vậy bác gái cho rằng mình chỉ nói đùa.',
+        text: 'Cái N. tỏ ra vẻ mặt không thoải mái, thấy vậy bác gái cho rằng mình chỉ nói đùa.',
       },
       {
-        speaker: 'Bác trai',
+        speaker: 'Bác trai (Bác Thắng)',
         role: 'npc',
         avatarId: 'family_uncle',
         sprite: 'uncle_joking',
@@ -1630,10 +1630,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Người chơi bình tĩnh chia sẻ thẳng thắn với cả nhà. Mọi người trong gia đình nghe vậy liền hiểu ra và không còn trêu đùa nữa, bầu không khí bữa ăn trở nên nhẹ nhàng và tôn trọng nhau hơn.',
+      'Cái N. bình tĩnh chia sẻ thẳng thắn với cả nhà. Mọi người trong gia đình nghe vậy liền hiểu ra và không còn trêu đùa nữa, bầu không khí bữa ăn trở nên nhẹ nhàng và tôn trọng nhau hơn.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi (Cái N)',
+        speaker: 'Cái N.',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_firm',
@@ -1642,7 +1642,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Con cảm ơn sự quan tâm của mọi người, nhưng những lời nhận xét về ngoại hình như thế này thực sự khiến con thấy không thoải mái và tổn thương lắm ạ. Con hy vọng nhà mình khi ăn cơm sẽ không bàn luận về những chuyện này nữa.',
       },
       {
-        speaker: 'Mẹ',
+        speaker: 'Mẹ (Cô Lan Anh)',
         role: 'ally',
         avatarId: 'mother',
         sprite: 'mother_warm',
@@ -1698,10 +1698,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     introNarration:
-      'Người chơi đang đi chơi cùng một người bạn trong quán cà phê buổi chiều. Cả 2 đang trò chuyện thì người bạn liền kể cho người chơi một bí mật (cảnh hai người cùng xem điện thoại, không để lộ nội dung nhạy cảm ra ngoài).',
+      'Châu Anh đang đi chơi cùng người bạn thân Khánh Linh trong quán cà phê buổi chiều. Cả 2 đang trò chuyện thì Khánh Linh liền kể cho Châu Anh một bí mật (cảnh hai người cùng xem điện thoại, không để lộ nội dung nhạy cảm ra ngoài).',
     dialogueLines: [
       {
-        speaker: 'Người bạn',
+        speaker: 'Khánh Linh',
         role: 'ally',
         avatarId: 'friend_female',
         sprite: 'lan_uncomfortable',
@@ -1710,7 +1710,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Mày ơi, dạo này tao stress quá.',
       },
       {
-        speaker: 'Người chơi',
+        speaker: 'Châu Anh',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_firm',
@@ -1719,7 +1719,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Có chuyện gì thế?',
       },
       {
-        speaker: 'Người bạn',
+        speaker: 'Khánh Linh',
         role: 'ally',
         avatarId: 'friend_female',
         sprite: 'lan_scared',
@@ -1767,10 +1767,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Người chơi bảo bạn của mình chụp lại toàn bộ tin nhắn làm bằng chứng, sau đó tiến hành chặn tài khoản và gửi báo cáo vi phạm lên ứng dụng. Đồng thời, người chơi và người bạn nên chia sẻ sự việc với người thân hoặc giáo viên để nhận được sự hỗ trợ và bảo vệ kịp thời.',
+      'Châu Anh bảo Khánh Linh chụp lại toàn bộ tin nhắn làm bằng chứng, sau đó tiến hành chặn tài khoản và gửi báo cáo vi phạm lên ứng dụng. Đồng thời, Châu Anh khuyên Khánh Linh chia sẻ sự việc với người thân hoặc giáo viên để nhận được sự hỗ trợ và bảo vệ kịp thời.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi',
+        speaker: 'Châu Anh',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_firm',
@@ -1779,7 +1779,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Bây giờ mày lưu lại hết những tin nhắn này lại cho tao, xong rồi chặn và báo cáo tài khoản này ngay và luôn',
       },
       {
-        speaker: 'Người bạn',
+        speaker: 'Khánh Linh',
         role: 'ally',
         avatarId: 'friend_female',
         sprite: 'lan_relieved',
@@ -1788,7 +1788,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Oke, tao đã làm xong hết rồi. Có cần phải làm gì nữa không nhỉ?',
       },
       {
-        speaker: 'Người chơi',
+        speaker: 'Châu Anh',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'minhanh_relieved',
@@ -1849,7 +1849,7 @@ export const SCENARIOS: Scenario[] = [
       'Nhân vật đang đi bộ về nhà qua một con ngõ tối vào buổi tối muộn. Một kẻ lạ mặt tiếp cận, đi xe máy chậm theo sau, liên tục gọi với lại hỏi dò đường và có ý định áp sát chặn đường.',
     dialogueLines: [
       {
-        speaker: 'Người đàn ông',
+        speaker: 'Gã đàn ông lạ mặt',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'stranger_creepy',
@@ -1858,7 +1858,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Em ơi, cho anh hỏi đường một chút!',
       },
       {
-        speaker: 'Người đàn ông',
+        speaker: 'Gã đàn ông lạ mặt',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'stranger_creepy',
@@ -1867,7 +1867,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Này, sao không trả lời? Đi đâu mà vội thế?',
       },
       {
-        speaker: 'Người chơi (Suy nghĩ)',
+        speaker: 'Linh Chi (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'lan_scared',
@@ -1912,10 +1912,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Người chơi lập tức đổi hướng đến một cửa hàng tiện lợi gần đó. Khi vào bên trong, người chơi nhờ nhân viên hỗ trợ và gọi điện cho mẹ.',
+      'Linh Chi lập tức đổi hướng đến một cửa hàng tiện lợi gần đó. Khi vào bên trong, Linh Chi nhờ nhân viên hỗ trợ và gọi điện cho mẹ Thu.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi',
+        speaker: 'Linh Chi',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'lan_scared',
@@ -1924,7 +1924,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Mẹ ơi, con đang ở gần cửa hàng tiện lợi trên đường về nhà. Có một người đàn ông lạ đi xe máy cứ đi theo và có ý định chặn đường con. Mẹ đến đón con được không ạ?',
       },
       {
-        speaker: 'Mẹ',
+        speaker: 'Mẹ (Cô Thu)',
         role: 'ally',
         avatarId: 'mother',
         sprite: 'mother_warm',
@@ -1933,7 +1933,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Con đang ở trong cửa hàng đúng không? Cứ ở đó, đừng đi ra ngoài một mình. Mẹ sẽ đến ngay và liên hệ thêm người hỗ trợ nếu cần.',
       },
       {
-        speaker: 'Người chơi',
+        speaker: 'Linh Chi',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'lan_relieved',
@@ -1942,7 +1942,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Vâng ạ. Con đã vào chỗ đông người rồi. Con sẽ nhờ nhân viên cửa hàng giúp đỡ trong lúc chờ mẹ.',
       },
       {
-        speaker: 'Mẹ',
+        speaker: 'Mẹ (Cô Thu)',
         role: 'ally',
         avatarId: 'mother',
         sprite: 'mother_warm',
@@ -2002,7 +2002,7 @@ export const SCENARIOS: Scenario[] = [
       'Nhân vật bước vào thang máy chung cư hoặc tòa nhà học thêm để lên trên tầng cao. Chỉ có nhân vật và một người đàn ông lạ mặt bên trong. Người này bấm nút dừng thang giữa chừng và có hành vi chặn cửa hoặc tiến sát quấy rối.',
     dialogueLines: [
       {
-        speaker: 'Người đàn ông',
+        speaker: 'Gã đàn ông lạ mặt',
         role: 'npc',
         avatarId: 'stranger',
         sprite: 'stranger_creepy',
@@ -2011,7 +2011,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Đừng sợ, anh chỉ muốn nói chuyện với em một chút thôi.',
       },
       {
-        speaker: 'Người chơi (Suy nghĩ)',
+        speaker: 'Linh Chi (Suy nghĩ)',
         role: 'thought',
         avatarId: 'thought',
         sprite: 'lan_scared',
@@ -2058,10 +2058,10 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
     resolutionIntro:
-      'Khi thang máy mở cửa tại một tầng có người qua lại, người chơi lập tức bước ra ngoài và chạy đến khu vực lễ tân.',
+      'Khi thang máy mở cửa tại một tầng có người qua lại, Linh Chi lập tức bước ra ngoài và chạy đến khu vực lễ tân gặp anh Dũng bảo vệ tòa nhà.',
     resolutionDialogue: [
       {
-        speaker: 'Người chơi',
+        speaker: 'Linh Chi',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'lan_scared',
@@ -2070,7 +2070,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Chú ơi, giúp cháu với! Có một người đàn ông trong thang máy vừa chặn đường và quấy rối cháu. Cháu không quen người đó!',
       },
       {
-        speaker: 'Nhân viên tòa nhà',
+        speaker: 'Anh Dũng (Bảo vệ tòa nhà)',
         role: 'ally',
         avatarId: 'staff',
         sprite: 'staff_helpful',
@@ -2079,7 +2079,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Cháu bình tĩnh nhé, cứ ở đây với chú. Chú sẽ gọi bảo vệ và hỗ trợ cháu ngay.',
       },
       {
-        speaker: 'Người chơi',
+        speaker: 'Linh Chi',
         role: 'player',
         avatarId: 'player_female',
         sprite: 'lan_relieved',
@@ -2088,7 +2088,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Cháu cảm ơn chú. Cháu muốn gọi cho mẹ để mẹ đến đón cháu ạ.',
       },
       {
-        speaker: 'Nhân viên tòa nhà',
+        speaker: 'Anh Dũng (Bảo vệ tòa nhà)',
         role: 'ally',
         avatarId: 'staff',
         sprite: 'staff_helpful',
@@ -2097,7 +2097,7 @@ export const SCENARIOS: Scenario[] = [
         text: 'Được rồi, cháu cứ gọi cho mẹ. Cháu không cần quay lại thang máy hay tự mình đối mặt với người đó đâu.',
       },
       {
-        speaker: 'Mẹ',
+        speaker: 'Mẹ (Cô Thu)',
         role: 'ally',
         avatarId: 'mother',
         sprite: 'mother_warm',
