@@ -14,7 +14,6 @@ import { DAYS, SCENARIOS } from '../data/scenarios';
 import { SavedProgress } from '../types/game';
 import { assetUrl } from '../utils/assets';
 import {
-  MAX_RAW_SCORE,
   TOTAL_SCENARIOS,
   calculateConvertedScore,
   calculateRawScore,
@@ -224,22 +223,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </section>
       </main>
 
-      <footer
-        style={{
-          maxWidth: 1240,
-          width: '100%',
-          margin: '0 auto',
-          display: 'flex',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: 8,
-          fontSize: '0.8rem',
-          color: 'var(--text-muted)',
-        }}
-      >
-        <span>Thang điểm tính theo lựa chọn đầu tiên (tối đa {MAX_RAW_SCORE}đ quy đổi về 100đ).</span>
-        <span>Hỗ trợ lưu tiến trình tự động trên trình duyệt.</span>
-      </footer>
+      <div aria-hidden="true" />
 
       {showChapters && (
         <div

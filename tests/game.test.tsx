@@ -169,9 +169,11 @@ describe('App Gameplay Flow & Handbook UI (Integration)', () => {
   it('shows 14 scenarios, opens Notebook with Handbook & Hotline 111 tab, and enforces no-skip flow', () => {
     render(<App />);
 
-    // Title screen reflects 7 Ngày • 14 Tình huống
+    // Title screen reflects 7 Ngày • 14 Tình huống and omits redundant footer notes
     expect(screen.getByText(/Lăng Kính An Toàn/i)).toBeInTheDocument();
     expect(screen.getByText(/14 Tình huống/i)).toBeInTheDocument();
+    expect(screen.queryByText(/quy đổi về 100đ/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Hỗ trợ lưu tiến trình tự động/i)).not.toBeInTheDocument();
 
     // Open Sổ tay and verify 2-tab Cẩm nang Kiến thức + Tổng đài 111
     fireEvent.click(screen.getByRole('button', { name: /Mở Sổ tay An toàn/i }));
