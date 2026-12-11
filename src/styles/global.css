@@ -762,7 +762,7 @@ button:focus-visible,
 /* Single Unified Physical Book Spread Size (shared 1-to-1 by Flip Mode & Overview Mode) */
 .book-sheet {
   width: min(100%, 940px);
-  height: clamp(490px, 64dvh, 576px);
+  height: clamp(504px, 68dvh, 576px);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -838,7 +838,7 @@ button:focus-visible,
   min-height: 0;
   height: 100%;
   overflow: hidden;
-  padding: clamp(9px, 1.4vw, 14px);
+  padding: clamp(8px, 1.2vw, 12px);
 }
 
 .book-leaf-left {
@@ -854,10 +854,10 @@ button:focus-visible,
   height: 100%;
   border: 2px dashed rgba(59, 43, 40, 0.16);
   border-radius: 14px;
-  padding: clamp(9px, 1.3vw, 13px);
+  padding: clamp(8px, 1.1vw, 11px);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   overflow: hidden;
 }
 
@@ -868,17 +868,17 @@ button:focus-visible,
 .book-page-heading {
   font-family: var(--raw-font-display);
   margin: 0 0 2px;
-  font-size: clamp(1rem, 1.8vw, 1.28rem);
+  font-size: clamp(0.96rem, 1.6vw, 1.18rem);
   line-height: 1.18;
   color: var(--text-primary);
 }
 
 .book-page-sub {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.73rem;
   font-weight: 600;
   color: var(--text-secondary);
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 /* Elastic Comic Art Panel: grows on airy pages, condenses on dense pages */
@@ -916,14 +916,14 @@ button:focus-visible,
 
 .storybook-quote-bubble {
   flex-shrink: 0;
-  padding: 7px 10px;
+  padding: 6px 9px;
   border-radius: 13px;
   border: 2px solid var(--border-ink);
   background-color: #FFFDFB;
-  font-size: 0.79rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-primary);
-  line-height: 1.36;
+  line-height: 1.32;
   box-shadow: 0 2px 0 var(--border-ink);
 }
 
@@ -932,7 +932,7 @@ button:focus-visible,
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-height: 0;
 }
 
@@ -944,96 +944,96 @@ button:focus-visible,
 }
 
 .storybook-p {
-  margin: 4px 0 0;
-  line-height: 1.42;
+  margin: 3px 0 0;
+  line-height: 1.34;
 }
 
 .storybook-callout {
-  padding: 9px 11px;
-  border-radius: 13px;
+  padding: 7px 9.5px;
+  border-radius: 12px;
   border: 2px solid var(--border-ink);
-  font-size: 0.81rem;
+  font-size: 0.74rem;
   box-shadow: 0 2px 0 rgba(59, 43, 40, 0.14);
 }
 
 .storybook-card {
-  padding: 9px 11px;
-  border-radius: 13px;
+  padding: 7px 9.5px;
+  border-radius: 12px;
   border: 2px solid var(--border-ink);
   background-color: var(--bg-canvas);
-  font-size: 0.81rem;
+  font-size: 0.74rem;
 }
 
 /* Density tuning per page inside identical book sheet dimensions */
 .book-density-airy .storybook-stack {
-  gap: 6px;
+  gap: 5px;
 }
 
 .book-density-airy .storybook-callout,
 .book-density-airy .storybook-card {
-  padding: 8px 10px;
-  font-size: 0.81rem;
+  padding: 7px 9.5px;
+  font-size: 0.74rem;
 }
 
 .book-density-airy .storybook-list {
-  margin-top: 3px;
-  gap: 2px;
-  line-height: 1.35;
+  margin-top: 2px;
+  gap: 1.5px;
+  line-height: 1.32;
 }
 
 .book-density-airy .storybook-quote-bubble {
-  padding: 8px 11px;
-  font-size: 0.82rem;
+  padding: 6.5px 9.5px;
+  font-size: 0.75rem;
 }
 
 .book-density-dense .storybook-stack {
-  gap: 6px;
+  gap: 5px;
 }
 
 .book-density-dense .storybook-card,
 .book-density-dense .storybook-callout {
-  padding: 7px 9px;
-  font-size: 0.76rem;
+  padding: 6px 8px;
+  font-size: 0.71rem;
 }
 
 .book-density-dense .storybook-list {
-  margin-top: 3px;
-  gap: 2px;
-  line-height: 1.36;
+  margin-top: 2px;
+  gap: 1.5px;
+  line-height: 1.3;
 }
 
 .book-density-dense .storybook-table {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
 }
 
 .book-density-dense .storybook-table th,
 .book-density-dense .storybook-table td {
-  padding: 3.5px 6px;
-  line-height: 1.3;
+  padding: 3px 5.5px;
+  line-height: 1.26;
 }
 
 .storybook-list {
-  margin: 5px 0 0;
-  padding-left: 17px;
+  margin: 3px 0 0;
+  padding-left: 16px;
   display: grid;
-  gap: 3px;
-  line-height: 1.4;
+  gap: 1.5px;
+  line-height: 1.32;
   color: var(--text-secondary);
 }
 
 .storybook-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.76rem;
+  font-size: 0.71rem;
   background-color: #FFFDFB;
 }
 
 .storybook-table th,
 .storybook-table td {
   border: 1.5px solid var(--border-ink);
-  padding: 4px 7px;
+  padding: 3.5px 6px;
   text-align: left;
-  line-height: 1.34;
+  line-height: 1.28;
 }
 
 .storybook-table th {
@@ -1043,17 +1043,17 @@ button:focus-visible,
 .storybook-channels-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 5px;
   align-content: start;
 }
 
 .storybook-channel-chip {
-  padding: 6px 8px;
-  border-radius: 10px;
+  padding: 5px 7px;
+  border-radius: 9px;
   border: 1.5px solid var(--border-ink);
   background-color: #FFFDFB;
-  font-size: 0.73rem;
-  line-height: 1.3;
+  font-size: 0.69rem;
+  line-height: 1.26;
 }
 
 .storybook-channel-chip div {
@@ -1064,35 +1064,35 @@ button:focus-visible,
 .storybook-rules-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
+  gap: 4.5px;
 }
 
 .storybook-rule-chip {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 7px;
-  border-radius: 10px;
+  gap: 5px;
+  padding: 4.5px 6.5px;
+  border-radius: 9px;
   border: 1.8px solid var(--border-ink);
-  font-size: 0.73rem;
+  font-size: 0.69rem;
   font-weight: 700;
-  line-height: 1.24;
+  line-height: 1.22;
 }
 
 .book-rule-num {
-  width: 20px;
-  height: 20px;
-  font-size: 0.68rem;
+  width: 19px;
+  height: 19px;
+  font-size: 0.64rem;
   flex-shrink: 0;
 }
 
 .book-ref-card {
-  padding: 6px 9px !important;
+  padding: 5px 8px !important;
 }
 
 .book-ref-list {
-  font-size: 0.71rem;
-  line-height: 1.34;
+  font-size: 0.67rem;
+  line-height: 1.28;
   color: var(--text-secondary);
 }
 
