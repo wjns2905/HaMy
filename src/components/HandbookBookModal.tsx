@@ -27,6 +27,8 @@ interface HandbookBookModalProps {
   onClose: () => void;
 }
 
+type ComicDensity = 'airy' | 'balanced' | 'dense';
+
 interface StorybookPageSpec {
   id: string;
   pageNumber: number;
@@ -40,6 +42,7 @@ interface StorybookPageSpec {
   mascotQuote: string;
   accentBg: string;
   accentColor: string;
+  density: ComicDensity;
   renderRightPage: () => React.ReactNode;
 }
 
@@ -81,20 +84,21 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Bạn có quyền được tôn trọng, được an toàn và được lên tiếng!”',
       accentBg: '#FDE8E6',
       accentColor: '#C85047',
+      density: 'balanced',
       renderRightPage: () => (
-        <div className="storybook-stack">
+        <div className="storybook-stack comic-panels-balanced">
           <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
             <strong>Lời ngỏ dành cho bạn nhỏ</strong>
-            <p style={{ margin: '5px 0 0', lineHeight: 1.5 }}>{secIntro.intro}</p>
+            <p className="storybook-p">{secIntro.intro}</p>
           </div>
           {secIntro.highlightNote && (
             <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
               <strong style={{ color: '#2C7354' }}>Thông điệp cốt lõi</strong>
-              <p style={{ margin: '4px 0 0', lineHeight: 1.48 }}>{secIntro.highlightNote}</p>
+              <p className="storybook-p">{secIntro.highlightNote}</p>
             </div>
           )}
-          <div className="storybook-card">
-            <strong style={{ fontSize: '0.9rem' }}>{secIntro.subsections[0].title}</strong>
+          <div className="storybook-card comic-card-grow">
+            <strong>{secIntro.subsections[0].title}</strong>
             <ul className="storybook-list">
               {secIntro.subsections[0].bullets.map((b) => (
                 <li key={b}>{b}</li>
@@ -118,19 +122,29 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Đùa thôi mà không phải lý do để làm bạn khó chịu hay sợ hãi!”',
       accentBg: '#FDF1D6',
       accentColor: '#9E600A',
+      density: 'airy',
       renderRightPage: () => (
-        <div className="storybook-stack">
-          <p className="storybook-lead">
-            Quấy rối là những hành vi, lời nói, cử chỉ hoặc cách tiếp cận không được mong muốn,
-            gây khó chịu, bị xúc phạm, bị đe dọa hoặc xâm phạm quyền riêng tư.
-          </p>
-          <div className="storybook-card">
-            <strong style={{ fontSize: '0.9rem' }}>{secIdentify.subsections[0].title}</strong>
+        <div className="storybook-stack comic-panels-airy">
+          <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
+            <strong>Khái niệm cần nhớ</strong>
+            <p className="storybook-p">
+              Quấy rối là những hành vi, lời nói, cử chỉ hoặc cách tiếp cận không được mong muốn,
+              gây khó chịu, bị xúc phạm, bị đe dọa hoặc xâm phạm quyền riêng tư.
+            </p>
+          </div>
+          <div className="storybook-card comic-card-grow">
+            <strong>{secIdentify.subsections[0].title}</strong>
             <ul className="storybook-list">
               {secIdentify.subsections[0].bullets.map((b) => (
                 <li key={b}>{b}</li>
               ))}
             </ul>
+          </div>
+          <div className="storybook-callout" style={{ backgroundColor: '#FDE8E6' }}>
+            <strong style={{ color: '#C85047' }}>Quy tắc ranh giới tức thì</strong>
+            <p className="storybook-p">
+              Hành vi không mong muốn dù chỉ xảy ra 1 lần vẫn là quấy rối — bạn không cần im lặng cho qua.
+            </p>
           </div>
         </div>
       ),
@@ -149,10 +163,11 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Không nên chỉ dựa vào tần suất để phủ nhận tính nghiêm trọng của hành vi xâm phạm!”',
       accentBg: '#E8F1F7',
       accentColor: '#356384',
+      density: 'dense',
       renderRightPage: () => (
-        <div className="storybook-stack">
+        <div className="storybook-stack comic-panels-dense">
           <div className="storybook-card">
-            <strong style={{ fontSize: '0.88rem' }}>{secIdentify.subsections[1].title}</strong>
+            <strong>{secIdentify.subsections[1].title}</strong>
             <ul className="storybook-list">
               {secIdentify.subsections[1].bullets.map((b) => (
                 <li key={b}>{b}</li>
@@ -198,10 +213,11 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Cảm giác không thoải mái là tín hiệu đáng được chú ý — đừng chờ chuyện lớn mới nhờ giúp!”',
       accentBg: '#FCE8EB',
       accentColor: '#B3283A',
+      density: 'balanced',
       renderRightPage: () => (
-        <div className="storybook-stack">
-          <div className="storybook-card" style={{ backgroundColor: '#FCE8EB' }}>
-            <strong style={{ fontSize: '0.92rem', color: '#B3283A' }}>
+        <div className="storybook-stack comic-panels-balanced">
+          <div className="storybook-card comic-card-grow" style={{ backgroundColor: '#FCE8EB' }}>
+            <strong style={{ color: '#B3283A' }}>
               {secIdentify.subsections[2].title}
             </strong>
             <ul className="storybook-list">
@@ -213,7 +229,7 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
           {secIdentify.highlightNote && (
             <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
               <strong>Lời nhắc an toàn</strong>
-              <p style={{ margin: '4px 0 0', lineHeight: 1.5 }}>{secIdentify.highlightNote}</p>
+              <p className="storybook-p">{secIdentify.highlightNote}</p>
             </div>
           )}
         </div>
@@ -233,17 +249,27 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Tôn trọng ranh giới của người khác cũng quan trọng như bảo vệ ranh giới chính mình!”',
       accentBg: '#E5F1E5',
       accentColor: '#2C7354',
+      density: 'airy',
       renderRightPage: () => (
-        <div className="storybook-stack">
-          <p className="storybook-lead">{secBounds.intro}</p>
-          <div className="storybook-card">
-            <strong style={{ fontSize: '0.9rem' }}>{secBounds.subsections[0].title}</strong>
+        <div className="storybook-stack comic-panels-airy">
+          <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
+            <strong style={{ color: '#2C7354' }}>Ý nghĩa của ranh giới cá nhân</strong>
+            <p className="storybook-p">{secBounds.intro}</p>
+          </div>
+          <div className="storybook-card comic-card-grow">
+            <strong>{secBounds.subsections[0].title}</strong>
             <ul className="storybook-list">
               {secBounds.subsections[0].bullets.map((b) => (
                 <li key={b}>{b}</li>
               ))}
             </ul>
           </div>
+          {secBounds.highlightNote && (
+            <div className="storybook-callout" style={{ backgroundColor: '#E8F1F7' }}>
+              <strong style={{ color: '#356384' }}>Quyền riêng tư theo pháp luật</strong>
+              <p className="storybook-p">{secBounds.highlightNote}</p>
+            </div>
+          )}
         </div>
       ),
     },
@@ -261,9 +287,10 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Bạn có quyền từ chối mọi yêu cầu gây khó chịu, kể cả từ người quen hoặc người lớn tuổi hơn!”',
       accentBg: '#F9E6DF',
       accentColor: '#C85047',
+      density: 'airy',
       renderRightPage: () => (
-        <div className="storybook-stack">
-          <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
+        <div className="storybook-stack comic-panels-airy">
+          <div className="storybook-callout comic-card-grow" style={{ backgroundColor: '#E5F1E5' }}>
             <strong style={{ color: '#2C7354' }}>{secBounds.subsections[1].title}</strong>
             <ul className="storybook-list">
               {secBounds.subsections[1].bullets.map((b) => (
@@ -273,9 +300,15 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
           </div>
           <div className="storybook-card" style={{ backgroundColor: '#FFF4F0' }}>
             <strong>Nguyên tắc ứng xử thông minh</strong>
-            <p style={{ margin: '4px 0 0', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+            <p className="storybook-p" style={{ color: 'var(--text-secondary)' }}>
               Nếu cảm thấy việc từ chối trực tiếp có thể khiến tình huống nguy hiểm hơn, đừng cố
               đối đầu — hãy ưu tiên rời khỏi khu vực đó và tìm kiếm sự hỗ trợ ngay.
+            </p>
+          </div>
+          <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
+            <strong>Lịch sự không đứng trên sự an toàn</strong>
+            <p className="storybook-p">
+              Với người lạ có dấu hiệu ép buộc, bạn hoàn toàn có quyền dừng giao tiếp và bước tới chỗ đông người.
             </p>
           </div>
         </div>
@@ -295,17 +328,18 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Điều 21 Luật Trẻ em 2016 bảo vệ bất khả xâm phạm đời sống riêng tư và bí mật cá nhân!”',
       accentBg: '#E8F1F7',
       accentColor: '#356384',
+      density: 'dense',
       renderRightPage: () => (
-        <div className="storybook-stack">
+        <div className="storybook-stack comic-panels-dense">
           <div className="storybook-card">
-            <strong style={{ fontSize: '0.88rem' }}>{secBounds.subsections[2].title}</strong>
+            <strong>{secBounds.subsections[2].title}</strong>
             <ul className="storybook-list">
               {secBounds.subsections[2].bullets.map((b) => (
                 <li key={b}>{b}</li>
               ))}
             </ul>
           </div>
-          <div className="storybook-callout" style={{ backgroundColor: '#FDF1D6' }}>
+          <div className="storybook-callout comic-card-grow" style={{ backgroundColor: '#FDF1D6' }}>
             <strong>{secBounds.subsections[3].title}</strong>
             <ul className="storybook-list">
               {secBounds.subsections[3].bullets.map((b) => (
@@ -330,9 +364,10 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Tìm kiếm sự giúp đỡ không phải yếu đuối — đó là cách chủ động bảo vệ an toàn của mình!”',
       accentBg: '#E5F1E5',
       accentColor: '#2C7354',
+      density: 'balanced',
       renderRightPage: () => (
-        <div className="storybook-stack">
-          <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
+        <div className="storybook-stack comic-panels-balanced">
+          <div className="storybook-callout comic-card-grow" style={{ backgroundColor: '#E5F1E5' }}>
             <strong style={{ color: '#2C7354' }}>{secSkills.subsections[0].title}</strong>
             <ul className="storybook-list">
               {secSkills.subsections[0].bullets.map((b) => (
@@ -341,7 +376,7 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
             </ul>
           </div>
           <div className="storybook-card">
-            <strong style={{ fontSize: '0.88rem' }}>{secSkills.subsections[1].title}</strong>
+            <strong>{secSkills.subsections[1].title}</strong>
             <ul className="storybook-list">
               {secSkills.subsections[1].bullets.map((b) => (
                 <li key={b}>{b}</li>
@@ -365,10 +400,11 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Khi bị công kích trên mạng: Không đôi co, lưu lại chứng cứ, Chặn & Báo cáo rồi báo người lớn!”',
       accentBg: '#E8F1F7',
       accentColor: '#356384',
+      density: 'balanced',
       renderRightPage: () => (
-        <div className="storybook-stack">
-          <div className="storybook-card">
-            <strong style={{ fontSize: '0.9rem' }}>{secSkills.subsections[2].title}</strong>
+        <div className="storybook-stack comic-panels-balanced">
+          <div className="storybook-card comic-card-grow">
+            <strong>{secSkills.subsections[2].title}</strong>
             <ul className="storybook-list">
               {secSkills.subsections[2].bullets.map((b) => (
                 <li key={b}>{b}</li>
@@ -377,7 +413,7 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
           </div>
           <div className="storybook-callout" style={{ backgroundColor: '#FCE8EB' }}>
             <strong style={{ color: '#B3283A' }}>Nếu liên quan đến ảnh riêng tư</strong>
-            <p style={{ margin: '4px 0 0', lineHeight: 1.5 }}>
+            <p className="storybook-p">
               Tuyệt đối không gửi hoặc chuyển tiếp ảnh nhạy cảm của người khác. Chụp lại đường dẫn,
               tên tài khoản vi phạm và nhờ cha mẹ hoặc cơ quan chức năng xử lý.
             </p>
@@ -399,11 +435,12 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Lắng nghe bình tĩnh và khẳng định rằng người bị hại không hề có lỗi!”',
       accentBg: '#FDF1D6',
       accentColor: '#9E600A',
+      density: 'dense',
       renderRightPage: () => (
-        <div className="storybook-stack">
+        <div className="storybook-stack comic-panels-dense">
           {secSupport.subsections.map((sub) => (
-            <div key={sub.title} className="storybook-card">
-              <strong style={{ fontSize: '0.9rem' }}>{sub.title}</strong>
+            <div key={sub.title} className="storybook-card comic-card-grow">
+              <strong>{sub.title}</strong>
               <ul className="storybook-list">
                 {sub.bullets.map((b) => (
                   <li key={b}>{b}</li>
@@ -428,8 +465,9 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Khi có nguy hiểm khẩn cấp, hãy tìm ngay người lớn tin cậy hoặc gọi Tổng đài 111!”',
       accentBg: '#E5F1E5',
       accentColor: '#2C7354',
+      density: 'dense',
       renderRightPage: () => (
-        <div className="storybook-stack">
+        <div className="storybook-stack comic-panels-dense">
           <div className="storybook-callout" style={{ backgroundColor: '#E5F1E5' }}>
             <div
               style={{
@@ -441,16 +479,16 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 800, color: '#1F7258' }}>
-                <PhoneCall size={16} />
+                <PhoneCall size={15} />
                 {HOTLINE_111.title}
               </span>
               <span className="pill-badge" style={{ backgroundColor: '#1F7258', color: '#FFFFFF' }}>
                 111 • Miễn phí 24/24
               </span>
             </div>
-            <p style={{ margin: '5px 0 0', lineHeight: 1.48 }}>{HOTLINE_111.description}</p>
+            <p className="storybook-p">{HOTLINE_111.description}</p>
           </div>
-          <div className="storybook-channels-grid">
+          <div className="storybook-channels-grid comic-card-grow">
             {SUPPORT_CHANNELS.map((ch) => (
               <div key={ch.source} className="storybook-channel-chip">
                 <strong>{ch.source}</strong>
@@ -475,11 +513,12 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
         '“Đừng im lặng trước những hành vi xâm phạm. Đừng thờ ơ trước những người cần giúp đỡ!”',
       accentBg: '#FDF1D6',
       accentColor: '#9E600A',
+      density: 'dense',
       renderRightPage: () => (
-        <div className="storybook-stack">
+        <div className="storybook-stack comic-panels-dense">
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Sparkles size={16} color="#9E600A" />
-            <strong style={{ fontSize: '0.92rem' }}>
+            <Sparkles size={15} color="#9E600A" />
+            <strong style={{ fontSize: '0.86rem' }}>
               10 Nguyên Tắc Vàng Tự Bảo Vệ Bản Thân
             </strong>
           </div>
@@ -492,21 +531,17 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
                   backgroundColor: RULE_PASTEL_COLORS[idx % RULE_PASTEL_COLORS.length],
                 }}
               >
-                <span className="choice-letter" style={{ width: 22, height: 22, fontSize: '0.72rem' }}>
-                  {idx + 1}
-                </span>
+                <span className="choice-letter book-rule-num">{idx + 1}</span>
                 <span>{rule}</span>
               </div>
             ))}
           </div>
-          <div className="storybook-card" style={{ backgroundColor: '#FFF4F0', padding: '7px 10px' }}>
+          <div className="storybook-card book-ref-card" style={{ backgroundColor: '#FFF4F0' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 2 }}>
-              <ShieldCheck size={14} color="#2C7354" />
-              <strong style={{ fontSize: '0.8rem' }}>Tài liệu tham khảo (03/12/2026)</strong>
+              <ShieldCheck size={13} color="#2C7354" />
+              <strong>Tài liệu tham khảo (03/12/2026)</strong>
             </div>
-            <div style={{ fontSize: '0.74rem', lineHeight: 1.4, color: 'var(--text-secondary)' }}>
-              {HANDBOOK_REFERENCES.join(' • ')}
-            </div>
+            <div className="book-ref-list">{HANDBOOK_REFERENCES.join(' • ')}</div>
           </div>
         </div>
       ),
@@ -549,6 +584,75 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
   if (!isOpen) return null;
 
   const currentPage = pages[pageIndex];
+
+  const renderUniformBookSpread = (
+    pg: StorybookPageSpec,
+    idx: number,
+    options?: { isInteractiveFlip?: boolean }
+  ) => (
+    <article
+      key={options?.isInteractiveFlip ? `${pg.id}-${flipDir}` : `sheet-${pg.id}`}
+      className={`book-sheet book-density-${pg.density}${
+        options?.isInteractiveFlip ? ` flip-${flipDir}` : ''
+      }`}
+    >
+      <div className="book-sheet-spread">
+        <section className="book-leaf book-leaf-left">
+          <div className="book-leaf-inner">
+            <div className="book-leaf-header">
+              <span
+                className="pill-badge"
+                style={{
+                  backgroundColor: pg.accentBg,
+                  color: pg.accentColor,
+                  marginBottom: 4,
+                }}
+              >
+                <HeartHandshake size={13} />
+                <span>{pg.chapterBadge}</span>
+              </span>
+              {options?.isInteractiveFlip ? (
+                <h2 id="storybook-title" className="book-page-heading">
+                  {pg.title}
+                </h2>
+              ) : (
+                <h3 className="book-page-heading">{pg.title}</h3>
+              )}
+              <p className="book-page-sub">{pg.subtitle}</p>
+            </div>
+
+            <div className="book-comic-art">
+              <img
+                src={assetUrl(pg.illustration)}
+                alt={pg.title}
+                draggable={false}
+              />
+              <div className="storybook-mascot-sticker">
+                <CharacterAvatar
+                  avatarId={pg.mascotAvatar}
+                  sprite={pg.mascotSprite}
+                  size={40}
+                />
+              </div>
+            </div>
+
+            <div className="storybook-quote-bubble">{pg.mascotQuote}</div>
+          </div>
+        </section>
+
+        <section className="book-leaf book-leaf-right">
+          <div className="book-leaf-inner">{pg.renderRightPage()}</div>
+        </section>
+      </div>
+
+      <div className="book-folio">
+        <span>Cẩm Nang Lăng Kính An Toàn • {pg.chapterBadge}</span>
+        <span>
+          Trang {idx + 1} / {pages.length}
+        </span>
+      </div>
+    </article>
+  );
 
   return (
     <div
@@ -638,56 +742,7 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
             </nav>
 
             <div className="storybook-stage">
-              <div
-                key={`${currentPage.id}-${flipDir}`}
-                className={`storybook-spread flip-${flipDir}`}
-              >
-                <article className="storybook-page storybook-page-left">
-                  <div className="storybook-page-inner">
-                    <span
-                      className="pill-badge"
-                      style={{
-                        backgroundColor: currentPage.accentBg,
-                        color: currentPage.accentColor,
-                        marginBottom: 8,
-                      }}
-                    >
-                      <HeartHandshake size={14} />
-                      <span>{currentPage.chapterBadge}</span>
-                    </span>
-
-                    <h2 id="storybook-title" className="storybook-page-heading">
-                      {currentPage.title}
-                    </h2>
-                    <p className="storybook-page-sub">{currentPage.subtitle}</p>
-
-                    <div className="storybook-decal">
-                      <img
-                        src={assetUrl(currentPage.illustration)}
-                        alt={currentPage.title}
-                        draggable={false}
-                      />
-                      <div className="storybook-mascot-sticker">
-                        <CharacterAvatar
-                          avatarId={currentPage.mascotAvatar}
-                          sprite={currentPage.mascotSprite}
-                          size={44}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="storybook-quote-bubble">
-                      {currentPage.mascotQuote}
-                    </div>
-                  </div>
-                </article>
-
-                <article className="storybook-page storybook-page-right">
-                  <div className="storybook-page-inner">
-                    {currentPage.renderRightPage()}
-                  </div>
-                </article>
-              </div>
+              {renderUniformBookSpread(currentPage, pageIndex, { isInteractiveFlip: true })}
             </div>
 
             <div className="storybook-footer">
@@ -703,7 +758,7 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
               </button>
 
               <span className="pill-badge" style={{ backgroundColor: '#FFFDFB' }}>
-                Trang {pageIndex + 1} / {pages.length}
+                Phím ← / → hoặc vuốt để lật trang
               </span>
 
               {pageIndex < pages.length - 1 ? (
@@ -736,57 +791,7 @@ export const HandbookBookModal: React.FC<HandbookBookModalProps> = ({
             className="storybook-print-pages is-preview-visible"
             aria-label="Toàn bộ sách 12 trang"
           >
-            {pages.map((pg, idx) => (
-              <article key={`sheet-${pg.id}`} className="print-sheet">
-                <div className="print-sheet-spread">
-                  <div className="print-half-page print-half-left">
-                    <div className="print-half-inner">
-                      <span
-                        className="pill-badge"
-                        style={{
-                          backgroundColor: pg.accentBg,
-                          color: pg.accentColor,
-                          marginBottom: 6,
-                        }}
-                      >
-                        <HeartHandshake size={13} />
-                        <span>{pg.chapterBadge}</span>
-                      </span>
-                      <h3 className="print-page-heading">{pg.title}</h3>
-                      <p className="print-page-sub">{pg.subtitle}</p>
-                      <div className="storybook-decal">
-                        <img
-                          src={assetUrl(pg.illustration)}
-                          alt={pg.title}
-                          draggable={false}
-                        />
-                        <div className="storybook-mascot-sticker">
-                          <CharacterAvatar
-                            avatarId={pg.mascotAvatar}
-                            sprite={pg.mascotSprite}
-                            size={40}
-                          />
-                        </div>
-                      </div>
-                      <div className="storybook-quote-bubble">{pg.mascotQuote}</div>
-                    </div>
-                  </div>
-
-                  <div className="print-half-page print-half-right">
-                    <div className="print-half-inner">
-                      {pg.renderRightPage()}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="print-folio">
-                  <span>Cẩm Nang Lăng Kính An Toàn • {pg.chapterBadge}</span>
-                  <span>
-                    Trang {idx + 1} / {pages.length}
-                  </span>
-                </div>
-              </article>
-            ))}
+            {pages.map((pg, idx) => renderUniformBookSpread(pg, idx))}
           </div>
         )}
       </div>

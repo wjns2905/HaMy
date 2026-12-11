@@ -728,48 +728,59 @@ button:focus-visible,
   flex: 1;
   min-height: 0;
   perspective: 1600px;
-  display: flex;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
 
-.storybook-spread {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.storybook-stage::-webkit-scrollbar {
+  display: none;
+}
+
+.storybook-print-pages {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background-color: #EBD2C9;
+  border: 2.5px solid var(--border-ink);
+  border-radius: 18px;
+  padding: clamp(10px, 1.8vw, 18px);
+  gap: 18px;
+}
+
+.storybook-print-pages.is-preview-visible {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Single Unified Physical Book Spread Size (shared 1-to-1 by Flip Mode & Overview Mode) */
+.book-sheet {
+  width: min(100%, 940px);
+  height: clamp(490px, 64dvh, 576px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background-color: #FFFDF6;
   border: 3px solid var(--border-ink);
   border-radius: 20px;
-  box-shadow: 0 4px 0 rgba(59, 43, 40, 0.25);
+  box-shadow: 0 5px 0 rgba(59, 43, 40, 0.24);
   overflow: hidden;
   transform-style: preserve-3d;
 }
 
-.storybook-spread::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 16px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    to right,
-    rgba(59, 43, 40, 0) 0%,
-    rgba(59, 43, 40, 0.08) 45%,
-    rgba(59, 43, 40, 0.14) 50%,
-    rgba(59, 43, 40, 0.08) 55%,
-    rgba(59, 43, 40, 0) 100%
-  );
-  pointer-events: none;
-}
-
-.storybook-spread.flip-next {
+.book-sheet.flip-next {
   animation: bookFlipNext 360ms var(--ease-spring);
   transform-origin: left center;
 }
 
-.storybook-spread.flip-prev {
+.book-sheet.flip-prev {
   animation: bookFlipPrev 360ms var(--ease-spring);
   transform-origin: right center;
 }
@@ -796,113 +807,99 @@ button:focus-visible,
   }
 }
 
-.storybook-page {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  padding: clamp(12px, 1.8vw, 18px);
+.book-sheet-spread {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.storybook-page-left {
+.book-sheet-spread::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 15px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(59, 43, 40, 0) 0%,
+    rgba(59, 43, 40, 0.07) 45%,
+    rgba(59, 43, 40, 0.14) 50%,
+    rgba(59, 43, 40, 0.07) 55%,
+    rgba(59, 43, 40, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.book-leaf {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: clamp(9px, 1.4vw, 14px);
+}
+
+.book-leaf-left {
   background: linear-gradient(180deg, #FFF9F2 0%, #FFFDF7 100%);
   border-right: 2px dashed rgba(59, 43, 40, 0.18);
 }
 
-.storybook-page-right {
-  background: #FFFDFB;
+.book-leaf-right {
+  background-color: #FFFDFB;
 }
 
-.storybook-page-inner {
+.book-leaf-inner {
+  height: 100%;
   border: 2px dashed rgba(59, 43, 40, 0.16);
   border-radius: 14px;
-  padding: clamp(10px, 1.6vw, 16px);
-  min-height: 100%;
+  padding: clamp(9px, 1.3vw, 13px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
 }
 
-.storybook-page-heading {
+.book-leaf-header {
+  flex-shrink: 0;
+}
+
+.book-page-heading {
   font-family: var(--raw-font-display);
-  margin: 0 0 4px;
-  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  margin: 0 0 2px;
+  font-size: clamp(1rem, 1.8vw, 1.28rem);
   line-height: 1.18;
   color: var(--text-primary);
 }
 
-.storybook-page-sub {
-  margin: 0 0 10px;
-  font-size: 0.86rem;
+.book-page-sub {
+  margin: 0;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-secondary);
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
-.storybook-decal {
+/* Elastic Comic Art Panel: grows on airy pages, condenses on dense pages */
+.book-comic-art {
   position: relative;
+  flex: 1 1 0;
+  min-height: 112px;
   border: 2.5px solid var(--border-ink);
-  border-radius: 16px;
+  border-radius: 15px;
   overflow: hidden;
   background-color: var(--raw-cream-200);
-  aspect-ratio: 16 / 9.5;
   box-shadow: 0 3px 0 var(--border-ink);
-  margin-bottom: 10px;
 }
 
-.storybook-decal img {
+.book-comic-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   -webkit-user-drag: none;
   user-select: none;
-}
-
-.storybook-stack {
-  display: grid;
-  gap: 8px;
-}
-
-.storybook-lead {
-  margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.48;
-  color: var(--text-secondary);
-}
-
-.storybook-channels-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
-  gap: 6px;
-}
-
-.storybook-channel-chip {
-  padding: 6px 9px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border-ink);
-  background-color: #FFFDFB;
-  font-size: 0.76rem;
-  line-height: 1.35;
-}
-
-.storybook-channel-chip div {
-  color: var(--text-secondary);
-  margin-top: 2px;
-}
-
-.storybook-rules-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.storybook-rule-chip {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 8px;
-  border-radius: 11px;
-  border: 2px solid var(--border-ink);
-  font-size: 0.77rem;
-  font-weight: 700;
-  line-height: 1.3;
 }
 
 .storybook-mascot-sticker {
@@ -913,64 +910,214 @@ button:focus-visible,
   transition: transform 220ms var(--ease-spring);
 }
 
-.storybook-decal:hover .storybook-mascot-sticker {
+.book-comic-art:hover .storybook-mascot-sticker {
   transform: rotate(2deg) scale(1.05);
 }
 
 .storybook-quote-bubble {
-  padding: 9px 12px;
-  border-radius: 14px;
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border-radius: 13px;
   border: 2px solid var(--border-ink);
   background-color: #FFFDFB;
-  font-size: 0.84rem;
+  font-size: 0.79rem;
   font-weight: 700;
   color: var(--text-primary);
-  line-height: 1.45;
+  line-height: 1.36;
   box-shadow: 0 2px 0 var(--border-ink);
 }
 
+/* Right Page Comic Panel Containers ("chỗ to chỗ nhỏ như truyện tranh") */
+.storybook-stack {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.comic-card-grow {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.storybook-p {
+  margin: 4px 0 0;
+  line-height: 1.42;
+}
+
 .storybook-callout {
-  padding: 10px 12px;
-  border-radius: 14px;
+  padding: 9px 11px;
+  border-radius: 13px;
   border: 2px solid var(--border-ink);
-  font-size: 0.86rem;
-  box-shadow: 0 2px 0 rgba(59, 43, 40, 0.16);
+  font-size: 0.81rem;
+  box-shadow: 0 2px 0 rgba(59, 43, 40, 0.14);
 }
 
 .storybook-card {
-  padding: 10px 12px;
-  border-radius: 14px;
+  padding: 9px 11px;
+  border-radius: 13px;
   border: 2px solid var(--border-ink);
   background-color: var(--bg-canvas);
-  font-size: 0.85rem;
+  font-size: 0.81rem;
+}
+
+/* Density tuning per page inside identical book sheet dimensions */
+.book-density-airy .storybook-stack {
+  gap: 6px;
+}
+
+.book-density-airy .storybook-callout,
+.book-density-airy .storybook-card {
+  padding: 8px 10px;
+  font-size: 0.81rem;
+}
+
+.book-density-airy .storybook-list {
+  margin-top: 3px;
+  gap: 2px;
+  line-height: 1.35;
+}
+
+.book-density-airy .storybook-quote-bubble {
+  padding: 8px 11px;
+  font-size: 0.82rem;
+}
+
+.book-density-dense .storybook-stack {
+  gap: 6px;
+}
+
+.book-density-dense .storybook-card,
+.book-density-dense .storybook-callout {
+  padding: 7px 9px;
+  font-size: 0.76rem;
+}
+
+.book-density-dense .storybook-list {
+  margin-top: 3px;
+  gap: 2px;
+  line-height: 1.36;
+}
+
+.book-density-dense .storybook-table {
+  font-size: 0.74rem;
+}
+
+.book-density-dense .storybook-table th,
+.book-density-dense .storybook-table td {
+  padding: 3.5px 6px;
+  line-height: 1.3;
 }
 
 .storybook-list {
-  margin: 6px 0 0;
-  padding-left: 18px;
+  margin: 5px 0 0;
+  padding-left: 17px;
   display: grid;
-  gap: 4px;
-  line-height: 1.48;
+  gap: 3px;
+  line-height: 1.4;
   color: var(--text-secondary);
 }
 
 .storybook-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   background-color: #FFFDFB;
 }
 
 .storybook-table th,
 .storybook-table td {
   border: 1.5px solid var(--border-ink);
-  padding: 5px 8px;
+  padding: 4px 7px;
   text-align: left;
-  line-height: 1.38;
+  line-height: 1.34;
 }
 
 .storybook-table th {
   background-color: var(--raw-cream-200);
+}
+
+.storybook-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  align-content: start;
+}
+
+.storybook-channel-chip {
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-ink);
+  background-color: #FFFDFB;
+  font-size: 0.73rem;
+  line-height: 1.3;
+}
+
+.storybook-channel-chip div {
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.storybook-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.storybook-rule-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 10px;
+  border: 1.8px solid var(--border-ink);
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.24;
+}
+
+.book-rule-num {
+  width: 20px;
+  height: 20px;
+  font-size: 0.68rem;
+  flex-shrink: 0;
+}
+
+.book-ref-card {
+  padding: 6px 9px !important;
+}
+
+.book-ref-list {
+  font-size: 0.71rem;
+  line-height: 1.34;
+  color: var(--text-secondary);
+}
+
+.book-folio {
+  flex-shrink: 0;
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: #FFF9F2;
+  border-top: 2px dashed rgba(59, 43, 40, 0.22);
+  padding: 0 14px;
+}
+
+.book-folio > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .storybook-footer {
@@ -995,228 +1142,6 @@ button:focus-visible,
   font-size: 0.78rem;
 }
 
-/* Read-Only 12-page Uniform Storybook Overview */
-.storybook-print-pages {
-  display: none;
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  background-color: #EBD2C9;
-  border: 2.5px solid var(--border-ink);
-  border-radius: 18px;
-  padding: clamp(10px, 2vw, 18px);
-  gap: 18px;
-}
-
-.storybook-print-pages.is-preview-visible {
-  display: grid;
-  grid-template-columns: minmax(0, 960px);
-  justify-content: center;
-}
-
-.print-sheet {
-  width: 100%;
-  height: clamp(540px, 68dvh, 610px);
-  background-color: #FFFDF6;
-  border: 2.5px solid var(--border-ink);
-  border-radius: 18px;
-  box-shadow: 0 6px 18px rgba(59, 43, 40, 0.14);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-}
-
-.print-sheet .storybook-card,
-.print-sheet .storybook-callout {
-  padding: 8px 10px;
-  font-size: 0.8rem;
-}
-
-.print-sheet .storybook-list {
-  margin-top: 4px;
-  gap: 2.5px;
-  line-height: 1.4;
-}
-
-.print-sheet .storybook-table {
-  font-size: 0.76rem;
-}
-
-.print-sheet .storybook-table th,
-.print-sheet .storybook-table td {
-  padding: 4px 6px;
-}
-
-.print-sheet .storybook-stack {
-  gap: 6px;
-}
-
-.print-sheet .storybook-decal {
-  margin-bottom: 7px;
-}
-
-.print-sheet .storybook-quote-bubble {
-  padding: 7px 10px;
-  font-size: 0.79rem;
-  line-height: 1.38;
-}
-
-.print-sheet-spread {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.print-sheet-spread::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 14px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    to right,
-    rgba(59, 43, 40, 0) 0%,
-    rgba(59, 43, 40, 0.07) 45%,
-    rgba(59, 43, 40, 0.13) 50%,
-    rgba(59, 43, 40, 0.07) 55%,
-    rgba(59, 43, 40, 0) 100%
-  );
-  pointer-events: none;
-}
-
-.print-half-page {
-  min-height: 0;
-  overflow: hidden;
-  padding: clamp(10px, 1.5vw, 15px);
-}
-
-.print-half-left {
-  background: linear-gradient(180deg, #FFF9F2 0%, #FFFDF7 100%);
-  border-right: 2px dashed rgba(59, 43, 40, 0.18);
-}
-
-.print-half-right {
-  background-color: #FFFDFB;
-}
-
-.print-half-inner {
-  height: 100%;
-  border: 2px dashed rgba(59, 43, 40, 0.16);
-  border-radius: 13px;
-  padding: clamp(9px, 1.4vw, 13px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  overflow: hidden;
-}
-
-.print-page-heading {
-  font-family: var(--raw-font-display);
-  margin: 0 0 3px;
-  font-size: clamp(1.02rem, 1.8vw, 1.28rem);
-  line-height: 1.18;
-  color: var(--text-primary);
-}
-
-.print-page-sub {
-  margin: 0 0 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  line-height: 1.38;
-}
-
-.print-folio {
-  flex-shrink: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  background-color: #FFF9F2;
-  border-top: 2px dashed rgba(59, 43, 40, 0.22);
-  padding: 7px 14px;
-}
-
-@media (max-width: 760px) {
-  .storybook-shell {
-    height: auto;
-  }
-
-  .print-sheet {
-    height: 1330px;
-    overflow: hidden;
-  }
-
-  .print-sheet-spread {
-    grid-template-columns: 1fr;
-    overflow: hidden;
-  }
-
-  .print-sheet-spread::after {
-    display: none;
-  }
-
-  .print-half-page {
-    overflow: hidden;
-    padding: 6px 8px;
-  }
-
-  .print-half-inner {
-    height: auto;
-    overflow: visible;
-    padding: 8px 9px;
-  }
-
-  .print-sheet .print-page-heading {
-    font-size: 1rem;
-  }
-
-  .print-sheet .print-page-sub {
-    margin-bottom: 5px;
-    font-size: 0.74rem;
-    line-height: 1.3;
-  }
-
-  .print-sheet .storybook-card,
-  .print-sheet .storybook-callout {
-    padding: 6px 8px;
-    font-size: 0.73rem;
-    line-height: 1.35;
-  }
-
-  .print-sheet .storybook-quote-bubble {
-    padding: 6px 8px;
-    font-size: 0.73rem;
-    line-height: 1.32;
-  }
-
-  .print-sheet .storybook-rule-chip {
-    padding: 6px 8px;
-    font-size: 0.72rem;
-    line-height: 1.32;
-  }
-
-  .print-half-left {
-    border-right: none;
-    border-bottom: 2px dashed rgba(59, 43, 40, 0.18);
-  }
-
-  .storybook-rules-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Disable browser printing of storybook & game sheets */
 @media print {
   body {
@@ -1233,24 +1158,165 @@ button:focus-visible,
   }
 }
 
-/* Stack storybook spread vertically only on portrait tablets / phones */
+/* Stack book spread vertically on portrait tablets/phones with IDENTICAL leaf dimensions */
 @media (max-width: 820px) {
-  .storybook-spread {
-    grid-template-columns: 1fr;
-    overflow-y: auto;
+  .storybook-modal-backdrop {
+    padding: 6px;
   }
 
-  .storybook-spread::after {
+  .storybook-shell {
+    height: 94dvh;
+    max-height: 94dvh;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .storybook-stage {
+    align-items: start;
+  }
+
+  .storybook-print-pages {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    gap: 14px;
+    scrollbar-width: none;
+  }
+
+  .storybook-print-pages::-webkit-scrollbar {
     display: none;
   }
 
-  .storybook-page {
-    overflow-y: visible;
+  .book-sheet {
+    width: 100%;
+    max-width: 420px;
+    height: 960px;
   }
 
-  .storybook-page-left {
+  .book-sheet-spread {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .book-sheet-spread::after {
+    display: none;
+  }
+
+  .book-leaf {
+    padding: 7px 8px;
+  }
+
+  .book-leaf-left {
     border-right: none;
-    border-bottom: 2px dashed rgba(59, 43, 40, 0.18);
+    border-bottom: 2px dashed rgba(59, 43, 40, 0.2);
+  }
+
+  .book-leaf-inner {
+    padding: 8px 9px;
+    gap: 5px;
+  }
+
+  .book-page-heading {
+    font-size: 0.96rem;
+  }
+
+  .book-page-sub {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+
+  .book-comic-art {
+    min-height: 96px;
+  }
+
+  .storybook-quote-bubble,
+  .book-density-airy .storybook-quote-bubble {
+    padding: 5px 8px;
+    font-size: 0.69rem;
+    line-height: 1.26;
+  }
+
+  .storybook-stack {
+    gap: 5px;
+  }
+
+  .storybook-callout,
+  .storybook-card,
+  .book-density-airy .storybook-callout,
+  .book-density-airy .storybook-card {
+    padding: 5.5px 7.5px;
+    font-size: 0.68rem;
+    line-height: 1.28;
+  }
+
+  .book-density-airy .storybook-stack {
+    gap: 4.5px;
+  }
+
+  .book-density-dense .storybook-callout,
+  .book-density-dense .storybook-card {
+    padding: 4.5px 6.5px;
+    font-size: 0.64rem;
+  }
+
+  .storybook-list,
+  .book-density-dense .storybook-list {
+    margin-top: 2px;
+    padding-left: 14px;
+    gap: 1.5px;
+    line-height: 1.26;
+  }
+
+  .storybook-table,
+  .book-density-dense .storybook-table {
+    font-size: 0.62rem;
+  }
+
+  .storybook-table th,
+  .storybook-table td,
+  .book-density-dense .storybook-table th,
+  .book-density-dense .storybook-table td {
+    padding: 2.5px 4px;
+    line-height: 1.2;
+  }
+
+  .storybook-channels-grid {
+    gap: 4px;
+  }
+
+  .storybook-channel-chip {
+    padding: 4px 6px;
+    font-size: 0.63rem;
+    line-height: 1.2;
+  }
+
+  .storybook-rules-grid {
+    gap: 4px;
+  }
+
+  .storybook-rule-chip {
+    padding: 3.5px 5px;
+    gap: 4px;
+    font-size: 0.61rem;
+    line-height: 1.18;
+  }
+
+  .book-rule-num {
+    width: 17px;
+    height: 17px;
+    font-size: 0.6rem;
+  }
+
+  .book-ref-list {
+    font-size: 0.59rem;
+    line-height: 1.2;
+  }
+
+  .book-folio {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 0.66rem;
   }
 
   .storybook-footer .btn-ink {
